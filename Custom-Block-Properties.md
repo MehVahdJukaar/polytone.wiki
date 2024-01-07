@@ -11,8 +11,17 @@ Say for example the block you want to edit is `create:deployer`, then the file w
 
 Note that vanilla blocks dont _need _the `/minecraft` folder
 
+Here's how one of this files could look like:
+```
+{
+  "sound_type": "stone",
+  "map_color": "gold",
+  "colormap": "minecraft:foliage",
+  "offset_type": "xyz"
+}
+```
 
-Here we'll see what you can put in it to change each of those features.
+Below we'll see what you can put in it to change each of those features.
 
 ## Block Sounds
 
@@ -146,6 +155,13 @@ You'll also be able to specify a `volume` and `pitch`, thought these two are opt
       "pitch": 1,
       "volume": 1
    } 
+}
+```
+
+If you are feeling lazy you can also input a name of a _Block_ and it will work in `Copy Mode` using the function `copy()` For example this will copy whatever sound the Brewing Stand has:
+```
+{
+   "sound_type": "copy(minecraft:brewing_stand)"
 }
 ```
 
