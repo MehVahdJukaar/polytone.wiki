@@ -17,7 +17,8 @@ map.cloth=eaeded
 
 The available ones are as follows
 
-| Color Name | Header 2 | Header 3 |
-| -------- | -------- | -------- |
-| Cell 1   | Cell 2   | Cell 3   |
-| Cell 4   | Cell 5   | Cell 6   |
+Map Colors:
+| Name |
+| -------- |
+| none   |
+| grass   |
