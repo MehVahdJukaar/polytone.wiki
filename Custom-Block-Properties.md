@@ -19,5 +19,7 @@ Here we'll see what you can put in it to change each of those features.
 To alter the sound of a block to an existing Sound Event simply add the string `"sound_event": "[sound event name]"`.
 The resoulting file could look like this:
 ```
-"sound_event": "sculk"
+{
+   "sound_event": "sculk"
+}
 ```
