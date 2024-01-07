@@ -16,7 +16,7 @@ Here we'll see what you can put in it to change each of those features.
 
 ## Block Sounds
 
-To alter the sound of a block to an existing Sound Event simply add the string `"sound_type": "[sound type name]"`.
+To alter the sound of a block to an existing Sound Type simply add the string `"sound_type": "[sound type name]"`.
 The resoulting file could look like this:
 ```
 {
@@ -24,7 +24,18 @@ The resoulting file could look like this:
 }
 ```
 
-You can also define your own Sound Events. To do so you'll have to consult the minecraft wiki for a list of existing Sound Events or use the `playsound` command auto suggestion feature.
+Here is a list of existing vanilla Sound Types:
+
+| Sound Type Name |
+|--------|
+|empty|
+|wood|
+|gravel|
+|grass|
+|lily_pad|
+|metal|
+
+You can also define your own Sound Types. To do so you'll have to consult the minecraft wiki for a list of existing Sound Events or use the `playsound` command auto suggestion feature.
 
 Once you have choosen your Sound Events you can add them to the block by adding a `break_sound`, `place_sound`, `hit_sound` and `step_sound` field as follows. 
 You'll also be able to specify a `volume` and `pitch`, thought these two are optional
