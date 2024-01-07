@@ -18,6 +18,8 @@ map.cloth=eaeded
 The available ones are as follows. Note that using Optifine format these might have some older names (not listed here). These are the official names sued by Mojang so it is not encouraged to use the legacy ones.
 
 Map Colors:
+These are the 64 separate colors that can be displayed on a map. Each block can have one associated. Note that if you want to change which block has a certain color instead of changing that color value you should refer the (link) Custom Block Properties section.
+
 | Color Name |
 | -------- |
 |map.none   |
