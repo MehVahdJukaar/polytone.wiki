@@ -15,10 +15,43 @@ map.sand=fcefc1
 map.cloth=eaeded
 ```
 
-The available ones are as follows
+The available ones are as follows. Note that using Optifine format these might have some older names (not listed here). These are the official names sued by Mojang so it is not encouraged to use the legacy ones.
 
 Map Colors:
-| Name |
+| Color Name |
 | -------- |
-| none   |
-| grass   |
+|map.none   |
+|map.grass   |
+|map.sand|
+|map.wool|
+|map.fire|
+|map.ice|
+|map.metal|
+|map.plant|
+|map.snow|
+|map.clay|
+|map.dirt|
+|map.stone|
+|map.water|
+|map.wood|
+|map.quartz|
+|map.color_orange|
+|map.color_magenta|
+|map.color_light_blue|
+|map.color_yellow|
+|map.color_light_green|
+|map.color_pink|
+|map.color_gray|
+|map.color_light_gray|
+|map.color_cyan|
+|map.color_purple|
+|map.color_blue|
+|map.color_brown|
+|map.color_green|
+|map.color_red|
+|map.color_black|
+|map.gold|
+|map.diamond|
+|map.lapis|
+|map.emerald|
+|map.podzol|
