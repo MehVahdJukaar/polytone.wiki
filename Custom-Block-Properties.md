@@ -168,3 +168,28 @@ Then inside your _Custom Block Property_ file you'll be able to reference it usi
    "sound_type": "my_awesome_resource_pack:my_sound_event"
 }
 ```
+
+## Block Offset
+
+Block Offset determines the position at which the block will be rendered in world. It is used by blocks such as tall grass and flower to offset the position randomly depending on the position where it is.
+Its accepted values are: `none`, `xz`, `xyz`
+
+As an example to change `minecraft:sugar_cane` to have an offset on xz axis you would use
+```
+{
+   "offset_type": "xz"
+}
+```
+
+## Map Color
+
+Not to be confused with _Colormaps_ or color.properties, adding the `map_color` property allows to change the Map Color of a specific block.
+To know the name of a Map Color simply refer to the table in the "Custom Colors" section of this wiki and remove the `map.` prefix.
+
+Here is an example where we change a block Map Color to use the `plant` map color:
+
+```
+{
+   "map_color": "plant"
+}
+```
