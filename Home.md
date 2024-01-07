@@ -57,3 +57,6 @@ These are the 64 separate colors that can be displayed on a map. Each block can 
 |map.lapis|
 |map.emerald|
 |map.podzol|
+|map.podzol|
+|map.podzol|
+|map.podzol|
