@@ -41,3 +41,19 @@ You'll also be able to specify a `volume` and `pitch`, thought these two are opt
    } 
 }
 ```
+
+If you are feeling fancy and would like to not define a new sound event each time, you can also define that `sound_type` block in the `[your pack name]/polytone/sound_types/[your sound type name].json` folder.
+The file you'll place there could be as follows:
+
+```{
+      "break_sound": "block.wet_grass.break",
+      "place_sound": "entity.witch.death",
+      "hit_sound": "minecraft:wet_grass.break",
+      "step_sound": "block.bamboo.step"
+   } ```
+
+Then inside your _Custom Block Property_ file you'll be able to reference it using `"[your pack name]:[your sound type name]"`, as follows:
+
+```{
+   "sound_type": "my_awesome_resource_pack:my_sound_event"
+}```
