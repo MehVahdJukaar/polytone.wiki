@@ -282,7 +282,7 @@ Below follows a list of all the already defined colormaps you can use incase you
 
 | Default Colormaps | Description             |
 | ----------------|----------------------------------------|
-| graass_color | Vanilla grass biome color resolver |
+| grass_color | Vanilla grass biome color resolver |
 | foliage_color| Vanilla foliage biome color resolver|
 | water_color| Vanilla biome water color resolver|
-| biome_sample| Samples with same logic as grass_color but requires a custom texture file|
+| biome_sample| Samples with same logic as `grass_color` but requires a custom texture file|
