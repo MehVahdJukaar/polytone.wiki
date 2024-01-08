@@ -232,7 +232,7 @@ Each `Colormap Value` is responsible to sample your Colormap .png texture and ne
 Note that math expressions can use the following special functions and variables
 
 | Special Function/Variable Name     | Description             |
-| ------------------- |
+| ------------------- |----------------------------------------|
 | state_prop(int)     | Takes as argument the index of a BlockStateProperty of the block and spits out its value index |
 | rand()              | Spits ot a random number from 0 to 1 |
 | POS_X | X position of the block |
