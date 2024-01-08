@@ -96,5 +96,5 @@ Using color.properties you'll be able to chage each of these values using the sy
 |Color Type| Example |
 |----------|---------|
 |Diffuse   | dye.red.diffuse (or just dye.red)|
-|Fireworks |dye.red.firework|
-|Text |dye.red.text|
+|Fireworks |dye.orange.firework|
+|Text |dye.light_blue.text|
