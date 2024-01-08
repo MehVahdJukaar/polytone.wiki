@@ -232,6 +232,7 @@ Each `Colormap Value` is responsible to sample your Colormap .png texture and ne
 * `default_color`: the default color that blocks will have. Mainly relevant when said blocks will have an item form.
 * `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
 * `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
+* `block_test` (optional): a Rule Test that can filter out certain block state properties. Read about them [here](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test)on official mc wiki
 
 Note that math expressions can use the following special functions and variables
 
@@ -266,7 +267,7 @@ Once you have added your Colormap file the only thing you need to do is referenc
 ```
 
 Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
-For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap.
+For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap for grass block, only applying to the `"snowy"=false` state.
 Note that when done this way the Colormap .png must be placed in the `./properties/[my property].json` folder, following same convention as before.
 
 ```
@@ -275,7 +276,17 @@ Note that when done this way the Colormap .png must be placed in the `./properti
       "-1": {
          "x_axis": "TEMPERATURE",
          "y_axis": "DOWNFALL",
-         "default_color": 4764952
+         "default_color": 4764952,
+
+         "block_test": {
+            "predicate_type": "blockstate_match",
+            "block_state": {
+               "Name": "minecraft:grass_block",
+                "Properties": {
+                   "snowy": "false"
+              }
+            }
+         }
       }
    }
 }
