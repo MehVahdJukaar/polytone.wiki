@@ -262,7 +262,8 @@ Once you have added your Colormap file the only thing you need to do is referenc
 ```
 
 Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
-For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap. Infact you can also reference vanilla implementation using colormap name `"grasscolor"`
+For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap.
+Note that when done this way the Colormap .png must be placed in the `/properties/[my property].json` folder, following same convention as before.
 
 ```
 {
@@ -275,3 +276,13 @@ For redundancy here's how you can do it. This map definition will behave exactly
    }
 }
 ```
+
+Below follows a list of all the already defined colormaps you can use incase you dont want to define your own. Note that `biome_sample` is the only that requires a texturefile as the others will just use the vanilla textures which you can override normally with your reource pack.
+
+
+| Default Colormaps | Description             |
+| ----------------|----------------------------------------|
+| graass_color | Vanilla grass biome color resolver |
+| foliage_color| Vanilla foliage biome color resolver|
+| water_color| Vanilla biome water color resolver|
+| biome_sample| Samples with same logic as grass_color but requires a custom texture file|
