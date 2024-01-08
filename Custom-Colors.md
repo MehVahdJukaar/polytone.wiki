@@ -12,6 +12,8 @@ The final file could look something like this
 map.grass=62803d
 map.sand=fcefc1
 map.cloth=eaeded
+dye.white=0
+dye.white.firework=04343
 ```
 
 The available ones are as follows. Note that using Optifine format these might have some older names (not listed here). These are the official names sued by Mojang so it is not encouraged to use the legacy ones.
@@ -80,3 +82,19 @@ These are the 64 separate colors that can be displayed on a map. Each block can 
 |map.deepslate|
 |map.raw_iron|
 |map.glow_lichen|
+
+## Dye Colors
+
+Each DyeColor has 3 color values associated to it. More precisely
+* Texture Diffuse Color (main color, used for beacons, collars and fish)
+* Firework Color
+* Text Color
+
+Using color.properties you'll be able to chage each of these values using the syntax `dye.[dye name].[color type]`. This also works with colors added by mods of course.
+
+
+|Color Type| Example |
+|----------|---------|
+|Diffuse   | dye.red.diffuse (or just dye.red)|
+|Fireworks |dye.red.fireworks|
+|Text |dye.red.text|
