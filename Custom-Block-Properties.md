@@ -226,8 +226,8 @@ Each `Colormap Value` is responsible to sample your Colormap .png texture and ne
 
 
 * `default_color`: the default color that blocks will have. Mainly relevant when said blocks will have an item form.
-* `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1
-* `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1
+* `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
+* `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
 
 Note that math expressions can use the following special functions and variables
 
@@ -240,3 +240,15 @@ Note that math expressions can use the following special functions and variables
 | POS_Z | Z position of the block |
 | TEMPERATURE| Temperature value of the Biome at the current Position |
 | DOWNFALL | Humidify value of the Biome at the current Positon |
+
+Here's an example Colormap .json for Tint Index 0. Note that you can use -1 to apply the colormap to all Tint Inexes.
+
+```
+{
+  "0" : {
+    "default_color": 23433,
+    "x_axis": "0.5+cos(POS_X*0.2)*0.5",
+    "y_axis": "0.5+sin(POS_Z*0.1)*0.5 + TEMPERATURE"
+  }
+}
+```
