@@ -252,3 +252,13 @@ Here's an example Colormap .json for Tint Index 0. Note that you can use -1 to a
   }
 }
 ```
+
+Once you have added your Colormap file the only thing you need to do is reference it in all your Custom Block Property json files like so:
+
+```
+{
+   "colormap": "[your pack name]:[your colormap name]
+}
+```
+
+Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types
