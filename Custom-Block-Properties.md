@@ -261,4 +261,17 @@ Once you have added your Colormap file the only thing you need to do is referenc
 }
 ```
 
-Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types
+Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
+For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap. Infact you can also reference vanilla implementation using colormap name `"grasscolor"`
+
+```
+{
+   "colormap": {
+      "-1": {
+         "x_axis": "TEMPERATURE",
+         "y_axis": "DOWNFALL",
+         "default_color": 4764952
+      }
+   }
+}
+```
