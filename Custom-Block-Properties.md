@@ -6,8 +6,8 @@ Using _Custom Block Properties_ you will be able to change many features of a sp
 
 Doing so is very simple!
 
-First you'll need to create a `.json` file in your resource pack folder in `[your pack name]/assets/polytone/properties/[block mod id]/[block id].json`.
-Say for example the block you want to edit is `create:deployer`, then the file will be `[your pack name]/assets/polytone/properties/create/deployer.json`
+First you'll need to create a `.json` file in your resource pack folder in `assets/[your pack name]/polytone/properties/[block mod id]/[block id].json`.
+Say for example the block you want to edit is `create:deployer`, then the file will be `assets/[your pack name]/polytone/properties/create/deployer.json`
 
 Note that vanilla blocks dont _need _the `/minecraft` folder
 
@@ -168,7 +168,7 @@ If you are feeling lazy you can also input a name of a _Block_ and it will work 
 }
 ```
 
-If you are feeling fancy and would like to not define a new sound event each time, you can also define that `sound_type` block in the `[your pack name]/assets/polytone/sound_types/[your sound type name].json` folder.
+If you are feeling fancy and would like to not define a new sound event each time, you can also define that `sound_type` block in the `assets/[your pack name]/polytone/sound_types/[your sound type name].json` folder.
 The file you'll place there could be as follows:
 
 ```
@@ -223,7 +223,7 @@ To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps` or `/
 
 ### Png Texture
 
-A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path `[your pack name]/assets/polytone/colormaps/[your colormap name]_[tint index].png`.
+A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path `assets/[your pack name]/polytone/colormaps/[your colormap name]_[tint index].png`.
 
 If you are only using 1 tint index you can omit the tint index information.
 
@@ -233,7 +233,7 @@ If you are only using 1 tint index you can omit the tint index information.
 Json configuration file is used to precisely define the sampler behavior of the colormap.
 You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color
 
-Must be placed in `[your pack name]/assets/polytone/colormaps/[your colormap name].json`
+Must be placed in `assets/[your pack name]/polytone/colormaps/[your colormap name].json`
 
 
 Inside your colormap json file you'll be able to define a map of `Tint Index` to `Colormap Value`.
