@@ -6,8 +6,8 @@ Using _Custom Block Properties_ you will be able to change many features of a sp
 
 Doing so is very simple!
 
-First you'll need to create a `.json` file in your resource pack folder in `[your pack name]/polytone/properties/[block mod id]/[block id].json`.
-Say for example the block you want to edit is `create:deployer`, then the file will be `[your pack name]/polytone/properties/create/deployer.json`
+First you'll need to create a `.json` file in your resource pack folder in `[your pack name]/assets/polytone/properties/[block mod id]/[block id].json`.
+Say for example the block you want to edit is `create:deployer`, then the file will be `[your pack name]/assets/polytone/properties/create/deployer.json`
 
 Note that vanilla blocks dont _need _the `/minecraft` folder
 
@@ -166,7 +166,7 @@ If you are feeling lazy you can also input a name of a _Block_ and it will work 
 }
 ```
 
-If you are feeling fancy and would like to not define a new sound event each time, you can also define that `sound_type` block in the `[your pack name]/polytone/sound_types/[your sound type name].json` folder.
+If you are feeling fancy and would like to not define a new sound event each time, you can also define that `sound_type` block in the `[your pack name]/assets/polytone/sound_types/[your sound type name].json` folder.
 The file you'll place there could be as follows:
 
 ```
@@ -217,9 +217,9 @@ Here is an example where we change a block Map Color to use the `plant` map colo
 Colormaps allow you to define custom Tint for your block models.
 To be active your block models would need the `"tintindex" = [tint]` line in their model file. They can use multiple Tint Indexes too!
 
-Once you have done that you can create a new Colormap `.json` in `[your pack name]/polytone/colormaps/[your colormap name].json`
+Once you have done that you can create a new Colormap `.json` in `[your pack name]/assets/polytone/colormaps/[your colormap name].json`
 
-Additioanlly you will also need create a Colormap `.png` for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json atthe following path `[your pack name]/polytone/colormaps/[your colormap name]_[tint index].png`
+Additioanlly you will also need create a Colormap `.png` for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json atthe following path `[your pack name]/assets/polytone/colormaps/[your colormap name]_[tint index].png`
 
 If you are only using 1 tint index you can omit the tint index information and have the same name as the json.
 
@@ -265,7 +265,7 @@ Once you have added your Colormap file the only thing you need to do is referenc
 
 Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
 For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap.
-Note that when done this way the Colormap .png must be placed in the `/properties/[my property].json` folder, following same convention as before.
+Note that when done this way the Colormap .png must be placed in the `./properties/[my property].json` folder, following same convention as before.
 
 ```
 {
