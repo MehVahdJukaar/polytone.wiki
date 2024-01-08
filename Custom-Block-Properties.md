@@ -142,7 +142,7 @@ Here is a list of existing vanilla Sound Types:
 
 You can also define your own Sound Types. To do so you'll have to consult the minecraft wiki for a list of existing Sound Events or use the `playsound` command auto suggestion feature.
 
-Once you have choosen your Sound Events you can add them to the block by adding a `break_sound`, `place_sound`, `hit_sound` and `step_sound` field as follows. 
+Once you have choosen your Sound Events you can add them to the block by adding a `break_sound`, `place_sound`, `hit_sound`, `fall_sound` and `step_sound` field as follows. 
 You'll also be able to specify a `volume` and `pitch`, thought these two are optional
 
 ```
@@ -152,6 +152,7 @@ You'll also be able to specify a `volume` and `pitch`, thought these two are opt
       "place_sound": "entity.witch.death",
       "hit_sound": "minecraft:wet_grass.break",
       "step_sound": "block.bamboo.step",
+      "fall_sound": "block.bamboo.step",
       "pitch": 1,
       "volume": 1
    } 
