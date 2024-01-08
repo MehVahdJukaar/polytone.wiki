@@ -219,11 +219,22 @@ Here is an example where we change a block Map Color to use the `plant` map colo
 Colormaps allow you to define custom Tint for your block models.
 To be active your block models would need the `"tintindex" = [tint]` line in their model file. They can use multiple Tint Indexes too!
 
-Once you have done that you can create a new Colormap `.json` in `[your pack name]/assets/polytone/colormaps/[your colormap name].json`
+To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps` or `/properties` as explained as follows.
 
-Additioanlly you will also need create a Colormap `.png` for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json atthe following path `[your pack name]/assets/polytone/colormaps/[your colormap name]_[tint index].png`
+### Png Texture
 
-If you are only using 1 tint index you can omit the tint index information and have the same name as the json.
+A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path `[your pack name]/assets/polytone/colormaps/[your colormap name]_[tint index].png`.
+
+If you are only using 1 tint index you can omit the tint index information.
+
+
+### Json Configuration
+
+Json configuration file is used to precisely define the sampler behavior of the colormap.
+You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color
+
+Must be placed in `[your pack name]/assets/polytone/colormaps/[your colormap name].json`
+
 
 Inside your colormap json file you'll be able to define a map of `Tint Index` to `Colormap Value`.
 Each `Colormap Value` is responsible to sample your Colormap .png texture and needs to have the following attributs:
@@ -265,6 +276,9 @@ Once you have added your Colormap file the only thing you need to do is referenc
    "colormap": "[your pack name]:[your colormap name]
 }
 ```
+
+If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in `./properties` with the name of any block of your choosing and it will be assigned to that block.
+For example to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
 
 Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
 For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap for grass block, only applying to the `"snowy"=false` state.
