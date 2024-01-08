@@ -1,0 +1,36 @@
+The `biome_effects` subfolder allows you to define a .json configuration file for each biome where you will be able to tweak all its rendering parameters such as:
+* Water Color
+* Fog Color
+* Water Fog Color
+* Sky Color
+* Foliage Color Override
+* Grass Color Override
+* Ambient Particle
+* Music
+* Biome Sounds
+
+The file will have to be in `assets/[your pack name]/polytone/biome_effects/[biome namespace]/[biome path].json`. For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/my_awesome_pack/polytone/biome_effects/quark/glimmering_weald.json`
+
+
+Here is an example of how the `.json` could look.
+
+```
+{
+   "fog_color": 2324,
+   "water_color": 5454546,
+   "water_fog_color": 0,
+   "sky_color": 33
+}
+```
+
+Note that all fields are optional.
+
+There are many more parameters you can add here, however this file serializes exactly the same as a vanilla BiomeSpecialEffect object found in any biome definition.
+
+As such you can find more info on the [Official Minecraft Wiki](https://minecraft.wiki/w/Custom_biome)
+
+You can also use Misode Datapack Generator to create the content of this file.
+Note that we only care about the "Effects" sub section
+
+https://misode.github.io/worldgen/biome/
+
