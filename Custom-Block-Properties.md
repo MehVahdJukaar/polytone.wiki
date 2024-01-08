@@ -16,7 +16,7 @@ Here's how one of this files could look like:
 {
   "sound_type": "stone",
   "map_color": "gold",
-  "colormap": "minecraft:foliage",
+  "colormap": "minecraft:foliage_color",
   "offset_type": "xyz"
 }
 ```
