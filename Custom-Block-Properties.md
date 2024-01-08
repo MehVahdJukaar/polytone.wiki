@@ -209,3 +209,34 @@ Here is an example where we change a block Map Color to use the `plant` map colo
    "map_color": "plant"
 }
 ```
+
+## Colormaps
+
+Colormaps allow you to define custom Tint for your block models.
+To be active your block models would need the `"tintindex" = [tint]` line in their model file. They can use multiple Tint Indexes too!
+
+Once you have done that you can create a new Colormap `.json` in `[your pack name]/polytone/colormaps/[your colormap name].json`
+
+Additioanlly you will also need create a Colormap `.png` for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json atthe following path `[your pack name]/polytone/colormaps/[your colormap name]_[tint index].png`
+
+If you are only using 1 tint index you can omit the tint index information and have the same name as the json.
+
+Inside your colormap json file you'll be able to define a map of `Tint Index` to `Colormap Value`.
+Each `Colormap Value` is responsible to sample your Colormap .png texture and needs to have the following attributs:
+
+
+* `default_color`: the default color that blocks will have. Mainly relevant when said blocks will have an item form.
+* `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1
+* `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1
+
+Note that math expressions can use the following special functions and variables
+
+| Special Function/Variable Name     | Description             |
+| ------------------- |
+| state_prop(int)     | Takes as argument the index of a BlockStateProperty of the block and spits out its value index |
+| rand()              | Spits ot a random number from 0 to 1 |
+| POS_X | X position of the block |
+| POS_Y | Y position of the block |
+| POS_Z | Z position of the block |
+| TEMPERATURE| Temperature value of the Biome at the current Position |
+| DOWNFALL | Humidify value of the Biome at the current Positon |
