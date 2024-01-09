@@ -246,6 +246,7 @@ Each `Colormap Value` is responsible to sample your Colormap .png texture and ne
 * `block_test` (optional): a Rule Test that can filter out certain block state properties. Read about them [here](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test)on official mc wiki
 
 Note that math expressions can use the following special functions and variables
+For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
 
 | Special Function/Variable Name     | Description             |
 | ------------------- |----------------------------------------|
