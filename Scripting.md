@@ -71,7 +71,7 @@ All functions follow their standard definition, basically they are what you woul
 |a>=b| greter of or equal|
 |a<=b| less than or equal|
 |a ^ b| power|
-|a / b| divvision| 
+|a / b| division| 
 
 Here will be a list of function and variables specific to certain scopes:
 
