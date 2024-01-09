@@ -22,6 +22,7 @@ Here is an example of a simple expressions that returns the abslolute value of a
 The functions and variables accesible to each expression changes depending on the object the expression belongs to.
 
 Here is a list of all globally available Variables and Expressions. Note that whats' in parentesys is the name of the argument. 
+ALl functions follow their standard definition, basically they are what you would expect.
 
 | Globbal Variables |
 |---|
