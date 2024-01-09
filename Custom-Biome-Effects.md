@@ -35,7 +35,8 @@ Note that we only care about the `"Effects"` sub section and copy paste it in th
 https://misode.github.io/worldgen/biome/
 
 For redundancy here is some images
-![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/324770fd-cd0d-45f5-ad44-2ada1aa98f95)
+
+![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/be11567b-051e-4494-94aa-fdeac8001f91)
 
 ![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/390eac60-e401-4b5b-bc0c-9b9d557dc676)
 
