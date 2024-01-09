@@ -10,7 +10,7 @@ Things that support these are
 * Colormap `yGetter`
 * Particle Parameters (all)
 
-The language used is very simple and is powered by Exp4J library. 
+The language used is very simple and is powered by **Exp4J **library. 
 You can read about it here on its official documentation: https://www.objecthunter.net/exp4j/#Usage
 
 Here is an example of a simple expressions that returns the abslolute value of a block position with some added randomness.
