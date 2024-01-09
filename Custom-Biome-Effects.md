@@ -38,5 +38,5 @@ For redundancy here is some images
 
 ![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/be11567b-051e-4494-94aa-fdeac8001f91)
 
-![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/390eac60-e401-4b5b-bc0c-9b9d557dc676)
+![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/88ceb250-d904-4c73-83ce-9b2d0877ca90)
 
