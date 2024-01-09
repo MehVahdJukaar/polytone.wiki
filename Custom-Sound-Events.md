@@ -29,7 +29,7 @@ You can reference the [Official Minecraft Wiki](https://minecraft.fandom.com/wik
 
 ```
 {
-  "music.winter": {
+  "sound.zinc.hit": {
     "sounds": [
       {
         "name": "my_pack:zinc/hit_0",
