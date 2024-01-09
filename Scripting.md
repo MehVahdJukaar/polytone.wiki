@@ -22,7 +22,9 @@ Here is an example of a simple expressions that returns the abslolute value of a
 The functions and variables accesible to each expression changes depending on the object the expression belongs to.
 
 Here is a list of all globally available Variables and Expressions. Note that whats' in parentesys is the name of the argument. 
-ALl functions follow their standard definition, basically they are what you would expect.
+
+All functions follow their standard definition, basically they are what you would expect.
+
 
 | Globbal Variables |
 |---|
@@ -55,3 +57,26 @@ ALl functions follow their standard definition, basically they are what you woul
 |rand()|
 |step(val, threshold)|
 |smoothstep(val, edge0, edge1)|
+
+
+|Operators| Explanation|
+|-----|----|
+|a == b| equals|
+|a + b| addition|
+|a - b| subtraction|
+|a * b| multiplication|
+|!a| factorial|
+|a>b| greater|
+|a<b|less than|
+|a>=b| greter of or equal|
+|a<=b| less than or equal|
+|a ^ b| power|
+|a / b| divvision| 
+
+Here will be a list of function and variables specific to certain scopes:
+
+
+### Colormaps
+|Functions| Explanation |
+|---|---|
+|state_prop(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has. For example
