@@ -16,5 +16,5 @@ You can read about it here on its official documentation: https://www.objecthunt
 Here is an example of a simple expressions that returns the square of a block position with some added randomness.
 
 ```
-"xGetter": "0.2 + POS_X * POS_X + random()*0.2"
+"xGetter": "0.2 + POS_X * POS_X + random() * 0.2"
 ```
