@@ -17,9 +17,14 @@ Here is an example of how the `.json` could look.
 ```
 {
    "fog_color": 2324,
-   "water_color": 5454546,
    "water_fog_color": 0,
-   "sky_color": 33
+   "sky_color": 33,
+   "particle": {
+      "options": {
+         "type": "minecraft:poof"
+      },
+      "probability": 0.2
+    }
 }
 ```
 
