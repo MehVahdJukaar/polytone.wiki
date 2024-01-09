@@ -39,7 +39,7 @@ All functions follow their standard definition, basically they are what you woul
 |acos(val)|
 |asin(val|
 |atan(val)|
-|atan2(val)|
+|atan2(y, x)|
 |cbrt(val)|
 |ceil(val)|
 |cos(val)|
