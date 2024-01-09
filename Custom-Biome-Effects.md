@@ -30,7 +30,12 @@ There are many more parameters you can add here, however this file serializes ex
 As such you can find more info on the [Official Minecraft Wiki](https://minecraft.wiki/w/Custom_biome)
 
 You can also use Misode Datapack Generator to create the content of this file.
-Note that we only care about the "Effects" sub section
+Note that we only care about the `"Effects"` sub section and copy paste it in the json directly (without the key `"effects"`)
 
 https://misode.github.io/worldgen/biome/
+
+For redundancy here is some images
+![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/324770fd-cd0d-45f5-ad44-2ada1aa98f95)
+
+![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/390eac60-e401-4b5b-bc0c-9b9d557dc676)
 
