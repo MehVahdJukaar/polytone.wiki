@@ -98,3 +98,20 @@ Using color.properties you'll be able to chage each of these values using the sy
 |Diffuse   | dye.red.diffuse (or just dye.red)|
 |Fireworks |dye.orange.firework|
 |Text |dye.light_blue.text|
+
+
+## Particle Colors
+
+Particle colors allows to easily change the color of ANY particle, modded or not.
+
+To do so simply add the key `particle.[full particle id]`. As value you can either assign a color number or a Math Expression.
+
+This feature is deprecated, it is encouraged to use the Particle Modifier system instead.
+
+Here's an example
+
+
+```
+particle.minecraft:portal = 23223
+particle.poof = 0
+```
