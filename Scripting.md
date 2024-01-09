@@ -80,4 +80,23 @@ Here will be a list of function and variables specific to certain scopes:
 ### Colormaps
 |Functions| Explanation |
 |---|---|
-|state_prop(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has. For example
+|state_prop(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has
+
+|Variables| Explanation|
+|----|----|
+|X_POS|Block position X|
+|Y_POS|Block position Y|
+|Z_POS|Block position Z|
+|DOWNFALL| Downfall (Humidity) Biome parameter at that block position|
+|TEMPERATURE| Temperature Biome parameter at that block position|
+
+### Particles Modifiers
+|Variables| Explanation|
+|---|----|
+|SCALE|Initial particle scale|
+|LIFETIME|Initial particle lifetime|
+|RED|Initial particle red|
+|GREEN|Initial particle green|
+|BLUE|Initial particle blue|
+|ALPHA|Initial particle alpha|
+|SPEED|Initial particle speed|
