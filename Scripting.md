@@ -13,8 +13,42 @@ Things that support these are
 The language used is very simple and is powered by Exp4J library. 
 You can read about it here on its official documentation: https://www.objecthunter.net/exp4j/#Usage
 
-Here is an example of a simple expressions that returns the square of a block position with some added randomness.
+Here is an example of a simple expressions that returns the abslolute value of a block position with some added randomness.
 
 ```
-"xGetter": "0.2 + POS_X * POS_X + random() * 0.2"
+"xGetter": "0.2 + abs(POS_X) + random() * 0.2"
 ```
+
+The functions and variables accesible to each expression changes depending on the object the expression belongs to.
+
+Here is a list of all globally available Variables and Expressions. Note that whats' in parentesys is the name of the argument. 
+
+| Globbal Variables |
+|pi |
+|π|
+|e|
+|φ|
+
+|Global Functions|
+|abs(val)|
+|acos(val)|
+|asin(val|
+|atan(val)|
+|cbrt(val)|
+|ceil(val)|
+|cos(val)|
+|cosh(val)|
+|exp(val)|
+|floor(val)|
+|log(val)|
+|log10(val)|
+|log2(val)|
+|sin(val)|
+|sinh(val)|
+|sqrt(val)|
+|tan(val)|
+|tanh(val)|
+|signum(val)|
+|rand()|
+|step(val, threshold)|
+|smoothstep(val, edge0, edge1)|
