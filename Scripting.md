@@ -24,12 +24,14 @@ The functions and variables accesible to each expression changes depending on th
 Here is a list of all globally available Variables and Expressions. Note that whats' in parentesys is the name of the argument. 
 
 | Globbal Variables |
+|---|
 |pi |
 |π|
 |e|
 |φ|
 
 |Global Functions|
+|---|
 |abs(val)|
 |acos(val)|
 |asin(val|
