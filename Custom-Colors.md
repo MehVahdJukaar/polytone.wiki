@@ -106,7 +106,7 @@ Particle colors allows to easily change the color of ANY particle, modded or not
 
 To do so simply add the key `particle.[full particle id]`. As value you can either assign a color number or a Math Expression.
 
-This feature is deprecated, it is encouraged to use the Particle Modifier system instead.
+This feature is deprecated and only exists for backwards compatibility. It is encouraged to use the [Particle Modifier](https://github.com/MehVahdJukaar/polytone/wiki/Particle-Modifiers) system instead.
 
 Here's an example
 
