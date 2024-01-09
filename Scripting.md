@@ -67,10 +67,10 @@ All functions follow their standard definition, basically they are what you woul
 |a - b| subtraction|
 |a * b| multiplication|
 |!a| factorial|
-|a>b| greater|
-|a<b|less than|
-|a>=b| greter of or equal|
-|a<=b| less than or equal|
+|a > b| greater|
+|a < b|less than|
+|a >= b| greter of or equal|
+|a <= b| less than or equal|
 |a ^ b| power|
 |a / b| division| 
 
