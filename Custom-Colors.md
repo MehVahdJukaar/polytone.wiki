@@ -115,3 +115,14 @@ Here's an example
 particle.minecraft:portal = 23223
 particle.poof = 0
 ```
+
+## Spawn Egg Colors
+
+Spawn egg colors can be changed by using the key `egg.spots.[full spawn egg item id]` or `egg.shell.[full spawn egg item id]`
+
+Here's an example
+
+```
+egg.shell.minecraft:villager_spawn_egg = 23223
+egg.spots.minecraft:cow_spawn_egg = 23fa43
+```
