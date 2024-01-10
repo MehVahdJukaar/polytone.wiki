@@ -58,6 +58,9 @@ All functions follow their standard definition, basically they are what you woul
 |rand()|
 |step(val, threshold)|
 |smoothstep(val, edge0, edge1)|
+|lerp(delta, start, end)|
+|max(a,b)|
+|min(a,b)|
 
 
 |Operators| Explanation|
