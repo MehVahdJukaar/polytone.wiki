@@ -130,28 +130,17 @@ egg.spots.minecraft:cow_spawn_egg = 23fa43
 ```
 
 
-## Mob Effects
+## Potion Effect Colors
 
-To change a Mob Effect color you can use the string  `effect.[full mob effect id]`
+To change a Mob Effect (the ones you get from potions and similar) color you can use the string  `effect.[full mob effect id]`
+
+Note that the id is the one of the Mob Effect and not the one of the Potion!
+
+For legacy reason the key `potion.` will also work but this is DEPRECATED and only there to assure backward compatibility with Optifine packs. Potions and Mob effects are 2 different things in the game, the correct name is Mob Effect
 
 Here's an example
 
 ```
 effect.absorption = a32124
 effect.minecraft:poison = 12231
-```
-
-## Potion Colors
-
-This feature is **DEPRECATED** and should not be used. Use Effect Colors instead here below.
-
-Potion colors can be changed by using the key `potion.[full potion id]`
-
-Changing a potion color will intern simply assign that color to all effects that the potion is made of. This is not ideal so dont use this feature, its only meant to provide (some) support to legacy Optifine texture packs
-
-Here's an example
-
-```
-potion.blindness= f23223
-potion.minecraft:haste= 11ba43
 ```
