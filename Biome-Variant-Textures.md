@@ -1,0 +1,19 @@
+This section is highly **EXPERIMENTAL** and could cause issues / not work with other mods or even slow the game down. Use with care and provide feedback as needed please.
+
+Biome Variant Texture features allows users to define specific textures for a specific Block to have Variants based off the biome.
+To do so you'll need to define a `.json` in `assets/[your pack name]/polytone/variant_textures/[target block id namespace]/[target block id name].json`
+or in `assets/[target block id namespace]/polytone/variant_textures/[target block id name].json`.
+
+Inside this file you'll have to define a Map of Texture locations to a Map of Biome ids to Texture locations.
+Let's see an example:
+
+```
+{
+  "block/bamboo_block_top": {
+     "minecraft:forest": "block/dirt",
+     "plains": "minecraft:block/bedrock"
+  }
+}
+```
+
+In this example we are giving the Bamboo Block's `block/bamboo_block_top`Texture two variants when in the Forest and Plains biome, each being the Dirt texture and the Bedrock texture.
