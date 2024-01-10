@@ -103,3 +103,9 @@ Here will be a list of function and variables specific to certain scopes:
 |BLUE|Initial particle blue|
 |ALPHA|Initial particle alpha|
 |SPEED|Initial particle speed|
+|X|Initial particle x|
+|Y|Initial particle y|
+|Z|Initial particle z|
+|DX|Initial particle delta x|
+|DY|Initial particle delta y|
+|DZ|Initial particle delta z|
