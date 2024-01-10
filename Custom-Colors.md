@@ -5,8 +5,10 @@ However new features have been added which are only available through this mod.
 
 To start create a `color.properties` file in `[your pack name]/assets/polytone/color.properties`. Using the Optifine location also works.
 
-Inside the file you will be able to insert a list of color names and their hex color value. 
+Inside the file you will be able to insert a list of color names and their **HEX **color value. 
 The final file could look something like this
+
+Note that, color values _have to be hexadecimal_, unlike what you'll find everywhere else in this mod (which require decimal)
 
 ```
 map.grass=62803d
