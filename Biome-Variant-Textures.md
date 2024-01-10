@@ -1,5 +1,7 @@
 This section is highly **EXPERIMENTAL** and could cause issues / not work with other mods or even slow the game down. Use with care and provide feedback as needed please.
 
+As on now this feature only works on FORGE.
+
 Biome Variant Texture features allows users to define specific textures for a specific Block to have Variants based off the biome.
 To do so you'll need to define a `.json` in `assets/[your pack name]/polytone/variant_textures/[target block id namespace]/[target block id name].json`
 or in `assets/[target block id namespace]/polytone/variant_textures/[target block id name].json`.
