@@ -128,3 +128,14 @@ Here's an example
 egg.shell.minecraft:villager_spawn_egg = 23223
 egg.spots.minecraft:cow_spawn_egg = 23fa43
 ```
+
+## Potion Colors
+
+Potion colors can be changed by using the key `potion.[full potion id]`
+
+Here's an example
+
+```
+potion.blindness= f23223
+potion.minecraft:haste= 11ba43
+```
