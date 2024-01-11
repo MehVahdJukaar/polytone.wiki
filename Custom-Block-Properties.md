@@ -236,14 +236,14 @@ You can omit it to have the vanilla biome `temperature/humidity` sampler used in
 Must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
 
 
-Inside your colormap json file you'll be able to define a map of `Tint Index` to `Colormap Value`.
-Each `Colormap Value` is responsible to sample your Colormap .png texture and needs to have the following attributs:
+Inside your colormap json file you'll be able to define a map of `Tint Index` to `Sampler`.
+Each `Sampler` is responsible to sample your Colormap .png texture and needs to have the following attributs:
 
 
 * `default_color` (otional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
 * `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
 * `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
-* `block_test` (optional): a Rule Test that can filter out certain block state properties. Read about them [here](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test)on official mc wiki
+* `triangular` (optional): Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
 
 Note that math expressions can use the following special functions and variables
 For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
@@ -269,7 +269,8 @@ Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -
   }
   "1": {
      "x_axis": "TEMPERATURE",
-     "y_axis": "1-HUMIDIFY"
+     "y_axis": "1-HUMIDIFY",
+     "triangular": true
   }
 }
 ```
