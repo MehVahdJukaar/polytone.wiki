@@ -6,8 +6,8 @@ Using _Custom Block Properties_ you will be able to change many features of a sp
 
 Doing so is very simple!
 
-First you'll need to create a `.json` file in your resource pack folder in `assets/[your pack name]/polytone/block_properties/[block mod id]/[block id].json`.
-Say for example the block you want to edit is `create:deployer`, then the file will be `assets/[your pack name]/polytone/block_properties/create/deployer.json`
+First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json` (recommended) or in `assets/[your pack namespace]/polytone/block_properties/[block namespace]/[block name].json`.
+Say for example the block you want to edit is `create:deployer`, then the file will be `assets/create/polytone/block_properties/deployer.json`
 
 Note that vanilla blocks dont _need _the `/minecraft` folder
 
@@ -223,7 +223,7 @@ To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps` or `/
 
 ### Png Texture
 
-A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path `assets/[your pack name]/polytone/colormaps/[your colormap name]_[tint index].png`.
+A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path: `assets/[your pack namespace]/polytone/colormaps/[your colormap name]_[tint index].png`.
 
 If you are only using 1 tint index you can omit the tint index information.
 
@@ -233,14 +233,14 @@ If you are only using 1 tint index you can omit the tint index information.
 Json configuration file is used to precisely define the sampler behavior of the colormap.
 You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color
 
-Must be placed in `assets/[your pack name]/polytone/colormaps/[your colormap name].json`
+Must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
 
 
 Inside your colormap json file you'll be able to define a map of `Tint Index` to `Colormap Value`.
 Each `Colormap Value` is responsible to sample your Colormap .png texture and needs to have the following attributs:
 
 
-* `default_color`: the default color that blocks will have. Mainly relevant when said blocks will have an item form.
+* `default_color` (otional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
 * `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
 * `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
 * `block_test` (optional): a Rule Test that can filter out certain block state properties. Read about them [here](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test)on official mc wiki
@@ -258,7 +258,7 @@ For more info about Math Expressions Scripting visit its respective [Page](https
 | TEMPERATURE| Temperature value of the Biome at the current Position |
 | DOWNFALL | Humidify value of the Biome at the current Positon |
 
-Here's an example Colormap .json for Tint Index 0. Note that you can use -1 to apply the colormap to all Tint Inexes.
+Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -1 to apply the colormap to all Tint Inexes.
 
 ```
 {
@@ -266,6 +266,10 @@ Here's an example Colormap .json for Tint Index 0. Note that you can use -1 to a
     "default_color": 23433,
     "x_axis": "0.5+cos(POS_X*0.2)*0.5",
     "y_axis": "0.5+sin(POS_Z*0.1)*0.5 + TEMPERATURE"
+  }
+  "1": {
+     "x_axis": "TEMPERATURE",
+     "y_axis": "1-HUMIDIFY"
   }
 }
 ```
