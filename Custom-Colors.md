@@ -144,3 +144,13 @@ Here's an example
 effect.absorption = a32124
 effect.minecraft:poison = 12231
 ```
+
+## Sheep Fur Colors
+
+You know the drill by now.
+Note that these will also change according to dye color but will have priority
+
+```
+sheep.white = ff00ff00
+sheep.red = 4
+```
