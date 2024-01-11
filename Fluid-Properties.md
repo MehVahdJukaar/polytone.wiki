@@ -1,3 +1,6 @@
+Note that if you just want to modify BIOME WATER COLORS you should use BIOME EFFECTS (see its related section)
+
+
 These are a very similar to Custom Block Properties but just allows changing fluid tint (for now)
 
 To do so do exactly what you did with Custom Block Properties (refer to their Colormal section).
