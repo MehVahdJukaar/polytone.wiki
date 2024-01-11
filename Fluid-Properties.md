@@ -1,0 +1,25 @@
+These are a very similar to Custom Block Properties but just allows changing fluid tint (for now)
+
+To do so do exactly what you did with Custom Block Properties (refer to their Colormal section).
+
+In short you'll place a `.json` in `assets/[target fluid namespace]/polytone/fluid_properties/[target fluid name].json` (recommended) or `assets/[your pack namespace]/polytone/fluid_properties/[target fluid namespace]/[target fluid name].json`
+
+This file will just contain the `colormap` field, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
+
+Here's an example:
+
+```
+{
+  "colormap": "foliage_color"
+}
+```
+
+In this example we simply assing the pre existing `foliage_color` colormap to our fluid tint
+
+Just like with Block Properties you can also skip this step and simply place a `.png` with the name of your fluid directly in the `fluid_properties` path
+such as `assets/[target fluid namespace]/polytone/fluid_properties/[fluid name].png`. This will create a new colormap with the default TEMPERATURE/HUMIDITY sampler.
+
+Btw Colormap files can be any size.
+
+
+It's important to note that you dont NEED to create a fluid colormap if you just want change water color you can also use Custom Biome Effects jsons to tweak the specific water / water fog color in that specific biome
