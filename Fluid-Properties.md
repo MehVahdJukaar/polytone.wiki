@@ -1,7 +1,7 @@
 Note that if you just want to modify **BIOME WATER COLORS** you should use [Custom Biome Effects](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Biome-Effects).
 
 
-These are a very similar to Custom Block Properties but just allows changing fluid tint (for now)
+These are a very similar to Custom Block Properties but just allows changing fluid tint on a per Block Positon basis
 
 To do so do exactly what you did with Custom Block Properties (refer to their Colormal section).
 
