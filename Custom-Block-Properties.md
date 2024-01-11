@@ -321,3 +321,4 @@ Below follows a list of all the already defined colormaps you can use incase you
 | foliage_color| Vanilla foliage biome color resolver|
 | water_color| Vanilla biome water color resolver|
 | biome_sample| Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
+| triangular_biome_sample| Samples with same logic as `grass_color` and requires a custom texture file|
