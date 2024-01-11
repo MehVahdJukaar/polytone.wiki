@@ -9,6 +9,8 @@ Here too you'll need a `.png` and or a `.json` file in the `/fluid_properties` s
 
 In short you'll place a `.json` in `assets/[target fluid namespace]/polytone/fluid_properties/[target fluid name].json` (recommended) or `assets/[your pack namespace]/polytone/fluid_properties/[target fluid namespace]/[target fluid name].json`
 
+Should be noted that Flowing and Still fluids are 2 separate fluids so you'll need 2 colormaps for each.
+
 This file will just contain the `colormap` field, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
 
 Here's an example:
