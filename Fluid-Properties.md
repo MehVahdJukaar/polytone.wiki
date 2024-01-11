@@ -3,6 +3,7 @@ These are a very similar to Custom Block Properties but just allows changing flu
 To do so do exactly what you did with Custom Block Properties (refer to their Colormal section).
 
 Here too you'll need a `.png` and or a `.json` file in the `/fluid_properties` subfolder.
+
 In short you'll place a `.json` in `assets/[target fluid namespace]/polytone/fluid_properties/[target fluid name].json` (recommended) or `assets/[your pack namespace]/polytone/fluid_properties/[target fluid namespace]/[target fluid name].json`
 
 This file will just contain the `colormap` field, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
