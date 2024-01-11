@@ -9,7 +9,7 @@ The `biome_effects` subfolder allows you to define a .json configuration file fo
 * Music
 * Biome Sounds
 
-The file will have to be in `assets/[your pack name]/polytone/biome_effects/[biome namespace]/[biome path].json`. For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/my_awesome_pack/polytone/biome_effects/quark/glimmering_weald.json`
+The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[biome path].json` (recommended) or in `assets/[your pack name]/polytone/biome_effects/[biome namespace]/[biome path].json`. For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_effects/glimmering_weald.json`
 
 
 Here is an example of how the `.json` could look.
