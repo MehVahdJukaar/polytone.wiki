@@ -296,17 +296,7 @@ Note that when done this way the Colormap .png must be placed in the `./block_pr
       "-1": {
          "x_axis": "TEMPERATURE",
          "y_axis": "DOWNFALL",
-         "default_color": 4764952,
-
-         "block_test": {
-            "predicate_type": "blockstate_match",
-            "block_state": {
-               "Name": "minecraft:grass_block",
-                "Properties": {
-                   "snowy": "false"
-              }
-            }
-         }
+         "default_color": 4764952
       }
    }
 }
@@ -322,3 +312,6 @@ Below follows a list of all the already defined colormaps you can use incase you
 | water_color| Vanilla biome water color resolver|
 | biome_sample| Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
 | triangular_biome_sample| Samples with same logic as `grass_color` and requires a custom texture file|
+
+If you want to have something simple like a single color colormap, just set the samplers to 0 and give it a single pixel texture as colormap.
+At that point however you should consider using for your model a different colored texture instead
