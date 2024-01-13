@@ -222,3 +222,13 @@ To be active your block models would need the `"tintindex" = [tint]` line in the
 Colormaps use a separate folder to be defined as they are a concept that works INDIPENDENT of blocks as it can be used by fluids particles and more.
 
 To _Link_ a colormap to a block you will however need to add the `colormap` field to your Block Properties. For more info refer to the dedicated Colormaps Page.
+
+Here's an example, referencing one of the built-in colormaps:
+
+```json
+{
+   "colormap": "minecraft:foliage_color"
+}
+```
+
+Note that if you JUST wish to add a colormap to a block you can also omit the `.json` configuration file and simply place a colormap `.png` in the right location in `/block_properties`. Again refer to the Colormap Page.
