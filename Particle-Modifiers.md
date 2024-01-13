@@ -11,7 +11,7 @@ Using the path `assets/[particle id namespace]/polytone/particle_modifiers/[part
 
 Inside this file you'll be able to place a list of Math Expression, one for each of the values you would like to modify. Here's an example
 
-```
+```json
 {
    "color": 34353,
    "size": SIZE * 2,
