@@ -13,7 +13,7 @@ This will be the format used:
 ```json
 {
    "[origin texture]": {
-      "[target biome id]: "[target texture path]"
+      "[target biome id]": "[target texture path]"
    }
 }
 ```
