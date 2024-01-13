@@ -14,7 +14,7 @@ The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[bi
 
 Here is an example of how the `.json` could look.
 
-```
+```json
 {
    "fog_color": 2324,
    "water_fog_color": 0,
