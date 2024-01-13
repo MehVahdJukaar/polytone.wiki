@@ -28,7 +28,7 @@ To do so you'll need to edit the `sounds.json` file in your resource pack at the
 You can reference the [Official Minecraft Wiki](https://minecraft.fandom.com/wiki/Sounds.json) for more info about this but here's a quick example:
 
 ```
-{
+json{
   "sound.zinc.hit": {
     "sounds": [
       {
