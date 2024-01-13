@@ -72,7 +72,9 @@ Once you have added your Colormap file the only thing you need to do is referenc
 }
 ```
 
-If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in `./block_properties` with the name of any block of your choosing and it will be assigned to that block.
+## Inlining
+
+If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in `/block_properties` or `/fluid_properties` with the name of any block/fluid of your choosing and it will be assigned to that block/fluid.
 For example to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
 
 Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
