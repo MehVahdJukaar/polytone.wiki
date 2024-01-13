@@ -10,7 +10,7 @@ The final file could look something like this
 
 Note that, color values **have to be hexadecimal**, unlike what you'll find everywhere else in this mod (which require decimal)
 
-```
+```properties
 map.grass=62803d
 map.sand=fcefc1
 map.cloth=eaeded
