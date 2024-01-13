@@ -15,7 +15,7 @@ This file will just contain the `colormap` field, being either a reference or in
 
 Here's an example:
 
-```
+```json
 {
   "colormap": "foliage_color"
 }
