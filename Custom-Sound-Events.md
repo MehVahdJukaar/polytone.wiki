@@ -1,6 +1,6 @@
-This feature is EXPERIMENTAL and could break at any time. Use with care.
+This feature is **EXPERIMENTAL **and could break at any time. Use with care.
 
-Polytone also allows to register custom Sount Events via Resource Pack.
+Polytone lets you register custom Sount Events via Resource Pack.
 
 This will be handy if you intend to use them in your SoundTypes via Custom Block Properties.
 
@@ -28,7 +28,6 @@ To do so you'll need to edit the `sounds.json` file in your resource pack at the
 You can reference the [Official Minecraft Wiki](https://minecraft.fandom.com/wiki/Sounds.json) for more info about this but here's a quick example:
 
 ```
-json
 {
   "sound.zinc.hit": {
     "sounds": [
@@ -40,7 +39,7 @@ json
     "subtitle": "subtitle.my_pack.zinc.hit"
   }
 }
-
+json
 ```
 
 Note that the content of the `"sounds"` object is a list contaning the path of the actual `.ogg` files that will be played. 
