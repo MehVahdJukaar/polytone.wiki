@@ -11,7 +11,7 @@ Let's see an example:
 
 ```json
 {
-  "block/bamboo_block_top": {
+  "minecraft:block/bamboo_block_top": {
      "minecraft:forest": "block/dirt",
      "plains": "minecraft:block/bedrock"
   }
