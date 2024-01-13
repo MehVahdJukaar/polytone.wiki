@@ -38,9 +38,9 @@ Syntax is as follows
 Each `Sampler` is responsible to sample your Colormap .png texture and needs to have the following attributs:
 
 
-* `default_color` (otional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
 * `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
 * `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
+* `default_color` (optional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
 * `triangular` (optional): Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
 
 Note that math expressions can use the following special functions and variables
