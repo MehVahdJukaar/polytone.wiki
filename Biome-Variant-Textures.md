@@ -9,7 +9,7 @@ or in `assets/[target block id namespace]/polytone/variant_textures/[target bloc
 Inside this file you'll have to define a Map of Texture locations to a Map of Biome ids to Texture locations.
 Let's see an example:
 
-```
+```json
 {
   "block/bamboo_block_top": {
      "minecraft:forest": "block/dirt",
