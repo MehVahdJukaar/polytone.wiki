@@ -27,7 +27,7 @@ To do so you'll need to edit the `sounds.json` file in your resource pack at the
 
 You can reference the [Official Minecraft Wiki](https://minecraft.fandom.com/wiki/Sounds.json) for more info about this but here's a quick example:
 
-```
+```json
 {
   "sound.zinc.hit": {
     "sounds": [
@@ -39,7 +39,7 @@ You can reference the [Official Minecraft Wiki](https://minecraft.fandom.com/wik
     "subtitle": "subtitle.my_pack.zinc.hit"
   }
 }
-json
+
 ```
 
 Note that the content of the `"sounds"` object is a list contaning the path of the actual `.ogg` files that will be played. 
