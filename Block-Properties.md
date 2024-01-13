@@ -279,7 +279,7 @@ Once you have added your Colormap file the only thing you need to do is referenc
 
 ```json
 {
-   "colormap": "[your pack name]:[your colormap name]
+   "colormap": "[your pack namespace]:[your colormap name]"
 }
 ```
 
