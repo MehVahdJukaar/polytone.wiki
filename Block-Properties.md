@@ -27,7 +27,7 @@ Below we'll see what you can put in it to change each of those features.
 
 To alter the sound of a block to an existing Sound Type simply add the string `"sound_type": "[sound type name]"`.
 The resoulting file could look like this:
-```
+```json
 {
    "sound_type": "sculk"
 }
@@ -147,7 +147,7 @@ Note that Polytone cannot (properly) register SoundEvents as those are not a cli
 Once you have choosen your Sound Events you can add them to the block by adding a `break_sound`, `place_sound`, `hit_sound`, `fall_sound` and `step_sound` field as follows. 
 You'll also be able to specify a `volume` and `pitch`, thought these two are optional
 
-```
+```json
 {
    "sound_type": {
       "break_sound": "block.wet_grass.break",
@@ -162,7 +162,7 @@ You'll also be able to specify a `volume` and `pitch`, thought these two are opt
 ```
 
 If you are feeling lazy you can also input a name of a _Block_ and it will work in `Copy Mode` using the function `copy()` For example this will copy whatever sound the Brewing Stand has:
-```
+```json
 {
    "sound_type": "copy(minecraft:brewing_stand)"
 }
@@ -171,7 +171,7 @@ If you are feeling lazy you can also input a name of a _Block_ and it will work 
 If you are feeling fancy and would like to not define a new sound event each time, you can also define that `sound_type` block in the `assets/[your pack name]/polytone/sound_types/[your sound type name].json` folder.
 The file you'll place there could be as follows:
 
-```
+```json
 {
    "break_sound": "block.wet_grass.break",
    "place_sound": "entity.witch.death",
@@ -183,7 +183,7 @@ The file you'll place there could be as follows:
 
 Then inside your _Custom Block Property_ file you'll be able to reference it using `"[your pack name]:[your sound type name]"`, as follows:
 
-```
+```json
 {
    "sound_type": "my_awesome_resource_pack:my_sound_event"
 }
@@ -195,7 +195,7 @@ Block Offset determines the position at which the block will be rendered in worl
 Its accepted values are: `none`, `xz`, `xyz`
 
 As an example to change `minecraft:sugar_cane` to have an offset on xz axis you would use
-```
+```json
 {
    "offset_type": "xz"
 }
@@ -208,7 +208,7 @@ To know the name of a Map Color simply refer to the table in the "Custom Colors"
 
 Here is an example where we change a block Map Color to use the `plant` map color:
 
-```
+```json
 {
    "map_color": "plant"
 }
@@ -260,7 +260,7 @@ For more info about Math Expressions Scripting visit its respective [Page](https
 
 Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -1 to apply the colormap to all Tint Inexes.
 
-```
+```json
 {
   "0" : {
     "default_color": 23433,
@@ -277,7 +277,7 @@ Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -
 
 Once you have added your Colormap file the only thing you need to do is reference it in all your Custom Block Property json files like so:
 
-```
+```json
 {
    "colormap": "[your pack name]:[your colormap name]
 }
@@ -290,7 +290,7 @@ Alternatively you can also define the colormap information inline directly in th
 For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap for grass block, only applying to the `"snowy"=false` state.
 Note that when done this way the Colormap .png must be placed in the `./block_properties/[my property].json` folder, following same convention as before.
 
-```
+```json
 {
    "colormap": {
       "-1": {
