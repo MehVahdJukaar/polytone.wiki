@@ -12,7 +12,7 @@ This means that you'll have to reboot your game every time you change these
 To add new sound events its super simple, simply add a list of comma separated sound event names in `assets/[your pack name]/polytone/sound_events.csv`
 Here's an example:
 
-```ini
+```plaintext
 sound.lead.place,
 sound.lead.break,
 sound.zinc.hit
