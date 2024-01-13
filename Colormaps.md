@@ -7,6 +7,7 @@ You can however also add them to either the `/block_properties` folder or the `/
 
 To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps`.
 
+
 ### Png Texture
 
 A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path: `assets/[your pack namespace]/polytone/colormaps/[your colormap name]_[tint index].png`.
@@ -14,15 +15,26 @@ A Colormap `.png` needs to be added for each tint index you intend to use (textu
 If you are only using 1 tint index you can omit the tint index information.
 
 
+Aa an Example let's say you have a blockmodel that uses `"tintindex = 1"` for one of its face. The texture file will be called something like mì `my_colormap_1.png`. Note the last underscore matching the ting index.
+
 ### Json Configuration
 
 Json configuration file is used to precisely define the sampler behavior of the colormap.
-You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color
+You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color (refer to Minecraft Wiki for more info).
 
-Must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
+It must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
 
 
 Inside your colormap json file you'll be able to define a map of `Tint Index` to `Sampler`.
+
+Syntax is as follows
+
+```json
+{
+  "[tint index]": "[sampler]"
+}
+```
+
 Each `Sampler` is responsible to sample your Colormap .png texture and needs to have the following attributs:
 
 
