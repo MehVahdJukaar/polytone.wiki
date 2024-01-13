@@ -12,7 +12,7 @@ Say for example the block you want to edit is `create:deployer`, then the file w
 Note that vanilla blocks dont _need _the `/minecraft` folder
 
 Here's how one of this files could look like:
-```
+```json
 {
   "sound_type": "stone",
   "map_color": "gold",
