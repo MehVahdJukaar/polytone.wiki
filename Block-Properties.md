@@ -231,4 +231,4 @@ Here's an example, referencing one of the built-in colormaps:
 }
 ```
 
-Note that if you JUST wish to add a colormap to a block you can also omit the `.json` configuration file and simply place a colormap `.png` in the right location in `/block_properties`. Again refer to the Colormap Page.
+Note that if you JUST wish to add a colormap to a block you can also omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_properties`. Again refer to the Colormap Page.
