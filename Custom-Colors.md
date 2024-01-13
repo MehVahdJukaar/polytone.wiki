@@ -113,7 +113,7 @@ This feature is deprecated and only exists for backwards compatibility. It is en
 Here's an example
 
 
-```
+```properties
 particle.minecraft:portal = 23223
 particle.poof = 0
 ```
@@ -124,7 +124,7 @@ Spawn egg colors can be changed by using the key `egg.spots.[full spawn egg item
 
 Here's an example
 
-```
+```properties
 egg.shell.minecraft:villager_spawn_egg = 23223
 egg.spots.minecraft:cow_spawn_egg = 23fa43
 ```
@@ -140,7 +140,7 @@ For legacy reason the key `potion.` will also work but this is DEPRECATED and on
 
 Here's an example
 
-```
+```properties
 effect.absorption = a32124
 effect.minecraft:poison = 12231
 ```
@@ -150,7 +150,7 @@ effect.minecraft:poison = 12231
 You know the drill by now.
 Note that these will also change according to dye color but will have priority
 
-```
+```properties
 sheep.white = ff00ff00
 sheep.red = 4
 ```
