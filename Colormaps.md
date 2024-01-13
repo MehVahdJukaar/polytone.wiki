@@ -1,1 +1,98 @@
-a
+Colormaps are a special object added by the mod. By themselves they do nothing but they can be _Attached_ to Fluids, Blocks and Particles and allow to vary each entry color properties.
+
+To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps` or `/block_properties` as explained as follows.
+
+### Png Texture
+
+A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path: `assets/[your pack namespace]/polytone/colormaps/[your colormap name]_[tint index].png`.
+
+If you are only using 1 tint index you can omit the tint index information.
+
+
+### Json Configuration
+
+Json configuration file is used to precisely define the sampler behavior of the colormap.
+You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color
+
+Must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
+
+
+Inside your colormap json file you'll be able to define a map of `Tint Index` to `Sampler`.
+Each `Sampler` is responsible to sample your Colormap .png texture and needs to have the following attributs:
+
+
+* `default_color` (otional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
+* `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
+* `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
+* `triangular` (optional): Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
+
+Note that math expressions can use the following special functions and variables
+For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
+
+| Special Function/Variable Name     | Description             |
+| ------------------- |----------------------------------------|
+| state_prop(int)     | Takes as argument the index of a BlockStateProperty of the block and spits out its value index |
+| rand()              | Spits ot a random number from 0 to 1 |
+| POS_X | X position of the block |
+| POS_Y | Y position of the block |
+| POS_Z | Z position of the block |
+| TEMPERATURE| Temperature value of the Biome at the current Position |
+| DOWNFALL | Humidify value of the Biome at the current Positon |
+
+Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -1 to apply the colormap to all Tint Inexes.
+
+```json
+{
+  "0" : {
+    "default_color": 23433,
+    "x_axis": "0.5+cos(POS_X*0.2)*0.5",
+    "y_axis": "0.5+sin(POS_Z*0.1)*0.5 + TEMPERATURE"
+  }
+  "1": {
+     "x_axis": "TEMPERATURE",
+     "y_axis": "1-HUMIDIFY",
+     "triangular": true
+  }
+}
+```
+
+Once you have added your Colormap file the only thing you need to do is reference it in all your Custom Block Property json files like so:
+
+```json
+{
+   "colormap": "[your pack namespace]:[your colormap name]"
+}
+```
+
+If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in `./block_properties` with the name of any block of your choosing and it will be assigned to that block.
+For example to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
+
+Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
+For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap for grass block, only applying to the `"snowy"=false` state.
+Note that when done this way the Colormap .png must be placed in the `./block_properties/[my property].json` folder, following same convention as before.
+
+```json
+{
+   "colormap": {
+      "-1": {
+         "x_axis": "TEMPERATURE",
+         "y_axis": "DOWNFALL",
+         "default_color": 4764952
+      }
+   }
+}
+```
+
+Below follows a list of all the already defined colormaps you can use incase you dont want to define your own. Note that `biome_sample` is the only that requires a texturefile as the others will just use the vanilla textures which you can override normally with your reource pack.
+
+
+| Default Colormaps | Description             |
+| ----------------|----------------------------------------|
+| grass_color | Vanilla grass biome color resolver |
+| foliage_color| Vanilla foliage biome color resolver|
+| water_color| Vanilla biome water color resolver|
+| biome_sample| Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
+| triangular_biome_sample| Samples with same logic as `grass_color` and requires a custom texture file|
+
+If you want to have something simple like a single color colormap, just set the samplers to 0 and give it a single pixel texture as colormap.
+At that point however you should consider using for your model a different colored texture instead
