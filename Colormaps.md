@@ -46,16 +46,6 @@ Each `Sampler` is responsible to sample your Colormap .png texture and needs to 
 Note that math expressions can use the following special functions and variables
 For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
 
-| Special Function/Variable Name     | Description             |
-| ------------------- |----------------------------------------|
-| state_prop(int)     | Takes as argument the index of a BlockStateProperty of the block and spits out its value index |
-| rand()              | Spits ot a random number from 0 to 1 |
-| POS_X | X position of the block |
-| POS_Y | Y position of the block |
-| POS_Z | Z position of the block |
-| TEMPERATURE| Temperature value of the Biome at the current Position |
-| DOWNFALL | Humidify value of the Biome at the current Positon |
-
 Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -1 to apply the colormap to all Tint Inexes.
 
 ```json
