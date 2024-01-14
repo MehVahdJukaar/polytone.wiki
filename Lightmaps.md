@@ -63,11 +63,12 @@ This means we wouldnt have control over which colors would be displayed at say 1
 
 
 Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number.
-Here is the ones that are builtin and you can use by Reference with their name:
 
-As you might have noticed these 2 fields can either be a Reference or an Expression.
 Their function is to essentially spit out a X value at which to sample the palette you provide. Their output goes from 0 to 1 but will be normalize depending on your Lightmap width. This means that if a _getter_ spits out 0.5, the game will pick the center row of your Lightmap at that instant.
 
+As you might have noticed these 2 fields can either be a Reference or an Expression.
+
+Here is a list of the already defined ones you can use by Reference.
 
 | Getter | Explanation|
 |---|---|
