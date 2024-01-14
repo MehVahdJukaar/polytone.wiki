@@ -34,7 +34,7 @@ In addition to adding one or more texture files you can also add a `.json` file 
 | Parameter | Default value | Function |
 |---|----|----|
 |`sky_getter`| `default` | determines how the game calculates which X axis pixel to choose from the Sky Lightmap (upper 16 pixels).|
-|`torch_getter`| `default` | determines how the game calculates which X axis pixel to choose from the Torch Lightmap (lower 16 pixels).|
+|`torch_getter`| `random` | determines how the game calculates which X axis pixel to choose from the Torch Lightmap (lower 16 pixels).|
 |`lightning_strike_columns`| true| true if last column should represent lightning strike colors.|
 | `sky_lerp_factor`| 0.5 | affects sky colors iterpolation time. Set to 0 to have instant transitions. Set to a higher numbers to have smoother transition between colors.|
 | `sorch_lerp_factor`| 0 | affects sky colors iterpolation time. Best to keep it low if you intend to use torch flicker.|
@@ -50,3 +50,21 @@ Let's see an example first
    "torch_lerp_factor": 0.001
 }
 ```
+
+### Torch and Sky Getters
+
+Getters are an advanced`` concept that give you fine grained control over WHICH colors are displayed at WHAT TIME during the day.
+
+As you might have noticed these 2 fields can either be a Reference or an Expression.
+Their function is to essentially spit out a X value at which to sample the palette you provide. Their output goes from 0 to 1 but will be normalize depending on your Lightmap width. This means that if a _getter_ spits out 0.5, the game will pick the center row of your Lightmap at that instant.
+
+Why is this useful? These getters allow you to have fine grained control over what colors get displayed over the span of a day or even while raining / thundering. For example Vanilla behavior only samples from the first to the last row in a short time window at dusk and dawn. For the rest of the day the game will always either pick the last or first column. This means we wouldnt have control over which colors would be displayed at say 10 in the morning!
+
+Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number.
+Here is the ones that are builtin and you can use by Reference with their name:
+
+| Getter | Explanation|
+|---|---|
+|`default`|Vanilla sampler. Essentially a slanted Square Wave function that returns 0 for most of the night, 1 for most of the day and goes from 0 to 1 from dawn to dusk.|
+|`smooth`|A sine wave. Starts at 0 at midning and smoothly rises to 1 at mid day following a sine curve|
+|`linear`|A Sawtooth Wave. Starts at 0 at midnight, rires linearly to 1 at noon to then fall back down to 0. Useful if you want to have equally spaced colors for every hour of (half of a) day|
