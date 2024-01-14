@@ -54,7 +54,9 @@ Let's see an example first
 ### Torch and Sky Getters
 
 Getters are an advanced`` concept that give you fine grained control over WHICH colors are displayed at WHAT TIME during the day.
+
 Why is this useful? 
+
 Vanilla behavior only samples from the first to the last row in a short time window at dusk and dawn. For the rest of the day the game will always either pick the last or first column. This means we wouldnt have control over which colors would be displayed at say 10 in the morning or cant have a unique color during Dawn that is not the same as Dusk!
 
 
