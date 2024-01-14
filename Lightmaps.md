@@ -25,3 +25,16 @@ By adding the string `_thunder` or `_rain` at the very end of your texture file 
 Note that if you dont the game will follow its normal logic, sampling the lightmap using lower skylight valye when its raining and thundering (say from 0 skylight to 10 instead of 15).
 
 If you do however define them know that by default their sampling behavior will span the entire lightmap meaning you are likely want to darken them manually.
+
+## Lightmap Configuration
+
+In addition to adding one or more texture files you can also add a `.json` file to provide additional configuration. It can contain the following entries:
+
+
+| Parameter | Default value | Function |
+|---|----|----|
+|`sky_getter`| `default` | determines how the game calculates which X axis pixel to choose from the Sky Lightmap (upper 16 pixels).|
+|`torch_getter`| `default` | determines how the game calculates which X axis pixel to choose from the Torch Lightmap (lower 16 pixels).|
+|`lightning_strike_columns`| true| true if last column should represent lightning strike colors.|
+| `sky_lerp_factor`| 0.5 | affects sky colors iterpolation time. Set to 0 to have instant transitions. Set to a higher numbers to have smoother transition between colors.|
+| `sorch_lerp_factor`| 0 | affects sky colors iterpolation time. Best to keep it low if you intend to use torch flicker.|
