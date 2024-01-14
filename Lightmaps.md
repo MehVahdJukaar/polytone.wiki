@@ -11,3 +11,17 @@ This texure cannot be edited and the game darkens it/ brightens it as the time o
 
 
 Polytone lightmap feature allows to fully customize the lightmap behavior through the use of some Lightmap Textures
+
+To create a Lightmap, just like Colormaps, you'll need a .png file and optionally a .json configuration file. These have to be at the location `assets/[target dimension namespace]/polytone/lightmaps/[target dimension name].png` (preferred) or `assets/[your mod namespace]/polytone/lightmaps/[target dimension namespace]/[target dimension name].png`
+Once again both files will need to have the same name to be associated with eachother.
+
+As you might have noticed Lightmaps are per dimension. They will work for both modded and vanilla ones.
+
+
+
+### Rain and Thunder Lightmaps
+
+By adding the string `_thunder` or `_rain` at the very end of your texture file you'll be able to define lightmaps specific for those events. Note that if you do the .json file will need its normal name. Obviously adding these extra textures is optional.
+Note that if you dont the game will follow its normal logic, sampling the lightmap using lower skylight valye when its raining and thundering (say from 0 skylight to 10 instead of 15).
+
+If you do however define them know that by default their sampling behavior will span the entire lightmap meaning you are likely want to darken them manually.
