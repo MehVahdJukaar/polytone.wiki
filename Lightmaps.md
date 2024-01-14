@@ -19,7 +19,7 @@ As you might have noticed Lightmaps are per dimension. They will work for both m
 
 
 
-### Rain and Thunder Lightmaps
+## Rain and Thunder Lightmaps
 
 By adding the string `_thunder` or `_rain` at the very end of your texture file you'll be able to define lightmaps specific for those events. Note that if you do the .json file will need its normal name. Obviously adding these extra textures is optional.
 Note that if you dont the game will follow its normal logic, sampling the lightmap using lower skylight valye when its raining and thundering (say from 0 skylight to 10 instead of 15).
