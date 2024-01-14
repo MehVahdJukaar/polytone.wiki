@@ -68,3 +68,19 @@ Here is the ones that are builtin and you can use by Reference with their name:
 |`default`|Vanilla sampler. Essentially a slanted Square Wave function that returns 0 for most of the night, 1 for most of the day and goes from 0 to 1 from dawn to dusk.|
 |`smooth`|A sine wave. Starts at 0 at midning and smoothly rises to 1 at mid day following a sine curve|
 |`linear`|A Sawtooth Wave. Starts at 0 at midnight, rires linearly to 1 at noon to then fall back down to 0. Useful if you want to have equally spaced colors for every hour of (half of a) day|
+|`default_2`|Like default but with twice the resolution. Stays at 0 from midnight to dawn, then rises to 0.5 and stays there for mostof the day. Then rises again to 1 and stays there from sundown to midning|
+|`smooth_2`|Just like smooth but twice the resolution. Half sine wave from midning at 0 to noon at 0.5. Then from 0.5 to 1 from noon to midning|
+|`linear_2`|Rises linearly from 0 at midning to 0.5 at noon and continues linearly till 1 shortly before midning|
+
+As you can see the ones marked with `_2` have the characteristic of being a Two-Way Function meaning that they map each time of day to an unique value. This can be very useful if say you want yo give a dark red color to dawn and a brigh yellow color to sunset as by default those 2 times of days would map to the same Lightmap X values.
+
+If you still want even more control you can define your own Getter using an Expression (see related page), just as follows:
+
+```json
+{
+   "sky_getter": "(TIME<0.5)*0.5 + RAIN*0.5"
+}
+```
+This silly example will return Lightmap X position 0 when time is day (<0.5) and 0.5 when night, all offsetted by the value of rain amount.
+Essentially this way first column of your Lightmap would be for day and no rain, following ones till mid texture would be day & rain, and then the same for night for the other hald of the texture.
+
