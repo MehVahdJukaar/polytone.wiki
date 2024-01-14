@@ -54,14 +54,16 @@ Let's see an example first
 ### Torch and Sky Getters
 
 Getters are an advanced`` concept that give you fine grained control over WHICH colors are displayed at WHAT TIME during the day.
+Why is this useful? 
+Vanilla behavior only samples from the first to the last row in a short time window at dusk and dawn. For the rest of the day the game will always either pick the last or first column. This means we wouldnt have control over which colors would be displayed at say 10 in the morning or cant have a unique color during Dawn that is not the same as Dusk!
+
+
+Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number.
+Here is the ones that are builtin and you can use by Reference with their name:
 
 As you might have noticed these 2 fields can either be a Reference or an Expression.
 Their function is to essentially spit out a X value at which to sample the palette you provide. Their output goes from 0 to 1 but will be normalize depending on your Lightmap width. This means that if a _getter_ spits out 0.5, the game will pick the center row of your Lightmap at that instant.
 
-Why is this useful? These getters allow you to have fine grained control over what colors get displayed over the span of a day or even while raining / thundering. For example Vanilla behavior only samples from the first to the last row in a short time window at dusk and dawn. For the rest of the day the game will always either pick the last or first column. This means we wouldnt have control over which colors would be displayed at say 10 in the morning!
-
-Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number.
-Here is the ones that are builtin and you can use by Reference with their name:
 
 | Getter | Explanation|
 |---|---|
