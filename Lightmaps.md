@@ -71,7 +71,8 @@ Their function is to essentially spit out a X value at which to sample the palet
 
 | Getter | Explanation|
 |---|---|
-|`default`|Vanilla sampler. Essentially a slanted Square Wave function that returns 0 for most of the night, 1 for most of the day and goes from 0 to 1 from dawn to dusk.|
+|`random`|Default torch sampler. Randomly spits out a number between 0 and 1 each frame| 
+|`default`|Vanilla sky sampler. Essentially a slanted Square Wave function that returns 0 for most of the night, 1 for most of the day and goes from 0 to 1 from dawn to dusk.|
 |`smooth`|A sine wave. Starts at 0 at midning and smoothly rises to 1 at mid day following a sine curve|
 |`linear`|A Sawtooth Wave. Starts at 0 at midnight, rires linearly to 1 at noon to then fall back down to 0. Useful if you want to have equally spaced colors for every hour of (half of a) day|
 |`default_2`|Like default but with twice the resolution. Stays at 0 from midnight to dawn, then rises to 0.5 and stays there for mostof the day. Then rises again to 1 and stays there from sundown to midning|
