@@ -121,13 +121,14 @@ particle.poof = 0
 
 ## Spawn Egg Colors
 
-Spawn egg colors can be changed by using the key `egg.spots.[full spawn egg item id]` or `egg.shell.[full spawn egg item id]`
+Spawn egg colors can be changed by using the key `egg.spots.[full spawn egg item id]` or `egg.shell.[full spawn egg item id]`. If the entity spawn egg follows standard namig convention you can also omit the `_spawn_egg` part
 
 Here's an example
 
 ```properties
 egg.shell.minecraft:villager_spawn_egg = 23223
 egg.spots.minecraft:cow_spawn_egg = 23fa43
+egg.shell.pig = -1
 ```
 
 
@@ -137,13 +138,16 @@ To change a Mob Effect (the ones you get from potions and similar) color you can
 
 Note that the id is the one of the Mob Effect and not the one of the Potion!
 
-For legacy reason the key `potion.` will also work but this is DEPRECATED and only there to assure backward compatibility with Optifine packs. Potions and Mob effects are 2 different things in the game, the correct name is Mob Effect
+For legacy reason the key `potion.` will also work but this is DEPRECATED and only there to assure backward compatibility with Optifine packs. Potions and Mob effects are 2 different things in the game, the correct name is Mob Effect.
+You can also change the Water Bottle and Empty Potion colors using the special keywords `water` and `empty`.
 
 Here's an example
 
 ```properties
 effect.absorption = a32124
 effect.minecraft:poison = 12231
+effect.water = 0000bb
+effect.empty = 444444
 ```
 
 ## Sheep Fur Colors
