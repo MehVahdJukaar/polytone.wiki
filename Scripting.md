@@ -88,7 +88,8 @@ Here will be a list of function and variables specific to certain scopes:
 ### Colormaps
 |Functions| Explanation |
 |---|---|
-|state_prop(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has
+|state_prop_i(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has. |
+|state_prop(index)| Same as the one above but returns normalized float value from 0 to 1 instead. If your block has just 1 property you can easily use this single function as your X Getter to have the x axis map to each property state (I.E. for crop blocks)|
 
 |Variables| Explanation|
 |----|----|
