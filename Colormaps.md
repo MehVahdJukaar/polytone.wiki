@@ -1,6 +1,6 @@
-# Colormaps
 
 NOTE: If you are using Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), Colormaps will be completely off until they fix.
+
 
 Colormaps are a special object added by the mod. By themselves they do nothing but they can be _Attached_ to Fluids, Blocks and Particles and allow to vary each entry color properties.
 
