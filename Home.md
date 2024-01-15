@@ -1,4 +1,4 @@
-# Welcome to the slotify wiki!
+# Welcome to the Polytone Wiki!
 
 ## Getting started
 
