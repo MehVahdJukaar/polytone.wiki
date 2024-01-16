@@ -20,15 +20,15 @@ Here is an example of a simple gui modifier. Following will be a more in depth e
 ```json
 {  
   "target_type": "menu_id",  
-    "target": "generic_9x3",  
-    "slot_modifiers": [  
+  "target": "generic_9x3",  
+  "slot_modifiers": [  
     {  
       "slots": "27->62",  
       "x_offset": 0,  
       "y_offset": 7  
     }  
   ],  
-    "sprites": [  
+  "sprites": [  
     {  
       "x": -8,  
       "y": -8,  
