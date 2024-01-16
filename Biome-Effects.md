@@ -48,7 +48,7 @@ Note that we only care about the `"Effects"` sub section and copy paste it in th
 
 https://misode.github.io/worldgen/biome/
 
-For redundancy here is some images
+For redundancy here is an image showing the revelant section on Misode website as well as the output json you can copy.
 
 ![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/be11567b-051e-4494-94aa-fdeac8001f91)
 
