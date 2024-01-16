@@ -14,7 +14,9 @@ These include:
 * Music
 * Biome Sounds
 
-The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[biome path].json` (recommended) or in `assets/[your pack namespace]/polytone/biome_effects/[biome namespace]/[biome path].json`. For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_effects/glimmering_weald.json`
+The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[biome path].json` (recommended) or in `assets/[your pack namespace]/polytone/biome_effects/[biome namespace]/[biome path].json`.
+
+For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_effects/glimmering_weald.json`
 
 
 Here is an example of how the `.json` could look.
@@ -34,6 +36,8 @@ Here is an example of how the `.json` could look.
 ```
 
 Note that all fields are optional.
+
+## Vanilla References
 
 There are many more parameters you can add here, however this file serializes exactly the same as a vanilla BiomeSpecialEffect object found in any biome definition.
 
