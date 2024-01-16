@@ -44,16 +44,16 @@ This is a simple gui modifier for the normal chest. It places a 16x16 sprite of 
 
 
 ## JSON Structure
-### "target_type"
-The "target_type" can either be "menu_class", "menu_id", "screen_title" or "screen_class", depending on which GUI you want to modify. The latter two do not support slot modifications.
+### target_type
+The `target_type` can either be `menu_class`, `menu_id`, `screen_title` or `screen_class`, depending on which GUI you want to modify. The latter two do not support slot modifications.
 
-The "target" defines which GUI is being targeted, when "menu_class" is the target type, you will need an obfuscated class path.
+The `target` field defines which GUI is being targeted, when `menu_class` is the target type, you will need the class obfuscated class path like shown below.
 ```json
     "target_type": "menu_class",  
     "target": "net.minecraft.class_1723"
 ```
 
-If the "target_type" is set to "menu_id", you will need to use one of the predefined GUI names as the "target", the full list can be found [further down](https://github.com/MehVahdJukaar/slotify/wiki#menu_id-target-list).
+If the `target_type` is set to `menu_id`, you will need to use one of the predefined GUI names as the `target`, the full list can be found [further down](https://github.com/MehVahdJukaar/slotify/wiki#menu_id-target-list).
 ```json
     "target_type": "menu_id",  
     "target": "generic_9x6"
