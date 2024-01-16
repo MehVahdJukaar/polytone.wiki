@@ -161,7 +161,7 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 "x_offset" and "y_offset" are used to offset the targeted button like slots.  
 "width_increment" modifies the width of the targeted button.
-```
+```json
     [  
       {  
         "x_offset": 5,  
@@ -173,14 +173,14 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 ### "title_offset"
 "title_x_offset" and "title_y_offset" move the title text of the GUI/screen.
-```
+```json
       "title_x_offset": -14,  
       "title_y_offset": 20  
 ```
 
 ### "label_offset"
 "label_x_offset" and "label_y_offset" move the label text of the GUI/screen.
-```
+```json
       "label_x_offset": -14,  
       "label_y_offset": 20  
 ```
