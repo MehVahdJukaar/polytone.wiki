@@ -45,7 +45,19 @@ This is a simple gui modifier for the normal chest. It places a 16x16 sprite of 
 
 ## JSON Structure
 ### target_type
-The `target_type` can either be `menu_class`, `menu_id`, `screen_title` or `screen_class`, depending on which GUI you want to modify. The latter two do not support slot modifications.
+
+The `target_type` can either be one of the following values:
+
+| `target_type` value| Required `target` Content | Can modify slots? |
+|----|-----|---|
+|`menu_class`|Obfuscated full class path of target Menu class|yes|
+|`menu_id`|Registry name of the Menu you are targeting|yes|
+|`screen_title`|Tile name of Screen|no|
+|`screen_class`|Obfuscated full class path of target Screen class|no|
+
+Note that all the `_class` types can also work with non obfuscated / non fully qualified class paths in some circumstances.
+
+Here below is an example for each:
 
 The `target` field defines which GUI is being targeted, when `menu_class` is the target type, you will need the class obfuscated class path like shown below.
 ```json
