@@ -44,6 +44,16 @@ This is a simple gui modifier for the normal chest. It places a 16x16 sprite of 
 
 
 ## JSON Structure
+
+Each modifier can contain these fields:
+
+|Field | Function|
+|----|----|
+|`target_type`| Type of GUI to target|
+|`slots_modifiers`|Slot modification logic|
+|`special_offsets`|Contains some special offset parameters for some specific GUI|
+|`sprites`|Extra images to render on the Screen|
+
 ### target_type
 
 The `target_type` is used to determine which GUI to target.
@@ -107,7 +117,6 @@ Here is a list of all the parameters and their use
 |`y_offset`| Screen Y pixel offset|
 |`color`| Slot Highlight primary color|
 |`color2`| Slot Highlight secondary color|
-|`special_offsets`|Contains some special offset parameters for some specific GUI|
  
 The slot numbers are the ones are assigned to each slot, for figuring out which slot has which number, you can use [this website](https://wiki.vg/Inventory)
 
