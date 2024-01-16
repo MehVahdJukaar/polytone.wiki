@@ -1,4 +1,9 @@
-The `biome_effects` subfolder allows you to define a .json configuration file for each biome where you will be able to tweak all its rendering parameters such as:
+# Biome Effects
+
+Biome Effects feature allows you to tweak all the rendering parameters of a biome using a Resource Pack (client sided) insteaed of a Data Pack like its usually done.
+
+These include:
+
 * Water Color
 * Fog Color
 * Water Fog Color
