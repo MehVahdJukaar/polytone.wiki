@@ -61,7 +61,7 @@ Here is what each of the target types are:
 |----|-----|---|
 |`menu_class`|Obfuscated full class path of target Menu class|yes|
 |`menu_id`|Registry name of the Menu you are targeting|yes|
-|`screen_title`|Tile name of Screen|no|
+|`screen_title`|Sceen title's translation key|no|
 |`screen_class`|Obfuscated full class path of target Screen class|no|
 
 Note that all the `_class` types can also work with non obfuscated / non fully qualified class paths in some circumstances.
