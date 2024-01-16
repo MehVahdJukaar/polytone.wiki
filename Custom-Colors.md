@@ -1,16 +1,16 @@
 # Custom Colors
 
 Custom Colors feature allows to change some hardcoded color values via a simple text file in your **Resource Pack**.
-This system uses the same forma as Optifine one, ensuring backwards compatibility with old packs. 
-However many new features have been added which are only available through this mod.
 
-To start create a `color.properties` file in `assets/[your pack namespace]/polytone/color.properties`. Using the Optifine location also works.
-Using `assets/minecraft/polytone/color.properties` will also work but note that like its usually the case for resource packs only one file with same path can exist so its better to use your own location to provide compatibility with other packs.
+This system uses the same format as Optifine one, ensuring backwards compatibility with old packs. 
+
+While existing old packs should load up fine, note however that, since new features have been added, all the following information should be considered only relevant to Polytone itself. Old aliases won't be mentioned.
+
+
+These properties are defined in a `color.properties` or `colors.json` file located in `assets/[your pack namespace]/polytone/color.properties` or in `assets/[your pack namespace]/polytone/colors.json`
 
 Inside the file you will be able to insert a list of color names and their **HEX** color value. 
-The final file could look something like this
-
-Note that, color values **have to be hexadecimal**, unlike what you'll find everywhere else in this mod (which require decimal)
+The final file could look something like this:
 
 ```properties
 map.grass = 62803d
@@ -20,7 +20,36 @@ dye.white = 0
 dye.white.firework = 04343
 ```
 
-The available ones are as follows. Note that using Optifine format these might have some older names (not listed here). These are the official names sued by Mojang so it is not encouraged to use the legacy ones.
+## Properties vs Json
+
+As you might nave noticed `.properties` and `.json` are 2 of the supported schema, with the Properties file being there for legacy reason as its more familiar to resource pack creator and its simplidify suits itself well for a string to color mapping system such as this one.
+
+You can however also use the more modern `.json` schema if you so prefer.
+
+Here's an example of two files in the different schemas having equivalent semantics:
+
+```properties
+dye.black.firework = e3223
+dye.black.text = 23532
+dye.yellow.text = 8
+map.grass = 777
+```
+```json
+{
+  "dye": {
+     "black": {
+        "firework": "e3223",
+        "text": "23532"
+     }
+     "yellow": {
+        "text": "8"
+     }
+  }
+  "map": {
+     "grass": "777"
+  }
+}
+```
 
 ## Map Colors:
 These are the 64 separate colors that can be displayed on a map. Each block can have one associated. Note that if you want to change which block has a certain color instead of changing that color value you should refer the (link) Custom Block Properties section.
