@@ -93,8 +93,22 @@ The "target_type" "screen_class" refers to specific screen classes and needs the
 ```
 Do note that "screen_title" takes priority when layered with "menu_id"
 
-### "slot_modifiers"
-Slot modifiers can be used to tweak the position of the specified GUI's slots on screen.  
+### slot_modifiers
+Slot modifiers can be used to tweak the position of the specified GUI's slots on screen. 
+
+Note the square brackets denote a list meaning you can define multiple modifiers in the same `slots_modifier` field.
+
+Here is a list of all the parameters and their use
+
+|Parameter| Content |
+|--|--|
+|`slots`| Slots to target|
+|`x_offset`| Screen X pixel offset|
+|`y_offset`| Screen Y pixel offset|
+|`color`| Slot Highlight primary color|
+|`color2`| Slot Highlight secondary color|
+|`special_offsets`|Contains some special offset parameters for some specific GUI|
+ 
 The slot numbers are the ones are assigned to each slot, for figuring out which slot has which number, you can use [this website](https://wiki.vg/Inventory)
 
 They can be defined either as an integer,
@@ -118,7 +132,7 @@ as an array of integers
         }
       ]
 ```
-or as a string formatted as "[slot]->[slot]".
+or as a string formatted as "[from slot]->[to slot]".
 ```json
     "slot_modifiers": [  
         {
@@ -130,16 +144,17 @@ or as a string formatted as "[slot]->[slot]".
         }
       ]
 ```
-The specified slots' locations can be modified using "x_offset" and "y_offset" with an integer.  
-Their hover color can be changed using "color", "color2" and the #hexcode as a string.
+The specified slots' locations on the screen can be modified using `x_offset` and `y_offset` with an integer representing the offset in screen pixels.  
+
+Their hover color can be changed using `color`, `color2` and the #hexcode as a string.
 
 The "special_offsets" currently only includes "player" (the survival inventory player model), which can be modified in the same way as slots (excluding color).
 ```json
     "special_offsets": {  
-    "player": {  
-      "x_offset": 35,  
-      "y_offset": 0  
-      }  
+      "player": {  
+        "x_offset": 35,  
+        "y_offset": 0  
+       }  
     }
 ```
 
