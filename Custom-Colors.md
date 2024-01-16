@@ -1,7 +1,8 @@
+# Custom Colors
 
-Custom Colors feature allows to change some hardcoded color values via a simple text file in your **resource packs**.
+Custom Colors feature allows to change some hardcoded color values via a simple text file in your **Resource Pack**.
 This system uses the same forma as Optifine one, ensuring backwards compatibility with old packs. 
-However new features have been added which are only available through this mod.
+However many new features have been added which are only available through this mod.
 
 To start create a `color.properties` file in `assets/[your pack namespace]/polytone/color.properties`. Using the Optifine location also works.
 Using `assets/minecraft/polytone/color.properties` will also work but note that like its usually the case for resource packs only one file with same path can exist so its better to use your own location to provide compatibility with other packs.
