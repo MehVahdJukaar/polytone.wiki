@@ -46,7 +46,16 @@ This is a simple gui modifier for the normal chest. It places a 16x16 sprite of 
 ## JSON Structure
 ### target_type
 
-The `target_type` can either be one of the following values:
+The `target_type` is used to determine which GUI to target.
+
+When it comes to GUI, game uses two types of concepts:
+* Screens: represent what a player actually sees.
+* Menu: a server side abstraction that handles Slots and communicates them to its own Screen.
+
+Different targeting strategies are thus requires as not all Screens have a Menu and only Menu have a unique Registry ID associated with them.
+Both of them can have unique classes.
+
+Here is what each of the target types are:
 
 | `target_type` value| Required `target` Content | Can modify slots? |
 |----|-----|---|
