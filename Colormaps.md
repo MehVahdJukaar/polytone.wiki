@@ -50,16 +50,9 @@ Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -
 
 ```json
 {
-  "0" : {
-    "default_color": 23433,
-    "x_axis": "0.5+cos(POS_X*0.2)*0.5",
-    "y_axis": "0.5+sin(POS_Z*0.1)*0.5 + TEMPERATURE"
-  }
-  "1": {
-     "x_axis": "TEMPERATURE",
-     "y_axis": "1-HUMIDIFY",
-     "triangular": true
-  }
+  "default_color": 23433,
+  "x_axis": "0.5+cos(POS_X*0.2)*0.5",
+  "y_axis": "0.5+sin(POS_Z*0.1)*0.5 + TEMPERATURE"
 }
 ```
 
@@ -74,6 +67,9 @@ Once you have added your Colormap file the only thing you need to do is referenc
 ## Inlining
 
 If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in `/block_properties` or `/fluid_properties` with the name of any block/fluid of your choosing and it will be assigned to that block/fluid.
+
+### In Block Properties
+
 For example to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
 
 Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
@@ -83,7 +79,7 @@ Note that when done this way the Colormap .png must be placed in the `./block_pr
 ```json
 {
    "colormap": {
-      "-1": {
+      "1": {
          "x_axis": "TEMPERATURE",
          "y_axis": "DOWNFALL",
          "default_color": 4764952
@@ -91,6 +87,24 @@ Note that when done this way the Colormap .png must be placed in the `./block_pr
    }
 }
 ```
+Note that if you intend to only have a tint applied to ALL tint indexes you can omit the `"[tint index]":{}` part and straight out define a colormap like you would in Fluid Properties here below.
+
+### In Fluid Properties
+
+These work exactly the same as block properties except you wont have to define any logic related to the tint index. As such the json can be as follows:
+
+```json
+{
+   "colormap": {
+      "x_axis": "state_prop(0)",
+      "y_axis": "0",
+   }
+}
+```
+
+In this specific example we are creating a colormap for Wheat Block using a 7x1 texture. The sampler will look up the `AGE` BlockState Property (the only property that block has, hence why index 0) and sample one of the 15 columns accordingly.
+
+## Default Colormaps
 
 Below follows a list of all the already defined colormaps you can use incase you dont want to define your own. Note that `biome_sample` is the only that requires a texturefile as the others will just use the vanilla textures which you can override normally with your reource pack.
 
