@@ -109,7 +109,6 @@ These work exactly the same as block properties except you wont have to define a
 }
 ```
 
-
 ## Default Colormaps
 
 Below follows a list of all the already defined colormaps you can use incase you dont want to define your own. Note that `biome_sample` is the only that requires a texturefile as the others will just use the vanilla textures which you can override normally with your reource pack.
