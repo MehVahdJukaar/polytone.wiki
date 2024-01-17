@@ -17,5 +17,5 @@ Here's a list of all the Wiki pages:
 * [Block Properties](https://github.com/MehVahdJukaar/polytone/wiki/Block-Properties)
 * [Custom Sounds](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Sound-Events)
 * [Fluid Properties](https://github.com/MehVahdJukaar/polytone/wiki/Fluid-Properties)
-
-
+* [Gui Modifiers](https://github.com/MehVahdJukaar/polytone/wiki/Gui-Modifiers)
+* [Lightmaps](https://github.com/MehVahdJukaar/polytone/wiki/Lightmaps)
