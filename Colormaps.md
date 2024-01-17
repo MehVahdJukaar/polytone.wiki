@@ -36,17 +36,7 @@ You can omit it to have the vanilla biome `temperature/humidity` sampler used in
 It must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
 
 
-Inside your colormap json file you'll be able to define a map of `Tint Index` to `Sampler`.
-
-Syntax is as follows
-
-```json
-{
-  "[tint index]": "[sampler]"
-}
-```
-
-Each `Sampler` is responsible to sample your Colormap .png texture and needs to have the following attributs:
+Each Json can needs to have the following attributes
 
 
 * `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
@@ -54,7 +44,6 @@ Each `Sampler` is responsible to sample your Colormap .png texture and needs to 
 * `default_color` (optional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
 * `triangular` (optional): Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
 
-Note that math expressions can use the following special functions and variables
 For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
 
 Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -1 to apply the colormap to all Tint Inexes.
