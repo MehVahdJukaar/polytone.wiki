@@ -92,6 +92,7 @@ Note that when done this way the Colormap `.png` must be placed in the `./block_
 In this specific example we are creating a colormap for Wheat Block using a 7x1 texture. The sampler will look up the `AGE` BlockState Property (the only property that block has, hence why index 0) and sample one of the 15 columns accordingly.
 
 
+
 Note that if you intend to only have a tint applied to ALL tint indexes you can omit the `"[tint index]":{}` part and straight out define a colormap like you would in Fluid Properties here below.
 
 ### In Fluid Properties
