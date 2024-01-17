@@ -9,9 +9,10 @@ Using _Custom Block Properties_ you will be able to change many features of a sp
 ## Getting started
 
 First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json` (recommended) or in `assets/[your pack namespace]/polytone/block_properties/[block namespace]/[block name].json`.
+
 Say for example the block you want to edit is `create:deployer`, then the file will be `assets/create/polytone/block_properties/deployer.json`
 
-Note that vanilla blocks dont _need _the `/minecraft` folder
+Note that for vanilla blocks you can omit the `/minecraft` folder incase you are using the second location.
 
 Here's how one of this files could look like:
 ```json
@@ -144,7 +145,7 @@ Here is a list of existing vanilla Sound Types:
 
 You can also define your own Sound Types. To do so you'll have to consult the minecraft wiki for a list of existing Sound Events or use the `playsound` command auto suggestion feature.
 
-Note that Polytone cannot (properly) register SoundEvents as those are not a client side concept. To do so, if you need to, you'll have to use a mod like _KubeJs_ or use the highly experimental Polytone [Custom Sound Events](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Sound-Events) feature. Once you have registered one you can reference it in your SoundType file.
+Note that to add NEW Sound Events (aka you want to add a new .ogg file), you can refer to the [Custom Sound Events Page](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Sound-Events).
 
 Once you have choosen your Sound Events you can add them to the block by adding a `break_sound`, `place_sound`, `hit_sound`, `fall_sound` and `step_sound` field as follows. 
 You'll also be able to specify a `volume` and `pitch`, thought these two are optional
