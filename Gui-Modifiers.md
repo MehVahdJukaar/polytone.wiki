@@ -236,7 +236,8 @@ These are used to target the buttons upper left corner, the coordinates are meas
       "label_y_offset": 20  
 ```
 
-## "menu_id" target list
+## Vanilla Menu Registry ID target list
+
 * generic_9x1
 * generic_9x2
 * generic_9x3
