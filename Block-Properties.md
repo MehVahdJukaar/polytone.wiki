@@ -1,10 +1,12 @@
-Using _Custom Block Properties_ you will be able to change many features of a specific block such as:
+Block Properties
+
+Using _Custom Block Properties_ you will be able to change many features of a specific Blocks such as:
 * Block Sound
 * Block Offset
 * Block Map Color
 * Block Colormap
 
-Doing so is very simple!
+## Getting started
 
 First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json` (recommended) or in `assets/[your pack namespace]/polytone/block_properties/[block namespace]/[block name].json`.
 Say for example the block you want to edit is `create:deployer`, then the file will be `assets/create/polytone/block_properties/deployer.json`
