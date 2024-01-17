@@ -180,7 +180,7 @@ The file you'll place there could be as follows:
    "break_sound": "block.wet_grass.break",
    "place_sound": "entity.witch.death",
    "hit_sound": "minecraft:wet_grass.break",
-   "fall_sound": "block.bamboo.step"
+   "fall_sound": "block.bamboo.step",
    "step_sound": "block.bamboo.step"
 }
 ```
