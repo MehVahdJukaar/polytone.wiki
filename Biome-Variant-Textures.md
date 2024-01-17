@@ -10,7 +10,7 @@ As on now this feature only works on **FORGE**.
 
 ## Json Format
 
-To do so you'll need to define a `.json` in `assets/[target block namespace]/polytone/variant_textures/[target block name].json` (preferred)
+To start you'll need to define a `.json` in `assets/[target block namespace]/polytone/variant_textures/[target block name].json` (preferred)
 or in `assets/[your pack name]/polytone/variant_textures/[target block namespace]/[target block name].json`.
 
 Inside this file you'll have to define a Map of Texture locations to a Map of Biome ids to Texture locations.
