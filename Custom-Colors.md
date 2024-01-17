@@ -192,7 +192,7 @@ sheep.red = 4
 
 ## Text Colors
 
-The game has 16 color codes that you can use in books, signs and similar. Their names do not match the dye color names so be sure to check them on the Minecraft Wiki. To change them you can either reference their numerical `code` or their name directly as such:
+The game has 16 color codes that you can use in books, signs and similar. Their names do not match the dye color names so be sure to check them on the [Minecraft Wiki](https://www.digminecraft.com/lists/color_list_pc.php). To change them you can either reference their numerical `code` or their name directly as such:
 
 ```properties
 text.code.0 = ff00ff
