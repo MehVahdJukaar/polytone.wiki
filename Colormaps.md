@@ -74,11 +74,9 @@ This is because the game will create MULTIPLE Colormap instances which needlessl
 
 ### In Block Properties
 
-For example to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
+As an example, to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
 
-Alternatively you can also define the colormap information inline directly in the Block Property json file, just like you did previously with Sound Types.
-For redundancy here's how you can do it. This map definition will behave exactly like the vanilla GrassColor Colormap for grass block.
-Note that when done this way the Colormap .png must be placed in the `./block_properties/[my property].json` folder, following same convention as before.
+Note that when done this way the Colormap `.png` must be placed in the `./block_properties/[my property].json` folder, following same convention as its json file.
 
 ```json
 {
