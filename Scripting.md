@@ -1,3 +1,5 @@
+# Scripting
+
 Many aspects of polytone can support _Math Expression Scripting_.
 This allows you to add simple math expressions in your jsons to define more intricate behaviors.
 
@@ -18,6 +20,7 @@ Here is an example of a simple expressions that returns the abslolute value of a
 ```
 "xGetter": "0.2 + abs(POS_X) + random() * 0.2"
 ```
+## Variables and Functions
 
 The functions and variables accesible to each expression changes depending on the object the expression belongs to.
 
@@ -85,7 +88,7 @@ All functions follow their standard definition, basically they are what you woul
 Here will be a list of function and variables specific to certain scopes:
 
 
-### Colormaps
+## Colormaps
 |Functions| Explanation |
 |---|---|
 |state_prop_i(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has. |
@@ -99,7 +102,7 @@ Here will be a list of function and variables specific to certain scopes:
 |DOWNFALL| Downfall (Humidity) Biome parameter at that block position|
 |TEMPERATURE| Temperature Biome parameter at that block position|
 
-### Particles Modifiers
+## Particles Modifiers
 |Variables| Explanation|
 |---|----|
 |SCALE|Initial particle scale|
