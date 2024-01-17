@@ -164,14 +164,15 @@ You'll also be able to specify a `volume` and `pitch`, thought these two are opt
 }
 ```
 
-If you are feeling lazy you can also input a name of a _Block_ and it will work in `Copy Mode` using the function `copy()` For example this will copy whatever sound the Brewing Stand has:
+If you are feeling lazy you can also input a name of a _Block_ and it will work in `Copy Mode` using the function `copy()`.
+ For example this will copy whatever sound the Brewing Stand has:
 ```json
 {
    "sound_type": "copy(minecraft:brewing_stand)"
 }
 ```
 
-If you are feeling fancy and would like to not define a new sound event each time, you can also define that `sound_type` block in the `assets/[your pack name]/polytone/sound_types/[your sound type name].json` folder.
+If you are feeling fancy and would like to not define a new  Sound Types each time, you can also define that `sound_type` block in the `assets/[your pack namespace]/polytone/sound_types/[your sound type name].json` folder.
 The file you'll place there could be as follows:
 
 ```json
@@ -184,7 +185,7 @@ The file you'll place there could be as follows:
 }
 ```
 
-Then inside your _Custom Block Property_ file you'll be able to reference it using `"[your pack name]:[your sound type name]"`, as follows:
+Then inside your _Block Property_ file you'll be able to reference it using `"[your pack name]:[your sound type name]"`, as follows:
 
 ```json
 {
