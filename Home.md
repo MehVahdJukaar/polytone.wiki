@@ -15,5 +15,7 @@ Here's a list of all the Wiki pages:
 * [Custom Colors](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Colors)
 * [Biome Effects](https://github.com/MehVahdJukaar/polytone/wiki/Biome-Effects)
 * [Block Properties](https://github.com/MehVahdJukaar/polytone/wiki/Block-Properties)
+* [Custom Sounds](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Sound-Events)
+* [Fluid Properties](https://github.com/MehVahdJukaar/polytone/wiki/Fluid-Properties)
 
 
