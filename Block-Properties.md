@@ -24,7 +24,10 @@ Here's how one of this files could look like:
 }
 ```
 
-Below we'll see what you can put in it to change each of those features.
+The valid values you can put on this top higher level are those 4 there, `sound_type`, `map_color`, `colormap` and `offset_type`. 
+
+Below we'll see in detail what each of them does and how to use them.
+
 
 ## Block Sounds
 
