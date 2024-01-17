@@ -39,10 +39,11 @@ It must be placed in the same folder as the `.png` file, so in: `assets/[your pa
 Each Json can needs to have the following attributes
 
 
-* `x_axis`: a math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
-* `y_axis`: a math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
+* `x_axis`: a math expression (sampler) that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
+* `y_axis`: a math expression (sampler) that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
 * `default_color` (optional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
 * `triangular` (optional): Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
+* `biome_blend` (optional): If colors should blend in between biomes. Active by default for all maps that use the TEMPERATURE or DOWNFALL values in their samplers.
 
 For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
 
@@ -68,6 +69,9 @@ Once you have added your Colormap file the only thing you need to do is referenc
 
 If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in `/block_properties` or `/fluid_properties` with the name of any block/fluid of your choosing and it will be assigned to that block/fluid.
 
+Note however that it is NOT RECCOMENDED to do so if you are using the SAME COLORMAP MULTIPLE TIMES.
+This is because the game will create MULTIPLE Colormap instances which needlessly wastes resources. Expecially relevant if those maps have Biome Blend on.
+
 ### In Block Properties
 
 For example to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
@@ -80,13 +84,16 @@ Note that when done this way the Colormap .png must be placed in the `./block_pr
 {
    "colormap": {
       "1": {
-         "x_axis": "TEMPERATURE",
-         "y_axis": "DOWNFALL",
+         "x_axis": "state_prop(0)",
+         "y_axis": "0",
          "default_color": 4764952
       }
    }
 }
 ```
+In this specific example we are creating a colormap for Wheat Block using a 7x1 texture. The sampler will look up the `AGE` BlockState Property (the only property that block has, hence why index 0) and sample one of the 15 columns accordingly.
+
+
 Note that if you intend to only have a tint applied to ALL tint indexes you can omit the `"[tint index]":{}` part and straight out define a colormap like you would in Fluid Properties here below.
 
 ### In Fluid Properties
@@ -96,13 +103,12 @@ These work exactly the same as block properties except you wont have to define a
 ```json
 {
    "colormap": {
-      "x_axis": "state_prop(0)",
-      "y_axis": "0",
+      "x_axis": "TEMPERATURE",
+      "y_axis": "DOWNFALL",
    }
 }
 ```
 
-In this specific example we are creating a colormap for Wheat Block using a 7x1 texture. The sampler will look up the `AGE` BlockState Property (the only property that block has, hence why index 0) and sample one of the 15 columns accordingly.
 
 ## Default Colormaps
 
