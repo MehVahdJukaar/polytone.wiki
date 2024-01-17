@@ -1,4 +1,4 @@
-Block Properties
+# Block Properties
 
 Using _Custom Block Properties_ you will be able to change many features of a specific Blocks such as:
 * Block Sound
