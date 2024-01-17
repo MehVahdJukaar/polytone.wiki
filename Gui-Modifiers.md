@@ -52,7 +52,12 @@ Each modifier can contain these fields:
 |`target_type`| GUI targeting strategy|
 |`target`|Information on GUI to target|
 |`slots_modifiers`|Slot modification logic|
+|`widgets_modifiers`|Button modification logic|
 |`special_offsets`|Some special offset parameters for some specific GUI|
+|`title_x_offset`|Screen title x offset|
+|`title_y_offset`|Screen title y offset|
+|`label_x_offset`|Screen label x offset|
+|`label_y_offset`|Screen label y offset|
 |`sprites`|Extra images to render on the Screen|
 
 ### target_type
