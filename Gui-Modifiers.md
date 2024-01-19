@@ -238,7 +238,7 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 ## Vanilla Menu Registry ID target list
 
-* inventory (if this also modifies the creative inventory please use [this]())
+* inventory (if this also modifies the creative inventory please use [this](https://github.com/MehVahdJukaar/polytone/wiki/Gui-Modifiers#modify-survival-inventory))
 * generic_9x1
 * generic_9x2
 * generic_9x3
