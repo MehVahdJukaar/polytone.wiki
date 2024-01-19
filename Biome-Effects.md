@@ -48,7 +48,7 @@ Here is an example of how the `.json` could look.
 
 Note that all fields are optional.
 
-## Vanilla References
+## Vanilla Resources
 
 There are many more parameters you can add here, however this file serializes exactly the same as a vanilla BiomeSpecialEffect object found in any biome definition.
 
