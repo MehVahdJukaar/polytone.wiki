@@ -6,7 +6,7 @@ While changing the behavior of a partice during its lifetime is not possible, th
 * Speed
 * Lifetime
 
-## Getting Started
+## Json Format
 
 To create one simply create a `.json` file in `assets/[particle id namespace]/polytone/particle_modifiers/[particle id name].json` will also work.
 
