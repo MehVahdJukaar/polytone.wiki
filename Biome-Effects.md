@@ -24,10 +24,11 @@ Alternatively, if you want to manually specify your targets you can place this j
 
 Then you can add the `targets` field to the json containing a list of valid Biome ids as follows:
 
+```json
 {
    "targets": ["minecraft:stony_beach", "minecraft:beach"]
 }
-
+```
 
 Here is an example of how the `.json` could look.
 
