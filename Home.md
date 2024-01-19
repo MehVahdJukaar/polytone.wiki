@@ -2,11 +2,11 @@
 
 ## Getting started
 
-Polytone is a Mod that allows you to tweak many visial aspects of the game.
+Polytone is a Mod that allows you to tweak many visual aspects of the game.
 
 To do so it **expands** the **Resource Pack** system.
 
-If you are not familiar with it, you can read about it on the [Official Minecraft Wiki](https://minecraft.fandom.com/wiki/Resource_pack).
+If you are not familiar with it, you can read about it on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
 The mod not only offers backwards compatibility with old concepts originating from McPatcher such as Colormaps, Lightmaps and Custom Colors but also adds a bunch of its owns like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers and more!
 
