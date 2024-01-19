@@ -265,7 +265,7 @@ These are used to target the buttons upper left corner, the coordinates are meas
 * stonecutter
 
 ## Modify Survival Inventory
-Sometimes a special class is required to modify the survival inventory without messing up he creative one. In this case, please use this as the target and target_type:
+Sometimes a special class is required to modify the survival inventory without messing up the creative one. In this case, please use this as the target and target_type:
 ```
 {
   "target_type": "menu_class",
