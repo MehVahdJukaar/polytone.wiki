@@ -16,13 +16,14 @@ Say for example the block you want to edit is `create:deployer`, then the file w
 
 Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/block_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 
-Then you can add the `targets` field as follows:
+Then you can add the `targets` field to the json as follows:
 
-```
+```json
 {
    "targets": ["minecraft:stone", "minecraft:andesite"]
 }
 ```
+
 
 Here's how one of this files could look like:
 ```json
