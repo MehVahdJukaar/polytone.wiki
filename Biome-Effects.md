@@ -14,6 +14,8 @@ These include:
 * Music
 * Biome Sounds
 
+## Getting Started
+
 The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[biome path].json`.
 
 For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_effects/glimmering_weald.json`
