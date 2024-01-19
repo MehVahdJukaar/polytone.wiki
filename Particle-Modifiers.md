@@ -13,6 +13,7 @@ To create one simply create a `.json` file in `assets/[particle id namespace]/po
 ### Explicit targeting
 
 Alternatively, if you want to manually specify your targets particles, you can place this json in `assets/[your pack namespace]/polytone/particle_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Useful if you want yo modify more than 1 target for the same json.
 
 Then you can add the `targets` field containing a list of valid block ids to the json as follows:
 
