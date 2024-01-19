@@ -10,8 +10,21 @@ As on now this feature only works on **FORGE**.
 
 ## Json Format
 
-To start you'll need to define a `.json` in `assets/[target block namespace]/polytone/variant_textures/[target block name].json` (preferred)
-or in `assets/[your pack name]/polytone/variant_textures/[target block namespace]/[target block name].json`.
+To start you'll need to define a `.json` in `assets/[target block namespace]/polytone/variant_textures/[target block name].json`.
+
+### Explicit targeting
+
+Alternatively, if you want to manually specify your target blocks, you can place this json in `assets/[your pack namespace]/polytone/variant_textures/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Useful if you want yo modify more than 1 target for the same json.
+
+Then you can add the `targets` field containing a list of valid block ids to the json as follows:
+
+```json
+{
+   "targets": ["minecraft:dirt", "minecraft:grass_block"]
+}
+```
+
 
 Inside this file you'll have to define a Map of Texture locations to a Map of Biome ids to Texture locations.
 
@@ -19,8 +32,10 @@ This will be the format used:
 
 ```json
 {
-   "[origin texture path]": {
-      "[target biome id]": "[target texture path]"
+   "textures": {
+      "[origin texture path]": {
+         "[target biome id]": "[target texture path]"
+      }
    }
 }
 ```
@@ -29,10 +44,12 @@ Let's see an example:
 
 ```json
 {
-  "minecraft:block/bamboo_block_top": {
-     "minecraft:forest": "block/dirt",
-     "plains": "minecraft:block/bedrock"
-  }
+   "textures": {
+      "minecraft:block/bamboo_block_top": {
+         "minecraft:forest": "block/dirt",
+         "plains": "minecraft:block/bedrock"
+      }
+   }
 }
 ```
 
