@@ -14,7 +14,7 @@ Say for example the block you want to edit is `create:deployer`, then the file w
 
 ### Explicit targeting
 
-Alternatively, if you want to manually specify your `targets blocks, you can place this json in `assets/[your pack namespace]/polytone/block_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets blocks, you can place this json in `assets/[your pack namespace]/polytone/block_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 
 Then you can add the `targets` field containing a list of valid block ids to the json as follows:
 
