@@ -238,7 +238,7 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 ## Vanilla Menu Registry ID target list
 
-* inventory (technically not an ID but only way to target survival inv)
+* inventory (if this also modifies the creative inventory please use [this]())
 * generic_9x1
 * generic_9x2
 * generic_9x3
@@ -263,3 +263,13 @@ These are used to target the buttons upper left corner, the coordinates are meas
 * smoker
 * cartography_table
 * stonecutter
+
+## Modify Survival Inventory
+Sometimes a special class is required to modify the survival inventory without messing up he creative one. In this case, please use this as the target and target_type:
+```
+{
+  "target_type": "menu_class",
+    "target": "net.minecraft.class_1723",
+    "slot_modifiers": []
+}
+```
