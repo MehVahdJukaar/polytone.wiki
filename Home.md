@@ -28,7 +28,7 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |---|---|----|
 |Water Color|Colormaps, Fluid Properties & Biome Effects| Want to change single biome Color? Go to Biome Effects. Want to use colormap? You can already do that in vanilla for water|
 |A Block's Colormap|Colormaps, Block Properties| Add a colormap png in `polytone/block_properties` named like your block|
-|A GUI Visuals|Gui Modifiers| Follow the instructions on the page (Sprites and Slot Modifiers section)|
+|A GUI's Visuals|Gui Modifiers| Follow the instructions on the page (Sprites and Slot Modifiers section)|
 |Lightmaps|Lightmaps|Add a texture in `polytone/lightmaps/overworld.png`|
 |Block Sounds| Block Properties, Custom Sound Events| Use a block property json to specify a new Sound Type|
 |Particle Color|Custom Colors, Particle Modifiers|Add a single line in color.properties for static colors or use Particle Modifiers for more control|
