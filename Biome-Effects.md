@@ -20,7 +20,7 @@ For example if you want to modify `quark:glimmering_weald` you can do so with a 
 
 ### Explicit targeting
 
-Alternatively, if you want to manually specify your targets you can place this json in assets/[your pack namespace]/polytone/biome_effects/[some name].json (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/biome_effects/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 
 Then you can add the `targets` field to the json containing a list of valid Biome ids as follows:
 
