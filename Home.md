@@ -34,3 +34,4 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |Particle Color|Custom Colors, Particle Modifiers|Add a single line in color.properties for static colors or use Particle Modifiers for more control|
 |Fog Color|Biome Modifiers| Use biome modifiers to change a biome fog color|
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
+|Fog Color/ Sky Color|Biome Effects| You cant use colormaps textures here yet. | 
