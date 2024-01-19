@@ -238,6 +238,7 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 ## Vanilla Menu Registry ID target list
 
+* inventory (technically not an ID but only way to target survival inv)
 * generic_9x1
 * generic_9x2
 * generic_9x3
