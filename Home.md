@@ -40,5 +40,6 @@ No time to read? Here's a map explaining how to do the most common things you mi
 ## F.A.Q.
 
 **Q**: Does this support old Optifine packs?
+
 **A**: Yes, mostly. Concepts like Lightmaps, Block colors will work just the same.
 
