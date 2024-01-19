@@ -10,6 +10,14 @@ These include:
 
 Modifiers were a feature from Slotify, mod which has been merged into Polytone. You can also refer to its [old wiki page here](https://github.com/MehVahdJukaar/slotify/wiki/How-to-use-Slotify)
 
+## Cheatsheet
+|GUI Name|Target Type|Target|
+|Survival Inventory|menu_class|net.minecraft.class_1723|
+|Creative Inventory|menu_class|net.minecraft.class_481|
+|Chest|menu_id|generic_9x3|
+|Double Chest|menu_id|generic_9x6|
+|Ender Chest (uses slot modifiers from generic_9x3)|screen_title|container.enderchest|
+
 ## Getting started
 
 You can start by adding a simple `.json` files in your resource pack in the path `assets/[your pack namespace]/polytone/gui_modifiers/[modifier name].json`
