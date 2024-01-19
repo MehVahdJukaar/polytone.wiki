@@ -278,4 +278,4 @@ Here's some others of the common targets
 
 |Target|Target Type| Explanation|
 |--|---|--|
-|ItemPickerMenu|menu_class| Creative screen|
+|`ItemPickerMenu`|`menu_class`| Creative screen|
