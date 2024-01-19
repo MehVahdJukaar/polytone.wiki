@@ -264,12 +264,18 @@ These are used to target the buttons upper left corner, the coordinates are meas
 * cartography_table
 * stonecutter
 
-## Modify Survival Inventory
+## Target Cheat Sheet
 Sometimes a special class is required to modify the survival inventory without messing up the creative one. In this case, please use this as the target and target_type:
 ```
 {
   "target_type": "menu_class",
-    "target": "net.minecraft.class_1723",
+    "target": """,
     "slot_modifiers": []
 }
 ```
+
+Here's some others of the common targets
+
+|Target|Target Type| Explanation|
+|--|---|--|
+|ItemPickerMenu|menu_class| Creative screen|
