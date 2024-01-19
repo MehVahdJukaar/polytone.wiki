@@ -35,3 +35,10 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |Fog Color|Biome Modifiers| Use biome modifiers to change a biome fog color|
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
 |Fog Color/ Sky Color|Biome Effects| You cant use colormaps textures here yet. | 
+
+
+## F.A.Q.
+
+**Q**: Does this support old Optifine packs?
+**A**: Yes, mostly. Concepts like Lightmaps, Block colors will work just the same.
+
