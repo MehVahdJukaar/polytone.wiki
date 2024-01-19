@@ -8,11 +8,23 @@ Using _Custom Block Properties_ you will be able to change many features of a sp
 
 ## Getting started
 
-First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json` (recommended) or in `assets/[your pack namespace]/polytone/block_properties/[block namespace]/[block name].json`.
+First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json`.
 
 Say for example the block you want to edit is `create:deployer`, then the file will be `assets/create/polytone/block_properties/deployer.json`
 
 Note that for vanilla blocks you can omit the `/minecraft` folder incase you are using the second location.
+
+### Explicit targeting
+
+Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/block_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+
+Then you can add the `targets` field as follows:
+
+```
+{
+   "targets": ["minecraft:stone", "minecraft:andesite"]
+}
+```
 
 Here's how one of this files could look like:
 ```json
