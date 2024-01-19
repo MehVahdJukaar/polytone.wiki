@@ -6,10 +6,24 @@ While changing the behavior of a partice during its lifetime is not possible, th
 * Speed
 * Lifetime
 
-To create one simply create a `.json` file in `assets/[your pack name]/polytone/particle_modifiers/[particle id namespace]/[particle id name].json`. 
-Using the path `assets/[particle id namespace]/polytone/particle_modifiers/[particle id name].json` will also work.
+## Getting Started
 
-Inside this file you'll be able to place a list of _Math Expression_, one for each of the values you would like to modify. Here's an example
+To create one simply create a `.json` file in `assets/[particle id namespace]/polytone/particle_modifiers/[particle id name].json` will also work.
+
+### Explicit targeting
+
+Alternatively, if you want to manually specify your targets particles, you can place this json in `assets/[your pack namespace]/polytone/particle_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+
+Then you can add the `targets` field containing a list of valid block ids to the json as follows:
+
+```json
+{
+   "targets": ["minecraft:poof", "minecraft:smoke"]
+}
+```
+
+
+Inside this file you'll be able to place a list of _Math Expression_ (see [Scripting Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), one for each of the values you would like to modify. Here's an example
 
 ```json
 {
@@ -19,3 +33,16 @@ Inside this file you'll be able to place a list of _Math Expression_, one for ea
    "lifetime": "20 + rand()*20"
 }
 ```
+
+Here are all the fields you can use:
+
+
+|Field Name|Function|
+|----|----|
+|`color`|Particle Color|
+|`red`|Particle Color Red Channel|
+|`green`|Particle Color Green Channel|
+|`blue`|Particle Color Blue Channel|
+|`alpha`|Particle Color Alpha Channel|
+|`life`|Particle Lifetime in Ticks|
+|`speed`|Particle Initial Speed Magnitude|
