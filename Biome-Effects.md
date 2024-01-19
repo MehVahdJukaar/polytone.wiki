@@ -14,9 +14,19 @@ These include:
 * Music
 * Biome Sounds
 
-The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[biome path].json` (recommended) or in `assets/[your pack namespace]/polytone/biome_effects/[biome namespace]/[biome path].json`.
+The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[biome path].json`.
 
 For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_effects/glimmering_weald.json`
+
+### Explicit targeting
+
+Alternatively, if you want to manually specify your targets you can place this json in assets/[your pack namespace]/polytone/biome_effects/[some name].json (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+
+Then you can add the `targets` field to the json containing a list of valid Biome ids as follows:
+
+{
+   "targets": ["minecraft:stony_beach", "minecraft:beach"]
+}
 
 
 Here is an example of how the `.json` could look.
