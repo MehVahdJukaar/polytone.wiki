@@ -12,8 +12,6 @@ First you'll need to create a `.json` file in your resource pack folder in `asse
 
 Say for example the block you want to edit is `create:deployer`, then the file will be `assets/create/polytone/block_properties/deployer.json`
 
-Note that for vanilla blocks you can omit the `/minecraft` folder incase you are using the second location.
-
 ### Explicit targeting
 
 Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/block_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
