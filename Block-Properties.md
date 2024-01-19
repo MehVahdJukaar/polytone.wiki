@@ -6,7 +6,7 @@ Using _Custom Block Properties_ you will be able to change many features of a sp
 * Block Map Color
 * Block Colormap
 
-## Getting started
+## Gson Format
 
 First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json`.
 
@@ -15,6 +15,7 @@ Say for example the block you want to edit is `create:deployer`, then the file w
 ### Explicit targeting
 
 Alternatively, if you want to manually specify your targets blocks, you can place this json in `assets/[your pack namespace]/polytone/block_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Useful if you want yo modify more than 1 target for the same json.
 
 Then you can add the `targets` field containing a list of valid block ids to the json as follows:
 
