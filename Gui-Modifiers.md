@@ -12,7 +12,7 @@ Modifiers were a feature from 'Slotify'. It has since been merged into Polytone,
 
 ## Cheatsheet
 |GUI Name|Target Type|Target|
-|---|---|----|---|
+|---|---|----|
 |Survival Inventory|menu_class|net.minecraft.class_1723|
 |Creative Inventory|menu_class|net.minecraft.class_481|
 |Chest|menu_id|generic_9x3|
