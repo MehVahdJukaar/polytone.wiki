@@ -282,9 +282,3 @@ Sometimes a special class is required to modify the survival inventory without m
     "slot_modifiers": []
 }
 ```
-
-Here's some others of the common targets
-
-|Target|Target Type| Explanation|
-|--|---|--|
-|`ItemPickerMenu`|`menu_class`| Creative screen|
