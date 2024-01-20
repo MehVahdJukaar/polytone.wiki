@@ -11,13 +11,13 @@ These include:
 Modifiers were a feature from Slotify, mod which has been merged into Polytone. You can also refer to its [old wiki page here](https://github.com/MehVahdJukaar/slotify/wiki/How-to-use-Slotify)
 
 ## Cheatsheet
-|GUI Name|Target Type|Target|
-|---|---|----|
-|Survival Inventory|menu_class|net.minecraft.class_1723|
-|Creative Inventory|menu_class|net.minecraft.class_481|
-|Chest|menu_id|generic_9x3|
-|Double Chest|menu_id|generic_9x6|
-|Ender Chest (uses slot modifiers from generic_9x3)|screen_title|container.enderchest|
+|GUI Name|Target Type|Target|Loader|
+|---|---|----|---|
+|Survival Inventory|menu_class|net.minecraft.class_1723|Fabric/Quilt|
+|Creative Inventory|menu_class|net.minecraft.class_481|Fabric/Quilt|
+|Chest|menu_id|generic_9x3|Fabric/Forge/Quilt|
+|Double Chest|menu_id|generic_9x6|Fabric/Forge/Quilt|
+|Ender Chest (uses slot modifiers from generic_9x3)|screen_title|container.enderchest|Fabric/Forge/Quilt|
 
 ## Getting started
 
