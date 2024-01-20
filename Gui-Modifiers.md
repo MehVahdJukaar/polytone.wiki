@@ -8,7 +8,7 @@ These include:
 * Changing slots highlight color
 * Move some specific GUI elements
 
-Modifiers were a feature from 'Slotify'. It has since been merged into Polytone. You can also refer to its' [old wiki page here](https://github.com/MehVahdJukaar/slotify/wiki/How-to-use-Slotify)
+Modifiers were a feature from 'Slotify'. It has since been merged into Polytone, you can also refer to its' [old wiki page here](https://github.com/MehVahdJukaar/slotify/wiki/How-to-use-Slotify)
 
 ## Cheatsheet
 |GUI Name|Target Type|Target|
