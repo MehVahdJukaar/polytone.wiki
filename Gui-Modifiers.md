@@ -11,6 +11,9 @@ These include:
 Modifiers were a feature from 'Slotify'. It has since been merged into Polytone, you can also refer to its' [old wiki page here](https://github.com/MehVahdJukaar/slotify/wiki/How-to-use-Slotify).
 
 ## Cheatsheet
+
+A list of the most commonly used GUI targets.
+
 |GUI Name|Target Type|Target|
 |---|---|----|
 |Survival Inventory|menu_class|net.minecraft.class_1723|
