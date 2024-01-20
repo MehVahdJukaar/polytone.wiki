@@ -13,7 +13,6 @@ Modifiers were a feature from 'Slotify'. It has since been merged into Polytone,
 ## Cheatsheet
 
 A list of the most commonly used GUI targets.
-
 |GUI Name|Target Type|Target|
 |---|---|----|
 |Survival Inventory|menu_class|net.minecraft.class_1723|
