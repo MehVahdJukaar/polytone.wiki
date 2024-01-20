@@ -91,9 +91,9 @@ Here is what each of the target types are:
 
 Note that all the `_class` types can also work with non obfuscated / non fully qualified class paths in some circumstances.
 
-Here below is an example for each:
+Below is an example for each:
 
-The `target` field defines which GUI is being targeted, when `menu_class` is the target type, you will need the class obfuscated class path like shown below.
+The `target` field defines which GUI is being targeted, when `menu_class` is the target type, you will need the obfuscated class path like shown below.
 ```json
     "target_type": "menu_class",  
     "target": "net.minecraft.class_1723"
@@ -170,7 +170,7 @@ or as a string formatted as "[from slot]->[to slot]".
 ```
 The specified slots' locations on the screen can be modified using `x_offset` and `y_offset` with an integer representing the offset in screen pixels.  
 
-Their hover color can be changed using `color`, `color2` and the #hexcode as a string.
+Their hover color can be changed using `color`, `color2` and the #hexcode as a string. This is also needed if your modified slots are outside of the normal GUI boundary and sit on other sprites.
 
 The "special_offsets" currently only includes "player" (the survival inventory player model), which can be modified in the same way as slots (excluding color).
 ```json
