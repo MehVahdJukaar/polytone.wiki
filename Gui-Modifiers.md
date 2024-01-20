@@ -247,7 +247,6 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 ## Vanilla Menu Registry ID target list
 
-* inventory (if this also modifies the creative inventory please use [this](https://github.com/MehVahdJukaar/polytone/wiki/Gui-Modifiers#modify-survival-inventory))
 * generic_9x1
 * generic_9x2
 * generic_9x3
@@ -273,12 +272,20 @@ These are used to target the buttons upper left corner, the coordinates are meas
 * cartography_table
 * stonecutter
 
-## Target Cheat Sheet
+## Special Case: Survival Inventory (Fabric/Quilt)
 Sometimes a special class is required to modify the survival inventory without messing up the creative one. In this case, please use this as the target and target_type:
 ```
 {
   "target_type": "menu_class",
-    "target": """,
-    "slot_modifiers": []
+    "target": "net.minecraft.class_1723"
+}
+```
+
+## Special Case: Creative Inventory (Fabric/Quilt)
+When modifying the creative inventory without it affecting the survival one you will need another menu_class:
+```
+{
+  "target_type": "menu_class",
+    "target": "net.minecraft.class_481"
 }
 ```
