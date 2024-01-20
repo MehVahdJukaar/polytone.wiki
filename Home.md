@@ -43,3 +43,17 @@ No time to read? Here's a map explaining how to do the most common things you mi
 
 **A**: Yes, mostly. Concepts like Lightmaps, Block colors will work just the same.
 
+
+**Q**: Does this have performance impact?
+
+**A**: No, the mod is designed to directly change the color value the game ises, no lookup used! This means theres no downsides in using it. Experimental systems like Biome Variant Textures however do not follow this hence why they are experimental.
+
+
+
+**Q**: Does this support Optifine grid biome colormap?
+
+**A**: No. That system is garbage as numerical IDs are not only no loner a thing since 1.12 but also dont work at all in the modded scenarios where one could exceed the number or have them in a non predictable manner when biomes are added. Use Biome Effects instead!
+
+
+
+
