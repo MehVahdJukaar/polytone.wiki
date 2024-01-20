@@ -35,7 +35,7 @@ Inside this file you'll be able to place a list of _Math Expression_ (see [Scrip
 }
 ```
 
-Here are all the fields you can use:
+Here are all the particle properties you can use to modify:
 
 
 |Field Name|Function|
