@@ -237,6 +237,8 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
 }
 ```
 
+In this example we are creating a flame particle right above the target block in a circle pattern, rotating with time around its circumference.
+
 As you can see each emitter will have to contain all the fields listed above. These directly control the type of particle and its parameters at every tick.
 The value of each parameter is a Math Expression. Refer to the [Scripting Section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) for more info.
 
