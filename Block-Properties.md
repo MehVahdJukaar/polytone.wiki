@@ -220,7 +220,7 @@ Then inside your _Block Property_ file you'll be able to reference it using `"[y
 With this feature you can make a block spawn particles just like a torch would.
 You'll be able to do so by adding the `particle_emitters` field as follows:
 
-```
+```json
 {
   "particle_emitters": [
      {
