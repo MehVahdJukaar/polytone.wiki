@@ -38,11 +38,12 @@ Here's how one of this files could look like:
 ```
 
 These are the valid top level keys you can use:
+* `targets`
 * `sound_type`
-* `sound_type`
-* `sound_type`
-* `sound_type`
-* `sound_type`
+* `map_color`
+* `colormap`
+* `offset_type`
+* `particle_emitters`
 
 Below we'll see in detail what each of them does and how to use them.
 
@@ -221,10 +222,38 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
 
 ```
 {
-
-
+  "particle_emitters": [
+     {
+       "type": "minecraft:flame",
+       "chance": "0.2",
+       "x": "cos(TIME)+0.5, 
+       "z": "cos(TIME)+0.5,
+       "y": "1",
+       "dx": "0",
+       "dy": "0.001 + rand()*0.001",
+       "dz": "0",
+     }
+  ]
 }
 ```
+
+As you can see each emitter will have to contain all the fields listed above. These directly control the type of particle and its parameters at every tick.
+The value of each parameter is a Math Expression. Refer to the [Scripting Section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) for more info.
+
+Here is a table explaining in more detail what each of the parameters do.
+
+|Parameter | Function |
+|----|-----|
+|`type`|Id of the target Particle Type you want to spawn|
+|`chance`| Chance that this particle will be spawned|
+|`x`|Particle x position|
+|`y`|Particle y position|
+|`z`|Particle z position|
+|`dx`|Particle x velocity|
+|`dy`|Particle x velocity|
+|`dz`|Particle x velocity|
+
+Note that what each particle do with the last 3 parameters is up to their own classes. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
 
 ## Block Offset
 
