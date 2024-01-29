@@ -252,8 +252,8 @@ Here is a table explaining in more detail what each of the parameters do.
 |`y`|Particle y position|
 |`z`|Particle z position|
 |`dx`|Particle x velocity|
-|`dy`|Particle x velocity|
-|`dz`|Particle x velocity|
+|`dy`|Particle y velocity|
+|`dz`|Particle z velocity|
 
 Note that what each particle do with the last 3 parameters is up to their own classes. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
 
@@ -272,7 +272,7 @@ As an example to change `minecraft:sugar_cane` to have an offset on xz axis you 
 ## Map Color
 
 Not to be confused with _Colormaps_ or color.properties, adding the `map_color` property allows to change the Map Color of a specific block.
-To know the name of a Map Color simply refer to the table in the "Custom Colors" section of this wiki and remove the `map.` prefix.
+To know the name of a Map Color simply refer to the table in the [Map Colors/Custom Colors](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Colors#map-colors) section of this wiki and remove the `map.` prefix.
 
 Here is an example where we change a block Map Color to use the `plant` map color:
 
