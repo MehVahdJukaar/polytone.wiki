@@ -1,10 +1,11 @@
 # Block Properties
 
 Using _Custom Block Properties_ you will be able to change many features of a specific Blocks such as:
-* Block Sound
-* Block Offset
-* Block Map Color
-* Block Colormap
+* Sound
+* Render Offset
+* Color
+* Model Tint (Colormap)
+* Particle Emission
 
 ## Gson Format
 
@@ -36,7 +37,12 @@ Here's how one of this files could look like:
 }
 ```
 
-The valid values you can put on this top higher level are those 4 there, `sound_type`, `map_color`, `colormap` and `offset_type`. 
+These are the valid top level keys you can use:
+* `sound_type`
+* `sound_type`
+* `sound_type`
+* `sound_type`
+* `sound_type`
 
 Below we'll see in detail what each of them does and how to use them.
 
@@ -205,6 +211,18 @@ Then inside your _Block Property_ file you'll be able to reference it using `"[y
 ```json
 {
    "sound_type": "my_awesome_resource_pack:my_sound_event"
+}
+```
+
+## Particle Emission
+
+With this feature you can make a block spawn particles just like a torch would.
+You'll be able to do so by adding the `particle_emitters` field as follows:
+
+```
+{
+
+
 }
 ```
 
