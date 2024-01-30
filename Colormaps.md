@@ -120,6 +120,8 @@ Below follows a list of all the already defined colormaps you can use incase you
 | water_color| Vanilla biome water color resolver|
 | biome_sample| Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
 | triangular_biome_sample| Samples with same logic as `grass_color` and requires a custom texture file|
+| fixed | Just gets a single pixel at 0,0 |
+| biome_id| Returns biome numerical registry ID divided vy 256. Just used for Optifine backwards compat. Dont use |
 
 If you want to have something simple like a single color colormap, just set the samplers to 0 and give it a single pixel texture as colormap.
 At that point however you should consider using for your model a different colored texture instead
