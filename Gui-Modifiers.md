@@ -10,16 +10,6 @@ These include:
 
 Modifiers were a feature from 'Slotify'. It has since been merged into Polytone, you can also refer to its' [old wiki page here](https://github.com/MehVahdJukaar/slotify/wiki/How-to-use-Slotify).
 
-## Cheatsheet
-
-A list of the most commonly used GUI targets.
-|GUI Name|Target Type|Target|
-|---|---|----|
-|Survival Inventory|menu_class|net.minecraft.class_1723|
-|Creative Inventory|menu_class|net.minecraft.class_481|
-|Chest|menu_id|generic_9x3|
-|Double Chest|menu_id|generic_9x6|
-|Ender Chest (uses slot modifiers from generic_9x3)|screen_title|container.enderchest|
 
 ## Getting started
 
@@ -274,22 +264,14 @@ These are used to target the buttons upper left corner, the coordinates are meas
 * cartography_table
 * stonecutter
 
-## Special Case: Survival Inventory
-Sometimes a special class is required to modify the survival inventory without messing up the creative one. In this case, please use this as the target and target_type:
-```json
-{
-  "target_type": "menu_class",
-  "target": "net.minecraft.class_1723"
-}
-```
-In newer versions using "InventoryMenu" also works
 
-## Special Case: Creative Inventory
-When modifying the creative inventory without it affecting the survival one you will need another menu_class:
-```json
-{
-  "target_type": "menu_class",
-  "target": "net.minecraft.class_481"
-}
-```
-In newer versions using "ItemPickerMenu" also works
+## Cheatsheet
+
+A list of the most commonly used GUI targets.
+|GUI Name|Target Type|Target|
+|---|---|----|
+|Survival Inventory|menu_class|`net.minecraft.class_1723` or `InventoryMenu` (newer versions)|
+|Creative Inventory|menu_class|`net.minecraft.class_481` or `ItemPickerMenu` (newer versions)|
+|Chest|menu_id|`generic_9x3`|
+|Double Chest|menu_id|`generic_9x6`|
+|Ender Chest (uses slot modifiers from `generic_9x3`)|screen_title|`container.enderchest`|
