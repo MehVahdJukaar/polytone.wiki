@@ -276,18 +276,20 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 ## Special Case: Survival Inventory
 Sometimes a special class is required to modify the survival inventory without messing up the creative one. In this case, please use this as the target and target_type:
-```
+```json
 {
   "target_type": "menu_class",
-    "target": "net.minecraft.class_1723"
+  "target": "net.minecraft.class_1723"
 }
 ```
+In newer versions using "InventoryMenu" also works
 
 ## Special Case: Creative Inventory
 When modifying the creative inventory without it affecting the survival one you will need another menu_class:
-```
+```json
 {
   "target_type": "menu_class",
-    "target": "net.minecraft.class_481"
+  "target": "net.minecraft.class_481"
 }
 ```
+In newer versions using "ItemPickerMenu" also works
