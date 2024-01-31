@@ -125,3 +125,11 @@ Below follows a list of all the already defined colormaps you can use incase you
 
 If you want to have something simple like a single color colormap, just set the samplers to 0 and give it a single pixel texture as colormap.
 At that point however you should consider using for your model a different colored texture instead
+
+## Default Samplers
+
+| Default Samplers| Description             |
+|---|---|
+|`temperature`| equivalent of writing TEMPERATURE. gets the temperature of the biome at that pos|
+|`downfall`| equivalent of DOWNFALL. gets the downfall of the biome at that pos|
+|`legacy_temperature`| returns height dependant temperature. This is how colormaps used to operate before 1.17|
