@@ -291,6 +291,10 @@ Colormaps use a separate folder to be defined as they are a concept that works I
 
 To _Link_ a colormap to a block you will however need to add the `colormap` field to your Block Properties. For more info refer to the dedicated Colormaps Page.
 
+There are 4 ways you can do this. Link an existing colormap (recommended), inline a new colormap, implicit colormap and single color colormap.
+
+### Linking an existing colormap
+
 Here's an example, referencing one of the built-in colormaps:
 
 ```json
@@ -298,5 +302,49 @@ Here's an example, referencing one of the built-in colormaps:
    "colormap": "minecraft:foliage_color"
 }
 ```
+That colormap used is one of the builtin one (see colormap section). You can instead replace it with your colormap resource location referencing to the one you created in the `/colormaps` folder
 
-Note that if you JUST wish to add a colormap to a block you can also omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_properties`. Again refer to the Colormap Page.
+### Inline new colormap
+
+Here's a random colormap with a random sampler. See Colormaps section for more info
+
+
+```json
+{
+   "colormap": {
+    "default_color": 1,
+    "x_axis": "0.5+cos(POS_X*0.2)",
+    "y_axis": "TEMPERATURE"
+  }
+}
+```
+
+### Implicit colormap
+
+If you JUST wish to add a colormap to a block you can omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_properties`.
+Refer to the Colormap section for more
+
+### Single color colormap
+
+This one should not be used really. Just recolor your textures instead. Only real use case is if you want to save space on high res texture packs
+Color given is in decimal format.
+
+```json
+{
+   "colormap": 77777
+}
+```
+
+
+
+### Multiple Colormaps
+Finally if you happen to have a block with multiple tint indexes you can have multiple colormaps as Compound Colormap as follows (refer to Colormap section for more detailed info)
+
+```json
+{
+   "colormap": {
+      "0": 77777,
+      "1": "minecraft:grass_color"
+   }
+}
+```
