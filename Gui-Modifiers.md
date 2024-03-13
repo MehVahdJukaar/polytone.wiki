@@ -13,7 +13,7 @@ Modifiers were a feature from 'Slotify'. It has since been merged into Polytone,
 
 ## Getting started
 
-You can start by adding a simple `.json` files in your resource pack in the path `assets/[your pack namespace]/polytone/gui_modifiers/[modifier name].json`
+You can start by adding a simple `.json` files in your resource pack in the path `assets/[target gui namespace]/polytone/gui_modifiers/[modifier name].json`
 
 You can name them whatever you want but you'll need to create **ONE PER GUI** you want to target.
 
