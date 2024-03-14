@@ -27,6 +27,26 @@ Once again both files will need to have the same name to be associated with each
 
 As you might have noticed Lightmaps are per dimension. They will work for both modded and vanilla ones.
 
+## Texture Format
+
+Just like colormaps, Lightmaps are just a texture that will be sampled at specific points to gather certain information.
+
+### Dimensions
+* Width: can be any size. The bigger you make it, the more "detail" you'll be able to have, allowing for smoother color transitions
+* Height: MUST be EITHER 16, 32 or 64
+
+Lightmaps work in Rows. Only the first one is required as the rest is optional. 
+Here's what each of them does
+
+| row| use|
+| 1| Sky light|
+| 2| Torch Light |
+|3| Night Vision Sky Light|
+|4 | Night Vision Torch Light |
+
+### Color Layout
+
+
 
 
 ## Rain and Thunder Lightmaps
