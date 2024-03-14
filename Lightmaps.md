@@ -1,14 +1,22 @@
-Lightmaps will allow you to tweak the light color of light sources and sky light in the game.
+# Lightmaps
 
-As a brief introduction the game works by having two Light Values: Block Light and Sky Light.
+Lightmaps are a tool to tweak Sky and Block light colors as time varies.
+
+## Introduction
+
+The game works by having two Light Values: Block Light and Sky Light.
 Block light is emanated by blocks such as torches while skylight only depends on sky access. Certain dimensions have a constant skylight or no skylight at all.
 
 Each of them can have an integer value between 0 and 15.
-To get the actual light color at a certain position the game simply reads a 16x16 Light Texture pixel value at the coordinates `x = block light` and `y = sky light`
+To get the actual light color at a certain position the game simply reads a 16x16 "Light Texture" pixel value at the coordinates `x = block light` and `y = sky light`
 
-Here shown below is the vanilla minecraft lightmap.
-This texure cannot be edited and the game darkens it/ brightens it as the time of day varies. It also applies some random variant to the torch light to simulate flicker, as well as other alterations due to effects such as Night Vision and Darkness.
+This "Light Texture" is not a static texture that can be edited with texture pack but something internal that is updated by the game every frame.
+More precisely, Minecraft darkens/brightness the texture as a whole when time of day changes, as well as applies to it various other post processing like gamma correction or even random variation to torch light values to simulate torch flicker.
 
+Polytone does NOT allow to alter said texture directly, instead provides a tool to affect how its created using Lightmaps.
+
+
+## Getting Started
 
 Polytone lightmap feature allows to fully customize the lightmap behavior through the use of some Lightmap Textures
 
