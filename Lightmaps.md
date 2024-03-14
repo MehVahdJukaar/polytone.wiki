@@ -4,6 +4,8 @@ Lightmaps are a tool to tweak Sky and Block light colors as time varies.
 
 ## Introduction
 
+To understand Lightmaps its important to understand how lighting works in the game.
+
 The game works by having two Light Values: Block Light and Sky Light.
 Block light is emanated by blocks such as torches while skylight only depends on sky access. Certain dimensions have a constant skylight or no skylight at all.
 
