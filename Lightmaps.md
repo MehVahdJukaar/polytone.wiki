@@ -39,7 +39,7 @@ Lightmaps work in Rows. Only the first one is required as the rest is optional.
 Here's what each of them does
 
 | row| use|
-|--------|
+|----|----|
 | 1| Sky light|
 | 2| Torch Light |
 |3| Night Vision Sky Light|
