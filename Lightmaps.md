@@ -46,7 +46,8 @@ Here's what each of them does
 
 ### Color Layout
 
-
+* Vertical axis: Each Row Y value represents one specific Light Level (from 0 to 16). First Row will be relevant to sky light while second Row will e for  torch light.
+* Horizontal axis: Each Row X value represents a time of day / math expression. The specific of this depends on the particular sampler used. Refer to sections below
 
 
 ## Rain and Thunder Lightmaps
