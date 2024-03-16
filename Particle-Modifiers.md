@@ -47,3 +47,25 @@ Here are all the particle properties you can use to modify:
 |`alpha`|Particle Color Alpha Channel|
 |`life`|Particle Lifetime in Ticks|
 |`speed`|Particle Initial Speed Magnitude|
+
+
+### Filtering
+
+Some particle types contain extra information when they are created. These include for example, terrain and dust particles which, along side the before mentioned parameters, are also passed a BlockState of the block they belong to.
+
+Filtering allows you to create a modifier that only targets particles of a certain type which have been given a certain parameter.
+These include BlockParticleOptions (given a BlockState) and ItemParticleOption (given an ItemStack)
+
+To add a filter simply add the key `filter` to your modifier as follows.
+The filter object can then contain a `block` and/or an `item` field, both containing an ID for the specific block or item you want to target
+
+```json
+{
+   "filter": {
+      "block": "minecraft:red_sand"
+      "item": "minecraft:iron_pickaxe"
+   }
+}
+```
+
+Filtering is thus useful if you want to modify certain particle types such as dust or item break particles but dont want to change the colors and attributes of these for ALL blocks and items that these are spawned for
