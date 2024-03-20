@@ -33,8 +33,8 @@ Once again both files will need to have the same name to be associated with each
 
 As you might have noticed Lightmaps are per dimension. They will work for both modded and vanilla ones.
 
-Not to scare you here below is an example of a standard lightmap. More info below
-![colormap template](https://github.com/MehVahdJukaar/polytone/assets/24719182/58f12aed-0832-4714-85ec-01b9f42bce7f)
+To break up this text here's an image of a lightmap template, showing what will be explained below
+![colormap template](https://github.com/MehVahdJukaar/polytone/assets/24719182/61044fcf-9854-440c-89c6-14210686c07b)
 
 
 ## Texture Format
