@@ -52,7 +52,8 @@ No time to read? Here's a map explaining how to do the most common things you mi
 
 **Q**: Does this support Optifine grid biome colormap?
 
-**A**: No (Kind of). That system is garbage as numerical IDs are not only no loner a thing since 1.12 but also dont work at all in the modded scenarios where one could exceed the number or have them in a non predictable manner when biomes are added. Use Biome Effects instead!
+**A**: Yes*. That system had terrible compatibility as numerical IDs are not only no loner a thing since 1.12 but also dont work at all in the modded scenarios where one could exceed the number or have them in a non predictable manner when biomes are added. Use Biome Effects instead!
+If you really want to use it you can but its recommended you also add a `biome_id_mapper` to your colormap to specify the id mapping.
 
 
 **Q**: I get a Resource Reload Failed when using my texture pack. What do I do?
