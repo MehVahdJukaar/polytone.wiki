@@ -20,7 +20,7 @@ Polytone does NOT allow to alter said texture directly, instead provides a tool 
 Just for illustration purposes, here's the actual light texture that the game generated at noon. 
 As you can see each pixel represent a unique combination of sky and block light with full bright being on the bottom right.
 
-![gui](https://github.com/MehVahdJukaar/polytone/assets/24719182/76f1fb7f-e1cb-422d-b268-718ff62a3550)
+![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/22b223f1-f7d2-4273-a59a-0817f13dc9af)
 
 
 
@@ -32,6 +32,10 @@ To create a Lightmap, just like Colormaps, you'll need a `.png` file and optiona
 Once again both files will need to have the same name to be associated with eachother.
 
 As you might have noticed Lightmaps are per dimension. They will work for both modded and vanilla ones.
+
+Not to scare you here below is an example of a standard lightmap. More info below
+![colormap template](https://github.com/MehVahdJukaar/polytone/assets/24719182/58f12aed-0832-4714-85ec-01b9f42bce7f)
+
 
 ## Texture Format
 
@@ -98,6 +102,10 @@ Why is this useful?
 Vanilla behavior only samples from the first to the last row in a short time window at dusk and dawn. For the rest of the day the game will always either pick the last or first column. 
 
 This means we wouldnt have control over which colors would be displayed at say 10 in the morning or cant have a unique color during Dawn that is not the same as Dusk!
+
+To break this up lets look at an example of how a Lightmap using the `smooth_2` sampler
+
+![smooth](https://github.com/MehVahdJukaar/polytone/assets/24719182/8f7b374b-3371-4ce1-b015-c876aebc932f)
 
 
 Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number.
