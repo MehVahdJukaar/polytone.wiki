@@ -105,7 +105,7 @@ This means we wouldnt have control over which colors would be displayed at say 1
 
 To break this up lets look at an example of how a Lightmap using the `smooth_2` sampler
 
-![smooth](https://github.com/MehVahdJukaar/polytone/assets/24719182/8f7b374b-3371-4ce1-b015-c876aebc932f)
+![smooth](https://github.com/MehVahdJukaar/polytone/assets/24719182/dc9e07e1-32b2-43df-8d9d-e38fb343f9f3)
 
 
 Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number.
