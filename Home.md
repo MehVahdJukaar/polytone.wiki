@@ -60,3 +60,7 @@ If you really want to use it you can but its recommended you also add a `biome_i
 
 **A**: This means you did something wrong with the configuration jsons. Check your latest.log, it will say exactly what.
 
+
+**Q**: I want to tweak Sky colors and Sky boxes.
+
+**A**: If you want to do anything more than statically tweaking biome sky color, you should use a dedicated mod like `Celestial`
