@@ -124,3 +124,11 @@ If you still want even more control you can define your own Getter using an Expr
 This silly example will return Lightmap X position 0 when time is day (<0.5) and 0.5 when night, all offsetted by the value of rain amount.
 Essentially this way first column of your Lightmap would be for day and no rain, following ones till mid texture would be day & rain, and then the same for night for the other hald of the texture.
 
+
+## Gui Lightmap
+
+As a bonus feature, Polytone fixes the issue where gui will just sample from the world lightmap (using max sky and block light), making them insteaed sample a dedicated static texture.
+This change allows for custom lightmap to have a non-white full bright color without altering the GUI color.
+
+To tweak the GUI lightmap simply add a texture in `assets/polytone/lightmaps/gui.png`. You can check out the one already there to see how its setup. Normally only the lower right pixel is sampled so you can make it a static color too. Normally you shouldnt have reasons to change this unless you intend to change GUI colors.
+
