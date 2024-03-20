@@ -17,6 +17,12 @@ More precisely, Minecraft darkens/brightness the texture as a whole when time of
 
 Polytone does NOT allow to alter said texture directly, instead provides a tool to affect how its created using Lightmaps.
 
+Just for illustration purposes, here's the actual light texture that the game generated at noon. 
+As you can see each pixel represent a unique combination of sky and block light with full bright being on the bottom right.
+
+![gui](https://github.com/MehVahdJukaar/polytone/assets/24719182/76f1fb7f-e1cb-422d-b268-718ff62a3550)
+
+
 
 ## Getting Started
 
