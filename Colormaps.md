@@ -121,7 +121,7 @@ Below follows a list of all the already defined colormaps you can use incase you
 | biome_sample| Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
 | triangular_biome_sample| Samples with same logic as `grass_color` and requires a custom texture file|
 | fixed | Just gets a single pixel at 0,0 |
-| biome_id| Returns biome numerical registry ID divided vy 256. Just used for Optifine backwards compat. Dont use |
+| grid | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for Optifine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
 
 If you want to have something simple like a single color colormap, just set the samplers to 0 and give it a single pixel texture as colormap.
 At that point however you should consider using for your model a different colored texture instead
@@ -133,3 +133,55 @@ At that point however you should consider using for your model a different color
 |`temperature`| equivalent of writing TEMPERATURE. gets the temperature of the biome at that pos|
 |`downfall`| equivalent of DOWNFALL. gets the downfall of the biome at that pos|
 |`legacy_temperature`| returns height dependant temperature. This is how colormaps used to operate before 1.17|
+|`biome_id` | returns the current biome Registry Index divided by 255. Only use when paired with `biome_id_mapper` |
+
+
+### Biome Id (Grid) Colormap
+
+When using the `biome_id` sampler or the pre defined `grid` colormap type it is recommended that you also include a `biome_id_mapper` to manually define the numerical "ID" of each biome. 
+
+See in modern versions registry entries such as biomes dont have a static numerical ID associated with them and instead they have a resource location (i.e. `minecraft:forest`). Moreover in a modded enrivonment the registry order of them could vary depending on the installed mods and thus is not static.
+
+For these reason its necessary to have a way to tell the mod what numerical value to associated to each biome such that the biome texture can be sampled accordingly.
+
+To do so you'll have to add a `biome_id_mapper` to your colormap json or alternatively define it in the `/polytone/biome_id_mappers/` folder and reference it by ID like we did many times before.
+
+Note that when this is omitted, the mod will assign to each biome registry index divided by 255. It's clear how in a modded environment this isnt nearly enough control to guarantee that modded biomes work as expected.
+
+To proceed, simply add this block to your _colormap_ json. It contains a map of biome IDs to numerical values. These values will have to be from 0 to 1.
+
+```json
+{
+  "biome_id_mapper": {
+    "minecraft:forest": 0.01,
+    "swamp": 0.9
+  }  
+}
+```
+
+Note that all biomes that are NOT included will map to `0`.
+
+If you wish to work with pixel coordinates instead, you can add the `texture_size` string to it. This will divide all your values by that amount, essentially letting you workwith pixel coordinates instead of relative ones.
+Obviousluy texture size will have to match your colormap dimension.
+
+```json
+{
+  "biome_id_mapper": {
+    "minecraft:forest": 1,
+    "swamp": 14,
+    "plains": 15,
+
+    "texture_size": 16
+  }  
+}
+```
+
+Finally if you do not wish to copy paste these into all your colormaps, you can also statically define them in `assets/[your pack namespace]/polytone/biome_id_mappers/[your mapper name].json`.
+
+Once you have done that you can simply reference them in your colormaps as follows
+
+```json
+{
+  "biome_id_mapper": "my_pack_name:my_mapper_name"
+}
+```
