@@ -128,7 +128,10 @@ Essentially this way first column of your Lightmap would be for day and no rain,
 ## Gui Lightmap
 
 As a bonus feature, Polytone fixes the issue where gui will just sample from the world lightmap (using max sky and block light), making them insteaed sample a dedicated static texture.
+
 This change allows for custom lightmap to have a non-white full bright color without altering the GUI color.
+
+This also fixes issues such as warden darkness effect affecting GUI text elements making them turn blue.
 
 To tweak the GUI lightmap simply add a texture in `assets/polytone/lightmaps/gui.png`. You can check out the one already there to see how its setup. Normally only the lower right pixel is sampled so you can make it a static color too. Normally you shouldnt have reasons to change this unless you intend to change GUI colors.
 
