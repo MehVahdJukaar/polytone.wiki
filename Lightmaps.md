@@ -138,7 +138,8 @@ If you still want even more control you can define your own Getter using an Expr
 This silly example will return Lightmap X position 0 when time is day (<0.5) and 0.5 when night, all offsetted by the value of rain amount.
 Essentially this way first column of your Lightmap would be for day and no rain, following ones till mid texture would be day & rain, and then the same for night for the other hald of the texture.
 
-Here is a graph of all the builtin `samplers`. As you can see they are function that map Time Of Day to Texture X coordinate.
+
+Here is a graph of all the builtin `getters`. As you can see they are function that map Time Of Day to Texture X coordinate.
 
 You'll notice that all the non 2 variant are not two way functions meaning that for many times of day the light map will sample from the same pixel coordinate.
 You can also notice how smooth_2 and linear_2 allow to map each time of day to a unique X position on the light texture and hence a unique color
