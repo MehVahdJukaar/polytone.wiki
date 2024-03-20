@@ -144,7 +144,7 @@ Here is a graph of all the builtin `getters`. As you can see they are function t
 You'll notice that all the non 2 variant are not two way functions meaning that for many times of day the light map will sample from the same pixel coordinate.
 You can also notice how smooth_2 and linear_2 allow to map each time of day to a unique X position on the light texture and hence a unique color
 
-![lightmap stuff](https://github.com/MehVahdJukaar/polytone/assets/24719182/1ad763f6-b385-415b-ac7e-895f8a264f42)
+![smooth](https://github.com/MehVahdJukaar/polytone/assets/24719182/6587c284-f788-4f14-812a-347f701a0984)
 
 
 
