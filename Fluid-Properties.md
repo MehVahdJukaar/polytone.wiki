@@ -30,7 +30,7 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 
 
 
-Should be noted that Flowing and Still fluids are 2 separate fluids so you'll need 2 colormaps for each.
+Should be noted that Flowing and Still fluids are 2 separate fluids so you'll need to target both.
 
 This file will just contain the `colormap` field, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
 
