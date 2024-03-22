@@ -157,7 +157,8 @@ Special color that redstone block applies to redstone particle. Again you could 
 redstone.0 = ff0000ff
 redstone.1 = bb0000ff
 ...
-redstone.15 = 220000ff```
+redstone.15 = 220000ff
+```
 
 
 ## Spawn Egg Colors
