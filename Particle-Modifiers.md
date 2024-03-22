@@ -28,7 +28,7 @@ Inside this file you'll be able to place a list of _Math Expression_ (see [Scrip
 
 ```json
 {
-   "red": "GAMETIME % 1000",
+   "red": "(GAMETIME % 1000)/1000",
    "size": "SIZE * 2",
    "speed": "sin(rand()*2*pi)",
    "lifetime": "20 + rand()*20"
