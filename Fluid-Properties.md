@@ -5,7 +5,7 @@ These are a very similar to Custom Block Properties but just allows changing flu
 Note that if you just want to modify **BIOME WATER COLORS** you should use [Custom Biome Effects](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Biome-Effects).
 
 
-## Json Format
+## Getting Started
 
 To start you'll do exactly what you did with Custom Block Properties (refer to their Colormap section).
 
@@ -28,9 +28,9 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 }
 ```
 
-
-
 Should be noted that Flowing and Still fluids are 2 separate fluids so you'll need to target both.
+
+## Json Format
 
 This file will just contain the `colormap` field, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
 
