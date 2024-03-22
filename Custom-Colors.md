@@ -149,6 +149,17 @@ particle.minecraft:portal = 23223
 particle.poof = 0
 ```
 
+## Redstone
+
+Special color that redstone block applies to redstone particle. Again you could do this with particle modifiers but wouldbe trickier since redstone does NOT have a dedicated particle. Colors here allow you to replace the color array that is used in there directly. Specify color from 0 to 15 to work poperly.
+
+```properties
+redstone.0 = ff0000ff
+redstone.1 = bb0000ff
+...
+redstone.15 = 220000ff```
+
+
 ## Spawn Egg Colors
 
 Spawn egg colors can be changed by using the key `egg.spots.[full spawn egg item id]` or `egg.shell.[full spawn egg item id]`. If the entity spawn egg follows standard namig convention you can also omit the `_spawn_egg` part
