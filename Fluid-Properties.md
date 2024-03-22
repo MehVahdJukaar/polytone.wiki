@@ -30,7 +30,7 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 
 Should be noted that Flowing and Still fluids are 2 separate fluids so you'll need to target both.
 
-## Json Format
+### Json Format
 
 This file will just contain the `colormap` field, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
 
@@ -44,7 +44,7 @@ Here's an example:
 
 In this example we simply assing the pre existing `foliage_color` colormap to our fluid tint
 
-## Teture only
+## Texture only
 
 Just like with Block Properties you can also skip this step and simply place a `.png` with the name of your fluid directly in the `fluid_properties` path
 such as `assets/[target fluid namespace]/polytone/fluid_properties/[fluid name].png`. This will create a new colormap with the default TEMPERATURE/HUMIDITY sampler.
