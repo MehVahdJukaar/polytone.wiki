@@ -28,7 +28,7 @@ Inside this file you'll be able to place a list of _Math Expression_ (see [Scrip
 
 ```json
 {
-   "color": "34353",
+   "red": "GAMETIME % 1000",
    "size": "SIZE * 2",
    "speed": "sin(rand()*2*pi)",
    "lifetime": "20 + rand()*20"
@@ -40,11 +40,11 @@ Here are all the particle properties you can use to modify:
 
 |Field Name|Function|
 |----|----|
-|`color`|Particle Color|
-|`red`|Particle Color Red Channel|
-|`green`|Particle Color Green Channel|
-|`blue`|Particle Color Blue Channel|
-|`alpha`|Particle Color Alpha Channel|
+|`color`|Particle Color (packed color integer)|
+|`red`|Particle Color Red Channel (0 to 1 float)|
+|`green`|Particle Color Green Channel (0 to 1 float)|
+|`blue`|Particle Color Blue Channel (0 to 1 float)|
+|`alpha`|Particle Color Alpha Channel (0 to 1 float)|
 |`life`|Particle Lifetime in Ticks|
 |`speed`|Particle Initial Speed Magnitude|
 
