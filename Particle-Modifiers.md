@@ -40,6 +40,7 @@ Here are all the particle properties you can use to modify:
 
 |Field Name|Function|
 |----|----|
+|`colormap`| Particle Color (via colormap, same as block or fluid modifiers)|
 |`color`|Particle Color (packed color integer)|
 |`red`|Particle Color Red Channel (0 to 1 float)|
 |`green`|Particle Color Green Channel (0 to 1 float)|
