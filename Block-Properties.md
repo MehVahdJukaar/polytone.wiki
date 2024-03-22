@@ -7,7 +7,7 @@ Using _Custom Block Properties_ you will be able to change many features of a sp
 * Model Tint (Colormap)
 * Particle Emission
 
-## Gson Format
+## Json Format
 
 First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json`.
 
