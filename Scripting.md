@@ -84,6 +84,7 @@ All functions follow their standard definition, basically they are what you woul
 |a <= b| less than or equal|
 |a ^ b| power|
 |a / b| division| 
+|a % b| modulo|
 
 Here will be a list of function and variables specific to certain scopes:
 
@@ -105,6 +106,7 @@ Here will be a list of function and variables specific to certain scopes:
 ## Particles Modifiers
 |Variables| Explanation|
 |---|----|
+|GAMETIME| Gametime in ticks. i.e use to have color varying particles|
 |SCALE|Initial particle scale|
 |LIFETIME|Initial particle lifetime|
 |RED|Initial particle red|
