@@ -59,6 +59,8 @@ Each modifier can contain these fields:
 |`title_y_offset`|Screen title y offset|
 |`label_x_offset`|Screen label x offset|
 |`label_y_offset`|Screen label y offset|
+|`title_color`| Title color|
+|`label_color`| Label color|
 |`sprites`|Extra images to render on the Screen|
 
 ### target_type
