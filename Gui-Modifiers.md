@@ -276,4 +276,7 @@ A list of the most commonly used GUI targets.
 |Creative Inventory|menu_class|`net.minecraft.class_481` or `ItemPickerMenu` (newer versions)|
 |Chest|menu_id|`generic_9x3`|
 |Double Chest|menu_id|`generic_9x6`|
+|Horse Menu| menu_class| `net.minecraft.class_1724` or `HorseInventoryMenu`|
 |Ender Chest (uses slot modifiers from `generic_9x3`)|screen_title|`container.enderchest`|
+
+Tip: some screens use as title the name of the entity. You can use that as a target to have stuf like per entity aware screen textures
