@@ -280,3 +280,7 @@ A list of the most commonly used GUI targets.
 |Ender Chest (uses slot modifiers from `generic_9x3`)|screen_title|`container.enderchest`|
 
 Tip: some screens use as title the name of the entity. You can use that as a target to have stuf like per entity aware screen textures
+
+Also for some class targets you might need to use their obfuscaed fully qualified name. Get it here
+
+https://linkie.shedaniel.dev/mappings?namespace=mojang_srg&version=1.19.2&search=HorseInventoryMenu&allowClasses=false&allowFields=false&translateMode=none
