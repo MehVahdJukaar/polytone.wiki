@@ -133,7 +133,7 @@ At that point however you should consider using for your model a different color
 |`temperature`| equivalent of writing TEMPERATURE. gets the temperature of the biome at that pos|
 |`downfall`| equivalent of DOWNFALL. gets the downfall of the biome at that pos|
 |`legacy_temperature`| returns height dependant temperature. This is how colormaps used to operate before 1.17|
-|`biome_id` | returns the current biome Registry Index divided by 255. Only use when paired with `biome_id_mapper` |
+|`biome_id` | returns the current biome Registry Index divided by 255 or the value given by `biome_id_mapper`. Ideally only use when paired with `biome_id_mapper` |
 
 
 ### Biome Id (Grid) Colormap
