@@ -97,9 +97,9 @@ Here will be a list of function and variables specific to certain scopes:
 
 |Variables| Explanation|
 |----|----|
-|X_POS|Block position X|
-|Y_POS|Block position Y|
-|Z_POS|Block position Z|
+|POS_X|Block position X|
+|POS_Y|Block position Y|
+|POS_Z|Block position Z|
 |DOWNFALL| Downfall (Humidity) Biome parameter at that block position|
 |TEMPERATURE| Temperature Biome parameter at that block position|
 
@@ -131,8 +131,8 @@ Here will be a list of function and variables specific to certain scopes:
 
 |Variables| Explanation|
 |----|----|
-|X_POS|Block position X|
-|Y_POS|Block position Y|
-|Z_POS|Block position Z|
+|POS_X|Block position X|
+|POS_Y|Block position Y|
+|POS_Z|Block position Z|
 |TIME| Current game ticks time|
 
