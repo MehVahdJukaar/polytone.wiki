@@ -1,5 +1,9 @@
 # Welcome to the Polytone Wiki!
 
+
+## Example Pack
+Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/master/common/src/polytone_test_pack)(WIP)
+
 ## Getting started
 
 Polytone is a Mod that allows you to tweak many visual aspects of the game.
