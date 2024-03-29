@@ -59,7 +59,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 
 ## Initializer
 
-This object is a set of _Math Expressions_ (refer to the [scripting section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), that determine how the particle initial parameters wil be setup. Here's a list of all of them with their function
+This object is a set of _Math Expressions_ (refer to the [scripting section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), that determine how the particle initial parameters wil be setup. Here's a list of all of them with their function. All parameters are optional.
 
 |parameter| explanation | default value |
 |----|----|----|
@@ -72,3 +72,18 @@ This object is a set of _Math Expressions_ (refer to the [scripting section](htt
 |`roll`|Particle z axis rotation| "0" |
 |`friction`|Particle friction or drag| "0.98" |
 |`has_physics`|Boolean value. Wether particle has physics or not| `true` |
+
+Note that things like x,y,z, dx,dy,dz will be determined by the _Particle Emitter_ logic
+
+Here's an example
+
+```json
+{
+  "initializer":{
+    "lifetime": "10+rand()*10",
+    "size": "1+sin((GAMETIME%300)/300*pi)"
+    "red": "0.3"
+    "has_physics": false
+  }
+}
+```
