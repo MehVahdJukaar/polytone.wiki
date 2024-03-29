@@ -103,12 +103,13 @@ Here will be a list of function and variables specific to certain scopes:
 |DOWNFALL| Downfall (Humidity) Biome parameter at that block position|
 |TEMPERATURE| Temperature Biome parameter at that block position|
 
-## Particles Modifiers
+## Particles Modifiers & Custom Particles Tickers
 |Variables| Explanation|
 |---|----|
 |GAMETIME| Gametime in ticks. i.e use to have color varying particles|
 |SCALE|Initial particle scale|
-|LIFETIME|Initial particle lifetime|
+|LIFETIME|Max particle lifetime|
+|AGE|Current particle Age|
 |RED|Initial particle red|
 |GREEN|Initial particle green|
 |BLUE|Initial particle blue|
@@ -123,7 +124,7 @@ Here will be a list of function and variables specific to certain scopes:
 
 
 
-## Particle Emitters
+## Particle Emitters & Custom Particle Initializer
 |Functions| Explanation |
 |---|---|
 |state_prop_i(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has. |
