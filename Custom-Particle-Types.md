@@ -49,7 +49,7 @@ Following section will explain what you can add to this file to tweak how the pa
 
 ## Json Format
 
-Once you have your `custom particle type` json file you can add many attributes to it to alter the behavior of the particle.
+Once you have your _Custom Particle Type_ json file you can add many attributes to it to alter the behavior of the particle.
 
 |parameter | explanation | default value |
 |--|--|--|
@@ -57,3 +57,18 @@ Once you have your `custom particle type` json file you can add many attributes 
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
 
+## Initializer
+
+This object is a set of _Math Expressions_ (refer to the [scripting section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), that determine how the particle initial parameters wil be setup. Here's a list of all of them with their function
+
+|parameter| explanation | default value |
+|----|----|----|
+|`size`|Particle size| random number from 0.1 to 2 (vanilla logic) |
+|`lifetime`|Particle max age in ticks| Random number between 4 and 40 (vanilla logic)|
+|`red`|Particle red channel (from 0 to 1)| "1" |
+|`green`|Particle green channel (from 0 to 1)| "1" |
+|`blue`|Particle blue channel (from 0 to 1)| "1" |
+|`alpha`|Particle alpha channel (from 0 to 1)| "1" |
+|`roll`|Particle z axis rotation| 0 |
+|`friction`|Particle friction or drag| "0.98" |
+|`has_physics`|Boolean value. Wether particle has physics or not| `true` |
