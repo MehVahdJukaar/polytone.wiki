@@ -215,10 +215,10 @@ text.gold = ffff00
 
 Changes the xp number on your xp bar. Uses `text.xpbar` like so
 
-`json
+```json
 { 
   "text":{
     "xpbar": "0x00ff22"
   }
 }
-`
+```
