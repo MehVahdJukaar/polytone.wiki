@@ -8,9 +8,9 @@ Hud tweaks allows you to add new texture to do the following
 
 To do so you can add a texture at the following path
 
-`textures/gui/sprites/heart/container_" + name + "_full.png`
+`assets/minecraft/textures/gui/sprites/polytone/heart/container_" + name + "_full.png`
 and
-`textures/gui/sprites/heart/container_" + name + "_half.png`
+`assets/minecraft/textures/gui/sprites/polytone/heart/container_" + name + "_half.png`
 
 name can be one of the following: "poisoned", "withered", "absorbing", "frozen"
 
