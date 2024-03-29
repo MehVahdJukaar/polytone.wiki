@@ -1,10 +1,10 @@
 # Welcome to the Polytone Wiki!
 
+Thanks for using Polytone. If you enjoy remember to **add Polytone to your pack Optional Dependency section** or use the provided banner.
 
 ## Example Pack
 Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/master/common/src/polytone_sample_pack)(WIP)
 
-**Remember to add Polytone to your pack Optional Dependency section!**
 
 ## Getting started
 
@@ -18,6 +18,7 @@ The mod not only offers backwards compatibility with old concepts originating fr
 
 Here's a list of all the Wiki pages:
 
+* [Custom Particles](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Particle-Types)
 * [Custom Colors](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Colors)
 * [Biome Effects](https://github.com/MehVahdJukaar/polytone/wiki/Biome-Effects)
 * [Block Properties](https://github.com/MehVahdJukaar/polytone/wiki/Block-Properties)
@@ -40,6 +41,7 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |Particle Color|Custom Colors, Particle Modifiers|Add a single line in color.properties for static colors or use Particle Modifiers for more control|
 |Fog Color|Biome Modifiers| Use biome modifiers to change a biome fog color|
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
+|Add a new Particle| Check out the custom particle type section|
 |Fog Color/ Sky Color|Biome Effects| You cant use colormaps textures here yet. | 
 
 
