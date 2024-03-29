@@ -2,7 +2,7 @@
 
 
 ## Example Pack
-Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/master/common/src/polytone_test_pack)(WIP)
+Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/master/common/src/polytone_sample_pack)(WIP)
 
 ## Getting started
 
