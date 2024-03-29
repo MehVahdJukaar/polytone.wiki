@@ -38,7 +38,7 @@ map.grass = 777
 {
   "dye": {
      "black": {
-        "firework": "e3223",
+        "firework": "ff00ff",
         "text": "23532"
      }
      "yellow": {
@@ -210,3 +210,15 @@ The game has 16 color codes that you can use in books, signs and similar. Their 
 text.code.0 = ff00ff
 text.gold = ffff00
 ```
+
+## Xp Bar
+
+Changes the xp number on your xp bar. Uses `text.xpbar` like so
+
+`json
+{ 
+  "text":{
+    "xpbar": "0x00ff22"
+  }
+}
+`
