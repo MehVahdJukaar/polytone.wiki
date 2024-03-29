@@ -81,9 +81,42 @@ Here's an example
 {
   "initializer":{
     "lifetime": "10+rand()*10",
-    "size": "1+sin((GAMETIME%300)/300*pi)"
-    "red": "0.3"
+    "size": "1+sin((GAMETIME%300)/300*pi)",
+    "red": "0.3",
     "has_physics": false
   }
 }
 ```
+
+## Ticker
+
+Similar to the initializer this block will contain expressions that will be run every tick and re assing values to the particle parameters.
+All parameters are optional and when missing wont be applied.
+
+|parameter| explanation |
+|----|----|
+|`x` |Force sets particle x position|
+|`y` |Force sets particle y position|
+|`z` |Force sets particle z position|
+|`dx` |Particle x movement|
+|`dy` |Particle y movement|
+|`dz` |Particle z movement|
+|`size`|Particle size|
+|`red`|Particle red channel (from 0 to 1)|
+|`green`|Particle green channel (from 0 to 1)|
+|`blue`|Particle blue channel (from 0 to 1)|
+|`alpha`|Particle alpha channel (from 0 to 1)|
+|`roll`|Particle z axis rotation|
+
+In this example we'll make a particle that accelerates on the x axis and loses red color as time goes on while also rotating on z axis.
+
+```json
+{
+  "ticker":{
+    "dx": "DX*1.01",
+    "red": "max(0,RED-0.01)",
+    "roll": "(GAMETIME%50)/50*2*pi"
+  }
+}
+```
+
