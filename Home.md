@@ -33,7 +33,7 @@ No time to read? Here's a map explaining how to do the most common things you mi
 
 |I Want To Change...| Which Pages| TLDR on What To Do|
 |---|---|----|
-|Water Color|Colormaps, Fluid Properties & Biome Effects| Want to change single biome Color? Go to Biome Effects. Want to use colormap? You can already do that in vanilla for water|
+|Water Color|Colormaps, Fluid Properties & Biome Effects| Want to change single biome Color? Go to Biome Effects. Want to use colormap? Add a file named water.png in `polytone/block_properties`|
 |A Block's Colormap|Colormaps, Block Properties| Add a colormap png in `polytone/block_properties` named like your block|
 |A GUI's Visuals|Gui Modifiers| Follow the instructions on the page (Sprites and Slot Modifiers section)|
 |Lightmaps|Lightmaps|Add a texture in `polytone/lightmaps/overworld.png`|
