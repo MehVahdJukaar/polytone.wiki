@@ -102,7 +102,7 @@ If you really want to use it you can but its recommended you also add a `biome_i
 
 **Q**: I get a Resource Reload Failed when using my texture pack. What do I do?
 
-**A**: This means you did something wrong with the configuration jsons. Check your latest.log, it will say exactly what.
+**A**: This means you did something wrong with the configuration jsons. Check your `latest.log`, in your `/log/` folder it will say exactly what.
 
 
 **Q**: I want to tweak Sky colors and Sky boxes.
