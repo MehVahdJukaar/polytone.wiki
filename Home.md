@@ -22,7 +22,9 @@ The mod not only offers backwards compatibility with old concepts originating fr
 ## Json Files
 
 The mod makes extensive use of Json files. These is what the game alraedy uses for the entire data and resource system, for example when adding models or recipes. 
-If you are however not accustomed to datapacks or resource packs be sure you are using a TEXT EDITOR with JSON SYNTAX HIGHLIGHT.
+
+If you are however not accustomed to datapacks or resource packs be sure you are using a **TEXT EDITOR** with **JSON SYNTAX HIGHLIGHT**.
+
 Some of these are:
 - Atom
 - VsCode
