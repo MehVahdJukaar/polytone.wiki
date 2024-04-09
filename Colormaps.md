@@ -126,6 +126,14 @@ Below follows a list of all the already defined colormaps you can use incase you
 If you want to have something simple like a single color colormap, just set the samplers to 0 and give it a single pixel texture as colormap.
 At that point however you should consider using for your model a different colored texture instead
 
+Example of using a pre defined (or custom) colormap by reference in _Block Properties Modifier_ Json
+
+```json
+{
+  "colormap": "fixed"
+}
+```
+
 ## Default Samplers
 
 | Default Samplers| Description             |
@@ -135,6 +143,15 @@ At that point however you should consider using for your model a different color
 |`legacy_temperature`| returns height dependant temperature. This is how colormaps used to operate before 1.17|
 |`biome_id` | returns the current biome Registry Index divided by 255 or the value given by `biome_id_mapper`. Ideally only use when paired with `biome_id_mapper` |
 
+Example of using a pre defined sampler (on the y axis). Showing here a _Colormap_ Json instead.
+As you can see the second one is an expression while the first one is equivalent of having written just "TEMPERATURE" and will use the pre defined temperature sampler.
+
+```json
+{
+  "y_axis": "temperature"
+  "x_axis": "TEMPERATURE+2"
+}
+```
 
 ### Biome Id (Grid) Colormap
 
@@ -149,9 +166,12 @@ To do so you'll have to add a `biome_id_mapper` to your colormap json or alterna
 Note that when this is omitted, the mod will assign to each biome registry index divided by 255. It's clear how in a modded environment this isnt nearly enough control to guarantee that modded biomes work as expected.
 
 To proceed, simply add this block to your _colormap_ json. It contains a map of biome IDs to numerical values. These values will have to be from 0 to 1.
+Note that we use "biome_id" as sampler as that is the only one that will use the biome id mapper object.
 
 ```json
 {
+  "x_axis": "biome_id",
+  "y_axis": "0",
   "biome_id_mapper": {
     "minecraft:forest": 0.01,
     "swamp": 0.9
