@@ -19,6 +19,15 @@ The mod not only offers backwards compatibility with old concepts originating fr
 
 **You can find all the WIKI pages on your right** ----->
 
+## Json Files
+
+The mod makes extensive use of Json files. These is what the game alraedy uses for the entire data and resource system, for example when adding models or recipes. 
+If you are however not accustomed to datapacks or resource packs be sure you are using a TEXT EDITOR with JSON SYNTAX HIGHLIGHT.
+Some of these are:
+- Atom
+- VsCode
+- Notapad++ with Json syntax plugin
+
 ## Cheat Sheet
 
 No time to read? Here's a map explaining how to do the most common things you might want to do with Polytone
