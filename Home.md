@@ -33,15 +33,14 @@ Some of these are:
 ## Modularity
 
 The mod works by creating json files that define speicfic behaviors. These can be nested in specific ways as explained in each section. In many of these cases a second option is also available that allows to EXTRACT commonly used Json "pieces" into their own separate folder. 
-|| Spoiler text goes here ||
-||
+
 For example you can assing AND create a colormap in a _Block Property Modifier_ directly or extract it into the separate `colormaps` folder to be reused in other places. This applies to many objects that the mod defines. Here's an example:
 
 _Block Property Modifier_ with inlined colormap
 ```json
 {
   "colormap":{
-    // colormap definition
+     "[colormap definition]"
   }
 }
 ```
@@ -49,7 +48,7 @@ _Block Property Modifier_ with inlined colormap
 _Colormap_ extracted and defined into its own colormap folder. Note that their content are the same.
 ```json
 {
-   // colormap definition
+   "[colormap definition]"
 }
 ```
 And here is that same block modifier using that colormap
@@ -58,7 +57,12 @@ And here is that same block modifier using that colormap
   "colormap": "my_namespace:my_colormap"
 }
 ```
-||
+
+<details>
+  <summary>Click to reveal spoiler</summary>
+  
+  Spoiler content goes here.
+</details>
 
 ## Cheat Sheet
 
