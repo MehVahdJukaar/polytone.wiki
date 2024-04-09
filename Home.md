@@ -36,7 +36,7 @@ The mod works by creating json files that define speicfic behaviors. These can b
 
 For example you can assing AND create a colormap in a _Block Property Modifier_ directly or extract it into the separate `colormaps` folder to be reused in other places. This applies to many objects that the mod defines. Here's an example:
 
-`Block Property Modifier with inlined colormap`
+_Block Property Modifier_ with inlined colormap
 ```json
 {
   "colormap":{
