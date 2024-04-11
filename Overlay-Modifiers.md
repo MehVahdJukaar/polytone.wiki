@@ -45,9 +45,11 @@ Say for example you want you want to make the hotbar texture appear bigger. To d
   "x_inc": -5,
   "width_inc": 10,
   "overlays":[
-    "texture": "my_pack:hud/my_overlay",
-    "y_inc": -2,
-    "height_inc": 4
+    {
+      "texture": "my_pack:hud/my_overlay",
+      "y_inc": -2,
+      "height_inc": 4
+    }
   ]
 }
 ```
