@@ -254,6 +254,7 @@ Here is a table explaining in more detail what each of the parameters do.
 |`dx`|Particle x velocity|
 |`dy`|Particle y velocity|
 |`dz`|Particle z velocity|
+|`spawn_location`| Where, on the block the particle will spawn. Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
 
 Note that what each particle do with the last 3 parameters is up to their own classes. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
 
