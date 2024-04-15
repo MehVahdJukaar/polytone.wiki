@@ -222,3 +222,9 @@ Changes the xp number on your xp bar. Uses `text.xpbar` like so
   }
 }
 ```
+
+## Xp Orb
+
+Changes the color of xp orbs entities.
+You can either define a `color` or its `red` `green` and `blue` components.
+The content here will actually be an Expression. Check out the [Scriptiong](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) section.
