@@ -63,6 +63,18 @@ And here is that same block modifier using that colormap
 ```
 </details>
 
+## Conditions
+
+If you ever find yourself wanting to reference an object from another mod in these `.json` files you will NEED to add the `require_mods` field like so:
+
+```java
+{
+   "require_mods": [
+     "create"  
+   ]
+}
+```
+
 ## Cheat Sheet
 
 No time to read? Here's a map explaining how to do the most common things you might want to do with Polytone
