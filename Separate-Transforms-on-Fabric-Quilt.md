@@ -181,22 +181,29 @@ This line needs to be added to the top of each 'separate_transforms' file to hav
 ```
 "perspectives": {
   "gui": {
-      "parent": "yourmodid:models/item_gui" // This has to point to your ``item_gui.json``
+      "parent": "yourmodid:models/item_gui" // This has to point to your 'item_gui.json'
   },
   "ground": {
-      "parent": "yourmodid:models/item_gui" // Which can point to either of your models, you normally want to use ``item_gui.json``
+      "parent": "yourmodid:models/item_gui" // This can point to either of your models, you normally want to use 'item_gui.json'
   },
   "fixed":  {
-      "parent": "yourmodid:models/item_gui" // This option decides which model to use in item frames, you also want to use ``item_gui.json``
+      "parent": "yourmodid:models/item_gui" // This option decides which model to use in item frames, you also want to use 'item_gui.json'
   }
 }
 ```
 
 ## Textures
 
-You will need to specify the texture paths of each texture in your 'separate_transforms' model:
+You will need to specify the texture paths of the texture for the GUI model in your 'separate_transforms' model:
 ```
 "textures": {
     "layer0": "supplementaries:item/flute"
 }
+```
+
+## Translations and Display
+
+```
+"gui_light": "front", // defines the lighting in the GUI
+"display": {} // here you can specify the translation of the 3D model, you can just paste the translations from your 'item_in_hand.json' model
 ```
