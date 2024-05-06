@@ -1,4 +1,4 @@
-With Polytone version 1.17.12 you can use Forge's 'separate_transforms' method in resource packs.
+With Polytone version 1.17.12 you can use Forge's 'separate_transforms' method in resource packs on Fabric and Quilt.
 
 # Separate Transforms
 
