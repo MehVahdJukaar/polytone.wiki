@@ -8,6 +8,8 @@ On Forge/Neoforge you are able to easily specify an in-hand model and a GUI mode
 
 To start you will need 3 files in ``assets/yourmodid/models/item``:
 
+### GUI Model
+
 First you need the GUI file to specify what sprite to use. This file needs to have a different name than the original model file of the item you are trying to overwrite, you can just append ``_gui`` to the filename. In this case we are using Supplementaries' ``flute_gui.json``.
 
 ```
@@ -18,7 +20,7 @@ First you need the GUI file to specify what sprite to use. This file needs to ha
   }
 }
 ```
-
+### In-Hand Model
 
 The second file is the in-hand model. This file also needs a different name, just append ``_in_hand`` to the filename. This file is called ``flute_in_hand.json``.
 ```
@@ -74,7 +76,7 @@ The second file is the in-hand model. This file also needs a different name, jus
 	}
 }
 ```
-
+### Separate Transforms Model
 
 And lastly you will need the 'separate_transforms' model, this model has to be named the exact filename of the model you are trying to overwrite. This file is logically called ``flute.json`` then.
 ```
@@ -171,6 +173,15 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
 
 You have multiple options for which model is displayed when and how:
 
-- ``"gui": {"parent": "yourmodid:models/item_gui"}`` which has to point to your ``item_gui.json``
-- ``"ground": {"parent": "yourmodid:models/item_gui"}`` which can point to either of your models, you normally want to use ``item_gui.json``
-- ``"fixed":  {"parent": "yourmodid:models/item_gui"}`` this option decides which model to use in item frames, you also want to use ``item_gui.json``
+```"gui": {
+      "parent": "yourmodid:models/item_gui"
+}``` 
+which has to point to your ``item_gui.json``
+```"ground": {
+      "parent": "yourmodid:models/item_gui"
+}``` 
+which can point to either of your models, you normally want to use ``item_gui.json``
+```"fixed":  {
+      "parent": "yourmodid:models/item_gui"
+}``` 
+this option decides which model to use in item frames, you also want to use ``item_gui.json``
