@@ -171,17 +171,32 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
 
 ## Options
 
-You have multiple options for which model is displayed when and how:
+You have multiple options in your 'separate_transforms' for which model is displayed when and how.
+***
 
-```"gui": {
-      "parent": "yourmodid:models/item_gui"
-}``` 
-which has to point to your ``item_gui.json``
-```"ground": {
-      "parent": "yourmodid:models/item_gui"
-}``` 
-which can point to either of your models, you normally want to use ``item_gui.json``
-```"fixed":  {
-      "parent": "yourmodid:models/item_gui"
-}``` 
-this option decides which model to use in item frames, you also want to use ``item_gui.json``
+``` 
+"loader": "forge:separate_transforms"
+```
+This line needs to be added to the top of each 'separate_transforms' file to have them working.
+```
+"perspectives": {
+  "gui": {
+      "parent": "yourmodid:models/item_gui" // This has to point to your ``item_gui.json``
+  },
+  "ground": {
+      "parent": "yourmodid:models/item_gui" // Which can point to either of your models, you normally want to use ``item_gui.json``
+  },
+  "fixed":  {
+      "parent": "yourmodid:models/item_gui" // This option decides which model to use in item frames, you also want to use ``item_gui.json``
+  }
+}
+```
+
+## Textures
+
+You will need to specify the texture paths of each texture in your 'separate_transforms' model:
+```
+"textures": {
+    "layer0": "supplementaries:item/flute"
+}
+```
