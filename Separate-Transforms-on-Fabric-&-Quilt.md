@@ -203,6 +203,8 @@ You will need to specify the texture paths of the texture for the GUI model in y
 
 ## Translations and Display
 
+For your item model to display correctly, you will need to define translations and GUI lighting:
+
 ```
 "gui_light": "front", // defines the lighting in the GUI
 "display": {} // here you can specify the translation of the 3D model, you can just paste the translations from your 'item_in_hand.json' model
