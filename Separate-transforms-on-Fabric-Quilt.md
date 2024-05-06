@@ -1,0 +1,1 @@
+With Polytone version 1.17.12 you can use Forge's 'separate_transforms' method in resource packs.
