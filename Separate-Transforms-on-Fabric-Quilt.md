@@ -8,7 +8,7 @@ On Forge/Neoforge you are able to easily specify an in-hand model and a GUI mode
 
 To start you will need 3 files in ``assets/yourmodid/models/item``:
 
-First you need the GUI file to specify what sprite to use. This file needs to have a different name than the original model file of the item you are trying to overwrite, you can just append ``_gui`` to the filename.
+First you need the GUI file to specify what sprite to use. This file needs to have a different name than the original model file of the item you are trying to overwrite, you can just append ``_gui`` to the filename. In this case we are using Supplementaries' ``flute_gui.json``.
 
 ```
 {
@@ -19,12 +19,13 @@ First you need the GUI file to specify what sprite to use. This file needs to ha
 }
 ```
 
-The second file is the in-hand model. This file also needs a different name, just append ``_in_hand`` to the filename.
+
+The second file is the in-hand model. This file also needs a different name, just append ``_in_hand`` to the filename. This file is called ``flute_in_hand.json``.
 ```
 {
 	"credit": "Made by MehVahdJukaar",
 	"textures": {
-		"spyglass": "supplementaries:item/flute_model",
+		"1": "supplementaries:item/flute_model",
 			    "particles": "supplementaries:item/flute",
 			    "particle": "supplementaries:item/flute"
 	},
@@ -34,12 +35,12 @@ The second file is the in-hand model. This file also needs a different name, jus
 			"to": [9, 14, 9],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8.5, 8]},
 			"faces": {
-				"north": {"uv": [2, 2, 4, 16], "texture": "#spyglass"},
-				"east": {"uv": [0, 2, 2, 16], "texture": "#spyglass"},
-				"south": {"uv": [6, 2, 8, 16], "texture": "#spyglass"},
-				"west": {"uv": [4, 2, 6, 16], "texture": "#spyglass"},
-				"up": {"uv": [2, 0, 4, 2], "texture": "#spyglass"},
-				"down": {"uv": [4, 0, 6, 2], "texture": "#spyglass"}
+				"north": {"uv": [2, 2, 4, 16], "texture": "#1"},
+				"east": {"uv": [0, 2, 2, 16], "texture": "#1"},
+				"south": {"uv": [6, 2, 8, 16], "texture": "#1"},
+				"west": {"uv": [4, 2, 6, 16], "texture": "#1"},
+				"up": {"uv": [2, 0, 4, 2], "texture": "#1"},
+				"down": {"uv": [4, 0, 6, 2], "texture": "#1"}
 			}
 		}
 	],
@@ -74,7 +75,8 @@ The second file is the in-hand model. This file also needs a different name, jus
 }
 ```
 
-And lastly you will need the 'separate_transforms' model, this model has to be named the exact filename of the model you are trying to overwrite.
+
+And lastly you will need the 'separate_transforms' model, this model has to be named the exact filename of the model you are trying to overwrite. This file is logically called ``flute.json`` then.
 ```
 {
   "loader": "forge:separate_transforms",
@@ -93,18 +95,11 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
     }
   },
   "textures": {
-    "layer0": "supplementaries:item/flute",
-    "particles": "supplementaries:item/flute",
-    "particle": "supplementaries:item/flute"
+    "layer0": "supplementaries:item/flute"
   },
   "gui_light": "front",
   "display": {
     "thirdperson_righthand": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
       "translation": [
         0,
         -1,
@@ -116,12 +111,6 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
         1
       ]
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
       "translation": [
         0,
         -1,
@@ -177,3 +166,11 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
   }
 }
 ```
+
+## Options
+
+You have multiple options for which model is displayed when and how:
+
+- ``"gui": {"parent": "yourmodid:models/item_gui"}`` which has to point to your ``item_gui.json``
+- ``"ground": {"parent": "yourmodid:models/item_gui"}`` which can point to either of your models, you normally want to use ``item_gui.json``
+- ``"fixed":  {"parent": "yourmodid:models/item_gui"}`` this option decides which model to use in item frames, you also want to use ``item_gui.json``
