@@ -1,6 +1,6 @@
 # Welcome to the Polytone Wiki!
 
-Thanks for using Polytone. If you enjoy remember to **add Polytone to your pack Optional Dependency section** or use the provided banner.
+Thanks for using Polytone. If you enjoy this mod, please remember to **add Polytone to your pack Optional Dependency section** or use the provided banner.
 
 ## Example Pack
 Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/master/common/src/polytone_sample_pack)(WIP)
@@ -21,18 +21,19 @@ The mod not only offers backwards compatibility with old concepts originating fr
 
 ## Json Files
 
-The mod makes extensive use of Json files. These is what the game alraedy uses for the entire data and resource system, for example when adding models or recipes. 
+The mod makes extensive use of Json files. These is what the game already uses for the entire data and resource system, for example when adding models or recipes. 
 
 If you are however not accustomed to datapacks or resource packs be sure you are using a **TEXT EDITOR** with **JSON SYNTAX HIGHLIGHT**.
 
 Some of these are:
 - Atom
 - VsCode
-- Notapad++ with Json syntax plugin
+- Notepad++ with Json syntax plugin
+- Sublime Text
 
 ## Modularity
 
-The mod works by creating json files that define speicfic behaviors. These can be nested in specific ways as explained in each section. In many of these cases a second option is also available that allows to EXTRACT commonly used Json "pieces" into their own separate folder. 
+The mod works by creating .json files that define speicfic behaviors. These can be nested in specific ways as explained in each section. In many of these cases a second option is also available that allows to EXTRACT commonly used Json "pieces" into their own separate folder. 
 
 
 <details>
