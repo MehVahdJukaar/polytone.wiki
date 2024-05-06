@@ -2,6 +2,8 @@
 
 Thanks for using Polytone. If you enjoy this mod, please remember to **add Polytone to your pack Optional Dependency section** or use the provided banner.
 
+Polytone is a Forge, Fabric and Quilt client side customization mod that allows you to add many new cool features with texture packs.
+
 ## Example Pack
 Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/master/common/src/polytone_sample_pack)(WIP)
 
