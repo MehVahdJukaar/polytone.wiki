@@ -163,8 +163,7 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
         0,
         90,
         0
-      ]
-    }
+     ]
   }
 }
 ```
