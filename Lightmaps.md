@@ -108,7 +108,7 @@ To break this up lets look at an example of how a Lightmap using the `smooth_2` 
 ![smooth](https://github.com/MehVahdJukaar/polytone/assets/24719182/dc9e07e1-32b2-43df-8d9d-e38fb343f9f3)
 
 
-Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number.
+Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number, normally used as the X texture coordinate..
 
 Their function is to essentially spit out a X value at which to sample the palette you provide. Their output goes from 0 to 1 but will be normalize depending on your Lightmap width. This means that if a _getter_ spits out 0.5, the game will pick the center row of your Lightmap at that instant.
 
