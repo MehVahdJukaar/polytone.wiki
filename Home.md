@@ -79,6 +79,7 @@ All resource locations without an explicit Namespace (i.e. `"stone"`) will be au
 To be a valid Resource Location your string must ONLY contain `[a-z,0-9,-/_]` characters so no capitals!
 
 Any file in a resource pack can and very often will have a resource locaton assigned. Often these are folder based so a TextureManager might assing the texture `supplementaries\assets\textures\blocks\globe.png` the resource location `supplementaries:blocks\globe`.
+This means that the path itself MUST also be a valid resource location all the times so be careful of capitals and spaces.
 
 ## Conditions
 
