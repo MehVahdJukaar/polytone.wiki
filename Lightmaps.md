@@ -95,7 +95,7 @@ Let's see an example first
 
 ### Torch and Sky Getters
 
-Getters are an advanced`` concept that give you fine grained control over WHICH colors are displayed at WHAT TIME during the day.
+Getters (or samplers) are an advanced concept that give you fine grained control over WHICH colors are displayed at WHAT TIME during the day.
 
 Why is this useful? 
 
