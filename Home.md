@@ -72,7 +72,8 @@ For anybody not familiar, this is a very important concept used everywhere (mods
 ```java
 "minecraft:stone"
 ```
-Its Namespace is `minecraft` while its Path is `stone`
+Its Namespace is `minecraft` while its Path is `stone`.
+
 All resource locations without an explicit Namespace (i.e. `"stone"`) will be automatically assigned `minecraft` namespace.
 
 To be a valid Resource Location your string must ONLY contain `[a-z,0-9,-/_]` characters so no capitals!
