@@ -67,7 +67,7 @@ And here is that same block modifier using that colormap
 </details>
 
 ## Resource Locations
-For anybody not familiar, this is a very important concept so lets get over some definition. A `resource location` is a string composed by Namespace (mod of origin) and Path (name) like as follows:
+For anybody not familiar, this is a very important concept used everywhere (mods, packs, datapacks) so lets get over some definition. A `resource location` is a string composed by Namespace (mod of origin) and Path (name) like as follows:
 
 ```java
 "minecraft:stone"
