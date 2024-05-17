@@ -66,6 +66,14 @@ And here is that same block modifier using that colormap
 ```
 </details>
 
+## Resource Locations
+For anybody not familiar, this is a very important concept so lets get over some definition. A `resource location` is a string of thhe type
+
+```java
+"minecraft:stone"
+```
+Its Namespace is `minecraft` while its Path is `stone`
+
 ## Conditions
 
 If you ever find yourself wanting to reference an object from another mod in these `.json` files you will NEED to add the `require_mods` field like so:
