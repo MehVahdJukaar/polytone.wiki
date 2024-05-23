@@ -116,7 +116,7 @@ Below follows a list of all the already defined colormaps (types) you can use in
 
 
 | Default Colormap Types | Require Texture | Description             |
-| ----------------|----------------------------------------|
+| ----------------|--------------|--------------------------|
 | grass_color | false | Vanilla grass biome color resolver |
 | foliage_color| false |Vanilla foliage biome color resolver|
 | water_color| false |Vanilla biome water color resolver|
