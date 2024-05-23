@@ -113,19 +113,19 @@ These work exactly the same as block properties except you wont have to define a
 
 ## Default Colormaps
 
-Below follows a list of all the already defined colormaps (types) you can use incase you dont want to define your own. Note that `biome_sample` is the only that requires a texturefile as the others will just use the vanilla textures which you can override normally with your reource pack.
+Below follows a list of all the already defined colormaps (types) you can use incase you dont want to define your own. 
+Note that the first 3 types already have a texture associated as those are the 3 vanilla existing colormaps so you won't need to add a texture when using those.
 
 
 | Default Colormap Types | Requires Custom Texture | Description             |
 | ----------------|--------------|--------------------------|
-| grass_color | false | Vanilla grass biome color resolver (grasscolor.png) |
-| foliage_color| false |Vanilla foliage biome color resolver (foliagecolor.png)|
-| water_color| false |Vanilla biome water color resolver (watercolor.png)|
-| biome_sample| true |Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
-| triangular_biome_sample| true| Samples with same logic as `grass_color` and requires a custom texture file|
-| fixed | true |Just gets a single pixel at 0,0 |
-| grid | true | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for Optifine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
-
+| `grass_color` | false | Vanilla grass biome color resolver (grasscolor.png) |
+| `foliage_color`| false |Vanilla foliage biome color resolver (foliagecolor.png)|
+| `water_color`| false |Vanilla biome water color resolver (watercolor.png)|
+| `biome_sample`| true |Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
+| `triangular_biome_sample`| true| Samples with same logic as `grass_color` and requires a custom texture file|
+| `fixed` | true |Just gets a single pixel at 0,0 |
+| `grid` | true | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for Optifine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
 
 
 Example of using a pre defined (or custom) colormap by reference in _Block Properties Modifier_ Json
