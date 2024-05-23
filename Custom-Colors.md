@@ -127,8 +127,8 @@ Here's an example
 ```json
 {
   "map": {
-      "gold": -1,
-      "deepslate": 0
+      "gold": "-1",
+      "deepslate": "0"
    }
 }
 ```
