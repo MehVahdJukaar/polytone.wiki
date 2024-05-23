@@ -26,7 +26,8 @@ As you might nave noticed `.properties` and `.json` are 2 of the supported schem
 
 You can however also use the more modern `.json` schema if you so prefer.
 
-Here's an example of two files in the different schemas having equivalent semantics:
+Here's an example of two files in the different schemas having equivalent semantics. For more info google both standards, they are nothing specific to MC.
+Properties syntax:
 
 ```properties
 dye.black.firework = e3223
@@ -34,6 +35,7 @@ dye.black.text = 23532
 dye.yellow.text = 8
 map.grass = 777
 ```
+Json syntax:
 ```json
 {
   "dye": {
