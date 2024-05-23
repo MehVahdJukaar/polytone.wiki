@@ -121,6 +121,18 @@ These are the 64 separate colors that can be displayed on a map. Each block can 
 |map.raw_iron|
 |map.glow_lichen|
 
+Here's an example
+
+
+```json
+{
+  "map": {
+      "gold": -1,
+      "deepslate": 0
+   }
+}
+```
+
 ## Dye Colors
 
 Each DyeColor has 3 color values associated to it. More precisely
