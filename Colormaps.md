@@ -42,7 +42,7 @@ Each Json can needs to have the following attributes:
 
 | Attribute Name | Default Value | Explanation |
 |---|----|----|
-|`x_axis`| - (not optinlal)| false |X Sampler. A math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not) |
+|`x_axis`| - (not optinlal) |X Sampler. A math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not) |
 | `y_axis` | - (not optinlal)| Y Sampler. A math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not) |
 | `default_color`| Color at texture 0.5, 0.5| The default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color. |
 | `triangular` | true | Boolean. Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
