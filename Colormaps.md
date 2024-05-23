@@ -115,11 +115,11 @@ These work exactly the same as block properties except you wont have to define a
 Below follows a list of all the already defined colormaps (types) you can use incase you dont want to define your own. Note that `biome_sample` is the only that requires a texturefile as the others will just use the vanilla textures which you can override normally with your reource pack.
 
 
-| Default Colormap Types | Require Texture | Description             |
+| Default Colormap Types | Requires Custom Texture | Description             |
 | ----------------|--------------|--------------------------|
-| grass_color | false | Vanilla grass biome color resolver |
-| foliage_color| false |Vanilla foliage biome color resolver|
-| water_color| false |Vanilla biome water color resolver|
+| grass_color | false | Vanilla grass biome color resolver (grasscolor.png) |
+| foliage_color| false |Vanilla foliage biome color resolver (foliagecolor.png)|
+| water_color| false |Vanilla biome water color resolver (watercolor.png)|
 | biome_sample| true |Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
 | triangular_biome_sample| true| Samples with same logic as `grass_color` and requires a custom texture file|
 | fixed | true |Just gets a single pixel at 0,0 |
