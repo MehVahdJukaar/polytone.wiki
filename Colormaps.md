@@ -40,7 +40,7 @@ It must be placed in the same folder as the `.png` file, so in: `assets/[your pa
 
 Each Json can needs to have the following attributes:
 
-| Attribute Name | Default Value | optional | Explanation |
+| Attribute Name | Default Value | Explanation |
 |---|----|----|
 |`x_axis`| - (not optinlal)| false |X Sampler. A math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not) |
 | `y_axis` | - (not optinlal)| Y Sampler. A math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not) |
