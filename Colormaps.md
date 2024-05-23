@@ -1,9 +1,9 @@
 # Colormaps
 
-Colormaps are a special object added by the mod. By themselves they do nothing but they can be _Attached_ many things to alter how their colors are choosen. These are:
-* Fluids
-* Blocks
-* Particles
+Colormaps are a special object added by the mod. By themselves they do nothing but they can be _Attached_ to many things via other Polytone concepts to alter how their colors are choosen. These are:
+* Fluids -> Fluid Modifiers
+* Blocks -> Block Properties Modifiers
+* Particles -> Particle Modifiers
 
 ### Note
 If you are using Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), Colormaps will be completely off until they fix.
