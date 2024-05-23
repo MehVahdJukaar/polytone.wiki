@@ -38,14 +38,14 @@ You can omit it to have the vanilla biome `temperature/humidity` sampler used in
 It must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
 
 
-Each Json can needs to have the following attributes
+Each Json can needs to have the following attributes:
 
-
-* `x_axis`: a math expression (sampler) that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not)
-* `y_axis`: a math expression (sampler) that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not)
-* `default_color` (optional): the default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color.
-* `triangular` (optional): Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
-* `biome_blend` (optional): If colors should blend in between biomes. Active by default for all maps that use the TEMPERATURE or DOWNFALL values in their samplers.
+| Attribute Name | Default Value | optional | Explanation |
+|`x_axis`| - (not optinlal)| false |X Sampler. A math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not) |
+| `y_axis` | - (not optinlal)| Y Sampler. A math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not) |
+| `default_color`| Color at texture 0.5, 0.5| The default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color. |
+| `triangular` | true | Boolean. Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
+| `biome_blend` | true* | Boolean. If colors should blend in between biomes. Active by default for all maps that use the TEMPERATURE or DOWNFALL values in their samplers |
 
 For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
 
