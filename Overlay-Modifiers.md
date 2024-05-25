@@ -2,7 +2,8 @@
 
 1.20.4 only.
 
-These are some jsons that will allow you to modify existing vanilla screen overlay.
+These are some jsons that will allow you to modify arbitrary textures of any screen overlay.
+
 Some practical examples are things like:
 - moving xp bar
 - making hotbar texture bigger
