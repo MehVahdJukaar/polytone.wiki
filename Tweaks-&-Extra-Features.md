@@ -61,7 +61,7 @@ To start you will need 3 files in ``assets/yourmodid/models/item``:
 
 First you need the GUI file to specify what sprite to use. This file needs to have a different name than the original model file of the item you are trying to overwrite, you can just append ``_gui`` to the filename. In this case we are using Supplementaries' ``flute_gui.json``.
 
-```
+```json
 {
   "parent": "item/generated",
   "textures": {
@@ -72,7 +72,7 @@ First you need the GUI file to specify what sprite to use. This file needs to ha
 ### In-Hand Model
 
 The second file is the in-hand model. This file also needs a different name, just append ``_in_hand`` to the filename. This file is called ``flute_in_hand.json``.
-```
+```json
 {
 	"credit": "Made by MehVahdJukaar",
 	"textures": {
@@ -128,7 +128,7 @@ The second file is the in-hand model. This file also needs a different name, jus
 ### Separate Transforms Model
 
 And lastly you will need the 'separate_transforms' model, this model has to be named the exact filename of the model you are trying to overwrite. This file is logically called ``flute.json`` then.
-```
+```json
 {
   "loader": "forge:separate_transforms",
   "base": {
@@ -215,7 +215,7 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
      ]
   }
 }
-```
+```json
 
 ###Options
 
@@ -226,7 +226,7 @@ You have multiple options in your 'separate_transforms' for which model is displ
 "loader": "forge:separate_transforms"
 ```
 This line needs to be added to the top of each 'separate_transforms' file to have them working.
-```
+```json
 "perspectives": {
   "gui": {
       "parent": "yourmodid:models/item_gui" // This has to point to your 'item_gui.json'
@@ -243,7 +243,7 @@ This line needs to be added to the top of each 'separate_transforms' file to hav
 ## Textures
 
 You will need to specify the texture paths of the texture for the GUI model in your 'separate_transforms' model:
-```
+```json
 "textures": {
     "layer0": "supplementaries:item/flute"
 }
@@ -253,7 +253,7 @@ You will need to specify the texture paths of the texture for the GUI model in y
 
 For your item model to display correctly, you will need to define translations and GUI lighting:
 
-```
+```json
 "gui_light": "front", // defines the lighting in the GUI
 "display": {} // here you can specify the translation of the 3D model, you can just paste the translations from your 'item_in_hand.json' model
 ```
