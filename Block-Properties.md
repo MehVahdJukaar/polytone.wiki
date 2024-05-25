@@ -61,8 +61,8 @@ The resoulting file could look like this:
 Here is a list of existing vanilla Sound Types:
 
 <details>
-  <summary>**VANILLA SOUND TYPES**</summary>
-<p>
+  <summary><strong>VANILLA SOUND TYPES</strong></summary>
+
 | Sound Type Name     |
 | ------------------- |
 | empty               |
@@ -167,7 +167,7 @@ Here is a list of existing vanilla Sound Types:
 | suspicious_gravel   |
 | decorated_pot       |
 | decorated_pot_cracked|
-</p>
+
 </details>
 
 You can also define your own Sound Types. To do so you'll have to consult the minecraft wiki for a list of existing Sound Events or use the `playsound` command auto suggestion feature.
