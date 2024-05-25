@@ -330,6 +330,10 @@ Here's a random colormap with a random sampler. See Colormaps section for more i
 If you JUST wish to add a colormap to a block you can omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_properties`.
 Refer to the Colormap section for more
 
+For example if you just want to assign a simple colormap to the `supplementaries:checker_block` block, you would simply add a texture at `assets/supplementaries/polytone/block_properties/checker_block.png`
+
+This will internally create a simple Block Property object containing a new simple Colormap using the vanilla temperature/humidify sampler and assign it to that specific block.
+
 ### Single color colormap
 
 This one should not be used really. Just recolor your textures instead. Only real use case is if you want to save space on high res texture packs
