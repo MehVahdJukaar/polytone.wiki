@@ -2,7 +2,7 @@
 
 This section contains some extra misc customization features that polytone adds, usually not involving json files
 
-# Custom HUD Heart Textures
+## Custom HUD Heart Textures
 
 This is a feautre that allows you to customize health bar by adding empty heart texture that change depending on your current heart style.
 
