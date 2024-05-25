@@ -33,8 +33,8 @@ Here's a list of all the json file attributes and their function
 
 | attribute name | explanation |
 |-------|---------|
-|`fog_colormap`| A colormap that determines the fog color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
-|`sky_colormap`| A colormap that determines the sky color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
+|`fog_colormap`| A Colormap that determines the fog color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
+|`sky_colormap`| A Colormap that determines the sky color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
 |`cloud_level`| Cloud Y level|
 |`has_ground`| Affects the sky renderer. Used in the end for example |
 |`sky_type`| Can be either `NONE`, `NORMAL`, `END`|
