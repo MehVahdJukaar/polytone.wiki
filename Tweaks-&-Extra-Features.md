@@ -74,7 +74,6 @@ First you need the GUI file to specify what sprite to use. This file needs to ha
 The second file is the in-hand model. This file also needs a different name, just append ``_in_hand`` to the filename. This file is called ``flute_in_hand.json``.
 ```json
 {
-	"credit": "Made by MehVahdJukaar",
 	"textures": {
 		"1": "supplementaries:item/flute_model",
 			    "particles": "supplementaries:item/flute",
