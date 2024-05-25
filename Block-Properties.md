@@ -1,10 +1,10 @@
 # Block Properties
 
-Using _Custom Block Properties_ you will be able to change many features of a specific Blocks such as:
+Using a _Block Properties_ file, you will be able to change many features of a specific Blocks such as:
 * Sound
-* Render Offset
-* Color
 * Model Tint (Colormap)
+* Render Offset
+* Map Color
 * Particle Emission
 
 ## Json Format
