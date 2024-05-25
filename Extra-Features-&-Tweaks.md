@@ -1,6 +1,6 @@
 # Extra Features & Tweaks
 
-This section contains some extra misc customization features that polytone adds, usually not involving json files
+This section contains some extra misc customization features which expand on existing vanilla concepts.
 
 As of now these include
 
