@@ -94,6 +94,8 @@ If you ever find yourself wanting to reference an object from another mod in the
 }
 ```
 
+This will cause that file to ONLY load if the requrired mod is installed. If you omit that line it will error when loaded without that mod on.
+
 ## Cheat Sheet
 
 No time to read? Here's a map explaining how to do the most common things you might want to do with Polytone
