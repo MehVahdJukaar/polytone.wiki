@@ -1,0 +1,55 @@
+# Dimension Effects
+
+Dimension Effects allow you to tweak various visuals Simension parameters as well as other existing ones on a per Dimension basis
+
+These include:
+
+* Fog Colormap
+* Sky Colormap
+* Cloud Level
+* Ambient Lighting
+
+## Getting Started
+
+The file will have to be in `assets/[dimension namespace]/polytone/dimension_effects/[dimension path].json`.
+
+For example if you want to modify `minecraft:the_nether` you can do so with a file located in `assets/minecraft/polytone/biome_effects/the_nether.json`
+
+### Explicit targeting
+
+Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/dimension_effects/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+
+Then you can add the `targets` field to the json containing a list of valid Dimension ids as follows:
+
+```json
+{
+   "targets": ["minecraft:overworld", "twilightforest:twilightforest"]
+}
+```
+
+## Json Structure
+
+Here's a list of all the json file attributes and their function
+
+| attribute name | explanation |
+|-------|---------|
+|`fog_colormap`| A colormap that determines the fog color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
+|`sky_colormap`| A colormap that determines the sky color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
+|`cloud_level`| Cloud Y level|
+|`has_ground`| Affects the sky renderer. Used in the end for example |
+|`sky_type`| Can be either `NONE`, `NORMAL`, `END`|
+|`force_bright_lightmap`| Changes how lightmap work in the dimension. Used in The End|
+|`constant_ambient_light`| Makes lightmap brighter. Used in The End|
+
+Here is an example of how the `.json` could look.
+
+```json
+{
+   "fog_colormap": "my_namespace:my_colormap",
+   "could_level": 70,
+   "has_ground": false
+}
+```
+
+If you are adding one of the Colormaps, be sure to read more about them in their own as well as the Block Properties pages.
+
