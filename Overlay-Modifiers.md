@@ -14,9 +14,9 @@ Overlay modifiers act on SPRITES and can modify their position, texture location
 
 ## Getting Started
 
-To start you'll need to create a .json file in your resource pack folder in assets/[your namespace]/polytone/overlay_modifiers/[your modifier name].json.
+To start you'll need to create a .json file in your resource pack folder in `assets/[your namespace]/polytone/overlay_modifiers/[your modifier name].json`.
 
-Note that the namespace used and modifier can be what you want as those ids wont be used.
+Note that the namespace and name used can be what you want as those ids wont be used.
 
 ## Json content
 
