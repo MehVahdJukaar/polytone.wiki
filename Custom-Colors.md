@@ -59,6 +59,9 @@ Below I'll use both standards interchangeably, just know how one is translated t
 ## Map Colors:
 These are the 64 separate colors that can be displayed on a map. Each block can have one associated. Note that if you want to change which block has a certain color instead of changing that color value you should refer the (link) Custom Block Properties section.
 
+<details>
+  <summary><strong>Map Colors List</strong></summary>
+
 | Color Name |
 | -------- |
 |map.none   |
@@ -120,6 +123,8 @@ These are the 64 separate colors that can be displayed on a map. Each block can 
 |map.deepslate|
 |map.raw_iron|
 |map.glow_lichen|
+
+</details>
 
 Here's an example
 
