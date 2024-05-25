@@ -108,9 +108,8 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |Lightmaps|Lightmaps|Add a texture in `polytone/lightmaps/overworld.png`|
 |Block Sounds| Block Properties, Custom Sound Events| Use a block property json to specify a new Sound Type|
 |Particle Color|Custom Colors, Particle Modifiers|Add a single line in color.properties for static colors or use Particle Modifiers for more control|
-|Fog Color|Biome Modifiers| Use biome modifiers to change a biome fog color|
+|Fog Color / Sky Color|Biome Effects, Dimension Effects| Use biome modifiers to change a biome fog color or Dimension Effects to have a colormap that controls them|
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
-|Fog Color/ Sky Color|Biome Effects| You cant use colormaps textures here yet. | 
 |Make Hotbar bigger|Overlay Modifiers| Follow the example there.|
 
 
