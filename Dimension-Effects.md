@@ -51,5 +51,13 @@ Here is an example of how the `.json` could look.
 }
 ```
 
-If you are adding one of the Colormaps, be sure to read more about them in their own as well as the Block Properties pages.
+## Colormaps
 
+When adding Sky or Fog Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
+
+If you want, as in other places, you can also _inline_ a colormap definition (read about them in their own as well as the Block Properties pages).
+
+When inlining, similarly to what was done in block properties, you'll have to place a texture file in the same path as the .json file.
+
+Its name will have to be `[json_name]_sky.png` and or `[json_name]_fog.png`, depending on the colormaps that you added. 
+When just adding one of the two, adding a single texture called `[json_name].png` will aslo work.
