@@ -1,6 +1,6 @@
-# Block Properties
+# Block Properties Modifiers
 
-Using a _Block Properties_ file, you will be able to change many features of a specific Blocks such as:
+Using a _Block Modifiers_ file, you will be able to change many features of a specific Blocks such as:
 * Sound
 * Model Tint (Colormap)
 * Render Offset
@@ -9,13 +9,13 @@ Using a _Block Properties_ file, you will be able to change many features of a s
 
 ## Json Format
 
-First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_properties/[block name].json`.
+First you'll need to create a `.json` file in your resource pack folder in `assets/[block namespace]/polytone/block_modifiers/[block name].json`.
 
-Say for example the block you want to edit is `create:deployer`, then the file will be `assets/create/polytone/block_properties/deployer.json`
+Say for example the block you want to edit is `create:deployer`, then the file will be `assets/create/polytone/block_modifiers/deployer.json`
 
 ### Explicit targeting
 
-Alternatively, if you want to manually specify your targets blocks, you can place this json in `assets/[your pack namespace]/polytone/block_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets blocks, you can place this json in `assets/[your pack namespace]/polytone/block_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 Useful if you want yo modify more than 1 target for the same json.
 
 Then you can add the `targets` field containing a list of valid block ids to the json as follows:
@@ -327,10 +327,10 @@ Here's a random colormap with a random sampler. See Colormaps section for more i
 
 ### Implicit colormap
 
-If you JUST wish to add a colormap to a block you can omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_properties`.
+If you JUST wish to add a colormap to a block you can omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_modifiers`.
 Refer to the Colormap section for more
 
-For example if you just want to assign a simple colormap to the `supplementaries:checker_block` block, you would simply add a texture at `assets/supplementaries/polytone/block_properties/checker_block.png`
+For example if you just want to assign a simple colormap to the `supplementaries:checker_block` block, you would simply add a texture at `assets/supplementaries/polytone/block_modifiers/checker_block.png`
 
 This will internally create a simple Block Property object containing a new simple Colormap using the vanilla temperature/humidify sampler and assign it to that specific block.
 
