@@ -1,4 +1,4 @@
-# Fluid Properties
+# Fluid Properties Modifiers
 
 These are a very similar to Custom Block Properties but just allows changing fluid tint on a per Block Positon basis
 
@@ -9,15 +9,15 @@ Note that if you just want to modify **BIOME WATER COLORS** you should use [Cust
 
 To start you'll do exactly what you did with Custom Block Properties (refer to their Colormap section).
 
-Here too you'll need a `.png` and or a `.json` file in the `/fluid_properties` subfolder.
+Here too you'll need a `.png` and or a `.json` file in the `/fluid_modifiers` subfolder.
 
-First you'll need to create a `.json` file in your resource pack folder in `assets/[fluid namespace]/polytone/fluid_properties/[fluidname].json`.
+First you'll need to create a `.json` file in your resource pack folder in `assets/[fluid namespace]/polytone/fluid_modifiers/[fluidname].json`.
 
-Say for example the block you want to edit is `create:honey`, then the file will be `assets/create/polytone/fluid_properties/honey.json`
+Say for example the block you want to edit is `create:honey`, then the file will be `assets/create/polytone/fluid_modifiers/honey.json`
 
 ### Explicit targeting
 
-Alternatively, if you want to manually specify your targets blocks, you can place this json in `assets/[your pack namespace]/polytone/fluid_properties/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets blocks, you can place this json in `assets/[your pack namespace]/polytone/fluid_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 Useful if you want yo modify more than 1 target for the same json.
 
 Then you can add the `targets` field containing a list of valid fluid ids to the json as follows:
@@ -46,8 +46,8 @@ In this example we simply assing the pre existing `foliage_color` colormap to ou
 
 ## Texture only
 
-Just like with Block Properties you can also skip this step and simply place a `.png` with the name of your fluid directly in the `fluid_properties` path
-such as `assets/[target fluid namespace]/polytone/fluid_properties/[fluid name].png`. This will create a new colormap with the default TEMPERATURE/HUMIDITY sampler.
+Just like with Block Properties you can also skip this step and simply place a `.png` with the name of your fluid directly in the `fluid_modifiers` path
+such as `assets/[target fluid namespace]/polytone/fluid_modifiers/[fluid name].png`. This will create a new colormap with the default TEMPERATURE/HUMIDITY sampler.
 
 Btw Colormap files can be any size.
 
