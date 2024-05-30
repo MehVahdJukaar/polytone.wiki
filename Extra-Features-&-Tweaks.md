@@ -216,7 +216,7 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
 }
 ```
 
-###Options
+### Options
 
 You have multiple options in your 'separate_transforms' for which model is displayed when and how.
 ***
