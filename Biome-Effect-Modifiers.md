@@ -1,6 +1,6 @@
-# Biome Effects
+# Biome Effect Modifiers
 
-Biome Effects feature allows you to tweak all the rendering parameters of a biome using a Resource Pack (client sided) insteaed of a Data Pack like its usually done.
+Biome Effect Modifiers feature allows you to tweak all the rendering parameters of a biome using a Resource Pack (client sided) insteaed of a Data Pack like its usually done.
 
 These include:
 
@@ -16,13 +16,13 @@ These include:
 
 ## Getting Started
 
-The file will have to be in `assets/[biome namespace]/polytone/biome_effects/[biome path].json`.
+The file will have to be in `assets/[biome namespace]/polytone/biome_modifiers/[biome path].json`.
 
-For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_effects/glimmering_weald.json`
+For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_modifiers/glimmering_weald.json`
 
 ### Explicit targeting
 
-Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/biome_effects/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/biome_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 
 Then you can add the `targets` field to the json containing a list of valid Biome ids as follows:
 
