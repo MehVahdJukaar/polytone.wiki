@@ -214,7 +214,7 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
      ]
   }
 }
-```json
+```
 
 ###Options
 
@@ -242,6 +242,7 @@ This line needs to be added to the top of each 'separate_transforms' file to hav
 ## Textures
 
 You will need to specify the texture paths of the texture for the GUI model in your 'separate_transforms' model:
+
 ```json
 "textures": {
     "layer0": "supplementaries:item/flute"
