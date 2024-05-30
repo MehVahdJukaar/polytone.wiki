@@ -1,4 +1,4 @@
-# Dimension Effects
+# Dimension Effects Modifiers
 
 Dimension Effects allow you to tweak various visuals Simension parameters as well as other existing ones on a per Dimension basis
 
@@ -11,13 +11,13 @@ These include:
 
 ## Getting Started
 
-The file will have to be in `assets/[dimension namespace]/polytone/dimension_effects/[dimension path].json`.
+The file will have to be in `assets/[dimension namespace]/polytone/dimension_modifiers/[dimension path].json`.
 
 For example if you want to modify `minecraft:the_nether` you can do so with a file located in `assets/minecraft/polytone/biome_effects/the_nether.json`
 
 ### Explicit targeting
 
-Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/dimension_effects/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/dimension_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 
 Then you can add the `targets` field to the json containing a list of valid Dimension ids as follows:
 
