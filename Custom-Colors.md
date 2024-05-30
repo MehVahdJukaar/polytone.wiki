@@ -2,10 +2,6 @@
 
 Custom Colors feature allows to change some hardcoded color values via a simple text file in your **Resource Pack**.
 
-This system uses the same format as Optifine one, ensuring backwards compatibility with old packs. 
-
-While existing old packs should load up fine, note however that, since new features have been added, all the following information should be considered only relevant to Polytone itself. Old aliases won't be mentioned.
-
 
 These properties are defined in a `color.properties` or `colors.json` file located in `assets/[your pack namespace]/polytone/color.properties` or in `assets/[your pack namespace]/polytone/colors.json`
 
