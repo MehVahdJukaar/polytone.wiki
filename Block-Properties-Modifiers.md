@@ -195,6 +195,7 @@ You'll also be able to specify a `volume` and `pitch`, thought these two are opt
 
 If you are feeling lazy you can also input a name of a _Block_ and it will work in `Copy Mode` using the function `copy()`.
  For example this will copy whatever sound the Brewing Stand has:
+
 ```json
 {
    "sound_type": "copy(minecraft:brewing_stand)"
@@ -239,6 +240,7 @@ By reference:
 {
    "block_set_type": "minecraft:cherry"
 }
+```
 
 In this case we are referencing the vanilla cherry wood BlockSetType. Other existing BlockSetTypes wont be listed but you can figure them out as they matcht he existing vanilla doors.
 Usig the By Reference method we can also reference our own Custom BlockSetTypes (explained below), using their Ids, similar to what explained above for SoundEvents.
@@ -252,6 +254,7 @@ By Inlining a BlockSetType definition:
       "door_close": "minecraft:ambient.cave"
    }
 }
+```
 
 In this case we are definint a new BlockSetType just for our block.
 
@@ -263,6 +266,7 @@ The file you'll place there could be as follows:
    "door_open": "minecraft:ambient.cave",
    "door_close": "minecraft:ambient.cave"
 }
+```
 
 You can then Reference it in one or more `block_modifiers` files as explain above by using its ID.
 
