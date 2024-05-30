@@ -38,12 +38,14 @@ Here's how one of this files could look like:
 ```
 
 These are the valid top level keys you can use:
+
 * `targets`
 * `sound_type`
 * `map_color`
 * `colormap`
 * `offset_type`
 * `particle_emitters`
+* `block_set_type`
 
 Below we'll see in detail what each of them does and how to use them.
 
@@ -199,7 +201,7 @@ If you are feeling lazy you can also input a name of a _Block_ and it will work 
 }
 ```
 
-If you are feeling fancy and would like to not define a new  Sound Types each time, you can also define that `sound_type` block in the `assets/[your pack namespace]/polytone/sound_types/[your sound type name].json` folder.
+If you are feeling fancy and would like to not define a new  Sound Types each time, you can also define that `sound_type` block in the `assets/[your pack namespace]/polytone/custom_sound_types/[your sound type name].json` folder.
 The file you'll place there could be as follows:
 
 ```json
@@ -219,6 +221,51 @@ Then inside your _Block Property_ file you'll be able to reference it using `"[y
    "sound_type": "my_awesome_resource_pack:my_sound_event"
 }
 ```
+
+## Block Set Type
+
+This feature is only relevant to Door, Trapdoors, Pressure Plates and Buttons.
+
+A BlockSetType is a category of sound events that vanilla assigns to each of the above mentioned blocks.
+This includes sound events such as door open, button push and such.
+
+By changing it we can thus modify those non-standard sounds that these specific blocks have. Note that this should work for modded blocks too but wether it does its up to the mod itself.
+
+There are two ways to modify a BlockSetType:
+
+By reference:
+
+```json
+{
+   "block_set_type": "minecraft:cherry"
+}
+
+In this case we are referencing the vanilla cherry wood BlockSetType. Other existing BlockSetTypes wont be listed but you can figure them out as they matcht he existing vanilla doors.
+Usig the By Reference method we can also reference our own Custom BlockSetTypes (explained below), using their Ids, similar to what explained above for SoundEvents.
+
+By Inlining a BlockSetType definition:
+
+```json
+{
+   "block_set_type": {
+      "door_open": "minecraft:ambient.cave",
+      "door_close": "minecraft:ambient.cave"
+   }
+}
+
+In this case we are definint a new BlockSetType just for our block.
+
+If you are feeling fancy and would like to not define a new BlockSetTypes each time, you can also define that `block_set_type` block in the `assets/[your pack namespace]/polytone/custom_block_set_types/[your block set type name].json` folder.
+The file you'll place there could be as follows:
+
+```json
+{
+   "door_open": "minecraft:ambient.cave",
+   "door_close": "minecraft:ambient.cave"
+}
+
+You can then Reference it in one or more `block_modifiers` files as explain above by using its ID.
+
 
 ## Particle Emission
 
