@@ -243,7 +243,7 @@ By reference:
 ```
 
 In this case we are referencing the vanilla cherry wood BlockSetType. Other existing BlockSetTypes wont be listed but you can figure them out as they matcht he existing vanilla doors.
-Usig the By Reference method we can also reference our own Custom BlockSetTypes (explained below), using their Ids, similar to what explained above for SoundEvents.
+Usig the By Reference method we can also reference our own Custom BlockSetTypes (explained below), using their Ids, similar to what explained above for _SoundEvents_.
 
 By Inlining a BlockSetType definition:
 
@@ -269,6 +269,8 @@ The file you'll place there could be as follows:
 ```
 
 You can then Reference it in one or more `block_modifiers` files as explain above by using its ID.
+
+REMINDER: Polytone allows to register Custom SoundEvents. Use *that* if you want to say modify the door open sound to a new sound. Refer to that section for more info.
 
 
 ## Particle Emission
