@@ -19,7 +19,7 @@ If you are not familiar with it, you can read about it on the [Official Minecraf
 The mod not only offers backwards compatibility with old concepts originating from McPatcher such as Colormaps, Lightmaps and Custom Colors but also adds a bunch of its owns like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers and more!
 
 
-## You can find all the WIKI page on the SIDEBAR on the left --->
+## You can find all the WIKI page on the SIDEBAR on the right--->
 
 **Dont forget to also click on _show more pages_ at the bottom**
 
