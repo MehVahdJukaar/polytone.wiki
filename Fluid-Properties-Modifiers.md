@@ -7,7 +7,7 @@ Note that if you just want to modify **BIOME WATER COLORS** you should use [Cust
 
 ## Getting Started
 
-To start you'll do exactly what you did with Custom Block Properties (refer to their Colormap section).
+To start you'll do exactly what you did with _Block Properties Modifiers_ (refer to their Colormap section).
 
 Here too you'll need a `.png` and or a `.json` file in the `/fluid_modifiers` subfolder.
 
