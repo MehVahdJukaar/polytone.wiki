@@ -118,6 +118,7 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |Fog Color / Sky Color|Biome Effects, Dimension Effects| Use biome modifiers to change a biome fog color or Dimension Effects to have a colormap that controls them|
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
 |Make Hotbar bigger|Overlay Modifiers| Follow the example there.|
+|Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
 
 
 ## F.A.Q.
