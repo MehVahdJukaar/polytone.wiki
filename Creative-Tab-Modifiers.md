@@ -25,7 +25,7 @@ Then you can add the `targets` field to the json containing a list of valid Dime
 }
 ```
 
-Json Structure
+## Json Structure
 Here are all the parameters that you can include in your modifier. All fields are optional
 
 | field | explanation|
