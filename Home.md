@@ -36,6 +36,10 @@ Some of these are:
 - Notepad++ with Json syntax plugin
 - Sublime Text
 
+Json syntax is not something exclusive to MC and its is recommened you get comfortable with it (you can look it up online).
+
+For example, some important concepts to have clear are how lists are defined (enclosed by `[]` brackets) or how objects are defined (anything inclused by `{}` brackets)
+
 ## Modularity
 
 The mod works by creating .json files that define speicfic behaviors. These can be nested in specific ways as explained in each section. In many of these cases a second option is also available that allows to EXTRACT commonly used Json "pieces" into their own separate folder. 
