@@ -4,6 +4,11 @@ Thanks for using Polytone. If you enjoy this mod, please remember to **add Polyt
 
 Polytone is a Forge, Fabric and Quilt client side customization mod that allows you to customize many of the game visuals via Resource Packs.
 
+
+## You can find all the WIKI page on the SIDEBAR on the right --->
+
+**Dont forget to also click on _show more pages_ at the bottom**
+
 ## Example Pack
 Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/master/common/src/polytone_sample_pack)(WIP)
 
@@ -18,10 +23,6 @@ If you are not familiar with it, you can read about it on the [Official Minecraf
 
 The mod not only offers backwards compatibility with old concepts originating from McPatcher such as Colormaps, Lightmaps and Custom Colors but also adds a bunch of its owns like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers and more!
 
-
-## You can find all the WIKI page on the SIDEBAR on the right --->
-
-**Dont forget to also click on _show more pages_ at the bottom**
 
 ## Json Files
 
