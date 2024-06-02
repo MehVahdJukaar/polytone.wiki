@@ -5,7 +5,7 @@ Thanks for using Polytone. If you enjoy this mod, please remember to **add Polyt
 Polytone is a Forge, Fabric and Quilt client side customization mod that allows you to customize many of the game visuals via Resource Packs.
 
 
-## You can find all the WIKI page on the SIDEBAR on the right --->
+## You can find all the WIKI pages on the SIDEBAR on the right --->
 
 **Dont forget to also click on _show more pages_ at the bottom**
 
