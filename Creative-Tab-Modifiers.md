@@ -23,6 +23,7 @@ Then you can add the `targets` field to the json containing a list of valid Dime
 {
    "targets": ["minecraft:combat", "minecraft:building_blocks"]
 }
+```
 
 Json Structure
 Here are all the parameters that you can include in your modifier. All fields are optional
@@ -54,12 +55,12 @@ Here's an example of how a basic modifier could look
 
 ### Removals
 
-The `removals` block contains a list of `Item Predicate` objects.
+The `removals` block contains a list of _Item Predicate_ objects.
 
-Each predicate is essentially a `Tester` that returns True or False when queried with an item.
+Each predicate is essentially a _Tester_ that returns True or False when queried with an item.
 These are used to determine WHICH item to target (in this case remove)
 
-Each Item Predicate has the following syntax:
+Each _Item Predicate_ has the following syntax:
 
 |field | explanation|
 |---|----|
@@ -92,3 +93,36 @@ Here's an example defining a predicate that targets all items that do NOT contai
 ```
 
 ### Additions
+
+The `additions` block contains a list of _Item Addition_ objects.
+The purpose of each of these is to determine WHICH items to add and WHERE to add it to.
+
+An _Item Addition_ object has the following syntax:
+
+|field | explanation|
+|---|----|
+|`items`|A or a single of either an Item or an Itemstack to be added to the Tab|
+|`before`| Optional, Boolean. Wether to add these items before or after the items targeted by `predicate`|
+|`predicate`| Optional. An _Item Predicate_ (explained above). Determines before or after which item these items will be added|
+
+As you can see the _Item Predicate_ object from before was reused here. Check it out above.
+
+If `predicate` is left out, the items will be added at the end of the tab.
+
+Here's an example of some items added after the Iron Axe item
+
+```json
+{
+  "items": [
+     "iron_shovel",
+     "iron_sword"
+  ],
+  "before": false,
+  "predicate": {
+    "type": "item_match",
+    "items": [
+      "minecraft:iron_axe"
+    ]
+  }
+}
+```
