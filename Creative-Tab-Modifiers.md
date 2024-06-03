@@ -4,7 +4,7 @@ This feature allows you to edit the content of a creative tab. This inclues:
 
 - Adding new items (at a certain position)
 - Removing existing items
-- Changing icon (WIP)
+- Changing icon
 - Adding a new tab (WIP)
 - Removing a tab entirely (WIP)
 
@@ -30,7 +30,10 @@ Here are all the parameters that you can include in your modifier. All fields ar
 
 | field | explanation|
 |---|----|
-|`icon`| An ItemStack. Will modify the tab icon (NYI) |
+|`icon`| An ItemStack. Will modify the tab icon |
+|`can_scroll`| If tab can scroll or not|
+|`show_title`| If tab has a title or not|
+|`name`| A Component. Tab name|
 |`removals`| A list of `Item Predicates` (see below) that will determine which items to remove|
 |`additions`| A list of `Item Additions` (see below) that will determing which items to add|
 |`targets`|A list of IDS to use for explicit targeting|
@@ -126,3 +129,7 @@ Here's an example of some items added after the Iron Axe item
   }
 }
 ```
+
+### Icon
+
+The `icon` field takes a single itemstack.
