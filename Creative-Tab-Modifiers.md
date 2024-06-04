@@ -122,7 +122,7 @@ Here's an example of some items added after the Iron Axe item
   ],
   "before": false,
   "predicate": {
-    "type": "item_match",
+    "type": "items_match",
     "items": [
       "minecraft:iron_axe"
     ]
