@@ -82,7 +82,7 @@ Here's a list of all the types you can use:
 |`itemstack_match`|`itemstack`. An ItemStack (using vanilla syntax)| Returns true if an item matches the entire itemstack, this include its nbt|
 |`id_match`|`namespace`, `path`. Two Regular Expression strings. Only one is required| Returns true if the item ID's namespace and path both match those 
 regular expressions|
-|`true`| Matches all items|
+|`true`| None | Matches all items| 
 
 
 Here's an example defining a predicate that targets all items that do NOT contain "block" in their name:
