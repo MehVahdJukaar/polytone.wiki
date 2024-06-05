@@ -165,7 +165,7 @@ One known side effect is the fact that tabs WON'T uen Un-Registered once you dis
 
 Moreover if you have access to mods like KubeJs it is recommended to register your Creative Tabs there instead
 
-## Registering Sound Events
+## Registering
 
 To add new creative tabs its veery simple, simply add a list of comma separated creative tab names in `assets/[your pack name]/polytone/creative_tabs.csv`
 Here's an example:
