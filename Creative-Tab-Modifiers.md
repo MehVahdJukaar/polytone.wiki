@@ -152,7 +152,7 @@ The `icon` field takes a single itemstack.
 
 Polytone lets you register custom Creative Tabs via Resource Pack.
 
-NOTE: This section will only explain how to register them. To actually configure them properly you'll HAVE to also add a Creative Tab Modifier that actually adds items to them, otherwise they won't show up.
+**NOTE**: This section will only explain how to register them. To actually configure them properly you'll HAVE to also add a Creative Tab Modifier that actually adds items to them, otherwise they won't show up.
 It's recommended to also add a `name` field to their modifier to give them a proper display name.
 
 ### Disclaimer
