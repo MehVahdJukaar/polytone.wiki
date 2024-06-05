@@ -167,7 +167,7 @@ Moreover if you have access to mods like KubeJs it is recommended to register yo
 
 ## Registering
 
-To add new creative tabs its veery simple, simply add a list of comma separated creative tab names in `assets/[your pack name]/polytone/creative_tabs.csv`
+To add new creative tabs simply add a list of comma separated creative tab names in `assets/[your pack name]/polytone/creative_tabs.csv`
 Here's an example:
 
 ```csv
