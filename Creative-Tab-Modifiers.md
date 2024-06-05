@@ -5,8 +5,10 @@ This feature allows you to edit the content of a creative tab. This inclues:
 - Adding new items (at a certain position)
 - Removing existing items
 - Changing icon
+- Adding search bar
+- Change background texture
 - Adding a new tab (WIP)
-- Removing a tab entirely (WIP)
+- Hiding a tab entirely (WIP)
 
 ## Getting Started
 To start you'll need to create a .json file in your resource pack folder in `assets/[tab namespace]/polytone/creative_tab_modifiers/[tab name].json`.
@@ -37,6 +39,12 @@ Here are all the parameters that you can include in your modifier. All fields ar
 |`removals`| A list of `Item Predicates` (see below) that will determine which items to remove|
 |`additions`| A list of `Item Additions` (see below) that will determing which items to add|
 |`targets`|A list of IDS to use for explicit targeting|
+|`search_bar`| Boolean, Forge Only. If tab has a search bar|
+|`search_bar_width` | Forge Only. Search bar width |
+|`background`|Forge Only. Background texture location|
+|`tabs_image`|Forge Only. Tabs background texture location|
+|`before_tabs`|Forge Only. A List of creative tab IDS that should come before this tab is added|
+|`after_tabs`|Forge Only. A List of creative tab IDS that should come after this tab position|
 
 Here's an example of how a basic modifier could look
 
@@ -52,6 +60,9 @@ Here's an example of how a basic modifier could look
     {
       "items": "minecraft:diamond"
     }
+  ],
+  "after_tabs": [
+     "minecraft:combat"
   ]
 }
 ```
