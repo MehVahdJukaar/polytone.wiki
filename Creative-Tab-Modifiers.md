@@ -157,7 +157,7 @@ It's recommended to also add a `name` field to their modifier to give them a pro
 
 ### Disclaimer
 
-This feature is **EXPERIMENTAL ** and will remain so until its proven that it does not have side effects.
+This feature is **EXPERIMENTAL** and will remain so until its proven that it does not have side effects.
 
 While I was not able to have any issues with it, the way this _on the fly_ registration works is quite sketchy as they game doesnt usually do that.
 While its unlikely that these issues could be manifested its still worth using this feature with care.
