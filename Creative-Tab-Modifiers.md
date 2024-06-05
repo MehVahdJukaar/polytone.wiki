@@ -146,3 +146,35 @@ Here's an example of some items added after the Iron Axe item
 ### Icon
 
 The `icon` field takes a single itemstack.
+
+
+# Custom Creative Tabs
+
+Polytone lets you register custom Creative Tabs via Resource Pack.
+
+NOTE: This section will only explain how to register them. To actually configure them properly you'll HAVE to also add a Creative Tab Modifier that actually adds items to them, otherwise they won't show up.
+It's recommended to also add a `name` field to their modifier to give them a proper display name.
+
+### Disclaimer
+
+This feature is **EXPERIMENTAL ** and will remain so until its proven that it does not have side effects.
+
+While I was not able to have any issues with it, the way this _on the fly_ registration works is quite sketchy as they game doesnt usually do that.
+While its unlikely that these issues could be manifested its still worth using this feature with care.
+One known side effect is the fact that tabs WON'T uen Un-Registered once you disable a pack that adds them and WILL require game reboot.
+
+Moreover if you have access to mods like KubeJs it is recommended to register your Creative Tabs there instead
+
+## Registering Sound Events
+
+To add new creative tabs its veery simple, simply add a list of comma separated creative tab names in `assets/[your pack name]/polytone/creative_tabs.csv`
+Here's an example:
+
+```csv
+bows,
+scary_items,
+greg_stuff
+```
+
+This will register those 3 creative tabs under YOUR PACK namespace. This means that to reference them you'll need to call them with their fully classified id `[your pack name]:[your creative tab name]`.
+Say for example that your pack is called `_my_pack_`, then the creative tab ID will be something like `my_pack:scary_items`.
