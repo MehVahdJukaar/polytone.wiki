@@ -36,12 +36,12 @@ Here is an example of a simple gui modifier. Following will be a more in depth e
       "z": -500,  
       "width": 16,  
       "height": 16,  
-      "texture": "textures/block/stone.png"  
+      "texture": "minecraft:icon/accessibility"
     }  
   ]  
 }
 ```
-This is a simple gui modifier for the normal chest. It places a 16x16 sprite of the minecraft stone texture in the middle of the screen, as well as offsetting the entire player inventory by 7 pixels to the bottom.
+This is a simple gui modifier for the normal chest. It places a 16x16 sprite of the minecraft accessibility icon texture in the middle of the screen, as well as offsetting the entire player inventory by 7 pixels to the bottom.
 
 
 ## JSON Structure
@@ -186,13 +186,13 @@ Sprites are useful for appending further textures in inventories, they use "x", 
         "z": -200,  
         "width": 204,  
         "height": 190,  
-        "texture": "assets/modid/textures/gui/container/inventory_frame.png"  
+         "texture": "minecraft:icon/accessibility" 
       }  
     ]
 ```
 "z" determines the layer on which the texture is placed, ranging from -200 to 200. use -200 if items should appear on top of the custom sprite.  
 "width" and "height" determine the size of your sprite, it is recommended to use the actual size of your texture to get accurate pixel sizes.  
-The texture path is the same as in vanilla, pointing to a .png in your assets/textures folder.
+The texture path is the same as in vanilla, pointing to a .png in your `assets/textures/gui/sprites` folder. it MUST be in that folder.
 
 ### "widget_modifiers"
 Widget modifiers let you customize buttons such as the 'sign' button in the book and quill screen, they are split into target parameters and modifiers, the former being used to find the button that you want to modify and the latter to modify the button.
