@@ -63,7 +63,7 @@ Each modifier can contain these fields:
 |`label_color`| Label color|
 |`sprites`|Extra images to render on the Screen|
 
-### target_type
+### Target Type
 
 The `target_type` is used to determine which GUI to target.
 
@@ -105,14 +105,14 @@ When using "screen_title" as your "target_type" you can either use translation s
     "target": "container.enderchest"
 ```
 
-The "target_type" "screen_class" refers to specific screen classes and needs the screen class name as the "target".
+The `target_type` `screen_class` refers to specific screen classes and needs the screen class name as the `target`.
 ```json
     "target_type": "screen_class",  
     "target": "net.minecraft.client.gui.screen.inventory.SignEditScreen"
 ```
-Do note that "screen_title" takes priority when layered with "menu_id"
+Do note that `screen_title` takes priority when layered with `menu_id`
 
-### slot_modifiers
+### Slot Modifiers
 Slot modifiers can be used to tweak the position of the specified GUI's slots on screen. 
 
 Note the square brackets denote a list meaning you can define multiple modifiers in the same `slots_modifier` field.
@@ -166,7 +166,7 @@ The specified slots' locations on the screen can be modified using `x_offset` an
 
 Their hover color can be changed using `color`, `color2` and the #hexcode as a string. This is also needed if your modified slots are outside of the normal GUI boundary and sit on other sprites.
 
-The "special_offsets" currently only includes "player" (the survival inventory player model), which can be modified in the same way as slots (excluding color).
+The `special_offsets` currently only includes `player` (the survival inventory player model), which can be modified in the same way as slots (excluding color).
 ```json
     "special_offsets": {  
       "player": {  
@@ -176,7 +176,7 @@ The "special_offsets" currently only includes "player" (the survival inventory p
     }
 ```
 
-### "sprites"
+### Sprites
 Sprites are useful for appending further textures in inventories, they use "x", "y" and "z" to determine the position on screen.
 ```json
     "sprites": [  
@@ -190,11 +190,13 @@ Sprites are useful for appending further textures in inventories, they use "x", 
       }  
     ]
 ```
-"z" determines the layer on which the texture is placed, ranging from -200 to 200. use -200 if items should appear on top of the custom sprite.  
-"width" and "height" determine the size of your sprite, it is recommended to use the actual size of your texture to get accurate pixel sizes.  
-The texture path is the same as in vanilla, pointing to a .png in your `assets/textures/gui/sprites` folder. it MUST be in that folder.
+`z` determines the layer on which the texture is placed, ranging from -200 to 200. use -200 if items should appear on top of the custom sprite.  
+`width` and `height` determine the size of your sprite, it is recommended to use the actual size of your texture to get accurate pixel sizes.  
 
-### "widget_modifiers"
+The texture path is the same as in vanilla, pointing to a .png in your `assets/textures/gui/sprites` folder. 
+**NOTE**: It MUST be in that folder or one of its subfolder.
+
+### Widget Modifiers
 Widget modifiers let you customize buttons such as the 'sign' button in the book and quill screen, they are split into target parameters and modifiers, the former being used to find the button that you want to modify and the latter to modify the button.
 
 These are used to target the buttons upper left corner, the coordinates are measured in pixels, originating from the center of the screen.
@@ -209,12 +211,12 @@ These are used to target the buttons upper left corner, the coordinates are meas
       }  
     ]
 ```
-"target_message" is used to select the specific Button with this label.  
-"target_width" is used to specify the size of the targeted button.  
-"target_class_name" specifies the targeted button via class names.
+`target_message` is used to select the specific Button with this label.  
+`target_width` is used to specify the size of the targeted button.  
+`target_class_name` specifies the targeted button via class names.
 
-"x_offset" and "y_offset" are used to offset the targeted button like slots.  
-"width_increment" modifies the width of the targeted button.
+`x_offset` and `y_offset` are used to offset the targeted button like slots.  
+`width_increment` modifies the width of the targeted button.
 ```json
     [  
       {  
@@ -225,15 +227,15 @@ These are used to target the buttons upper left corner, the coordinates are meas
     ]
 ```
 
-### "title_offset"
-"title_x_offset" and "title_y_offset" move the title text of the GUI/screen.
+### Title Offset
+`title_x_offset` and `title_y_offset` move the title text of the GUI/screen.
 ```json
       "title_x_offset": -14,  
       "title_y_offset": 20  
 ```
 
-### "label_offset"
-"label_x_offset" and "label_y_offset" move the label text of the GUI/screen.
+### Label Offset
+`label_x_offset` and `label_y_offset` move the label text of the GUI/screen.
 ```json
       "label_x_offset": -14,  
       "label_y_offset": 20  
@@ -241,30 +243,30 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 ## Vanilla Menu Registry ID target list
 
-* generic_9x1
-* generic_9x2
-* generic_9x3
-* generic_9x4
-* generic_9x5
-* generic_9x6
-* generic_3x3
-* anvil
-* beacon
-* blast_furnace
-* brewing_stand
-* crafting
-* enchantment
-* furnace
-* grindstone
-* hopper
-* lectern
-* loom
-* merchant
-* shulker_box
-* smithing
-* smoker
-* cartography_table
-* stonecutter
+* `generic_9x1`
+* `generic_9x2`
+* `generic_9x3`
+* `generic_9x4`
+* `generic_9x5`
+* `generic_9x6`
+* `generic_3x3`
+* `anvil`
+* `beacon`
+* `blast_furnace`
+* `brewing_stand`
+* `crafting`
+* `enchantment`
+* `furnace`
+* `grindstone`
+* `hopper`
+* `lectern`
+* `loom`
+* `merchant`
+* `shulker_box`
+* `smithing`
+* `smoker`
+* `cartography_table`
+* `stonecutter`
 
 
 ## Cheatsheet
