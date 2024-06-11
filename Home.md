@@ -28,6 +28,9 @@ If you are not familiar with it, you can read about it on the [Official Minecraf
 
 The mod not only offers backwards compatibility with old concepts originating from McPatcher such as Colormaps, Lightmaps and Custom Colors but also adds a bunch of its owns like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers and more!
 
+## Resource Packs
+
+Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one following the official minecraft wiki.
 
 ## Json Files
 
