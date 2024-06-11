@@ -114,13 +114,13 @@ No time to read? Here's a map explaining how to do the most common things you mi
 
 |I Want To Change...| Which Pages| TLDR on What To Do|
 |---|---|----|
-|Water Color|Colormaps, Fluid Properties & Biome Effects| Want to change single biome Color? Go to Biome Effects. Want to use colormap? Add a file named water.png in `polytone/fluid_properties`. More info in Fluid Properties page|
-|A Block's Colormap|Colormaps, Block Properties| Add a colormap png in `polytone/block_properties` named like your block|
+|Water Color|Colormaps, Fluid Properties Modifiers & Biome Effects| Want to change single biome Color? Go to Biome Effects Modifiers. Want to use colormap? Add a file named water.png in `polytone/fluid_modifiers`. More info in Fluid Properties Modifiers page|
+|A Block's Colormap|Colormaps, Block Properties Modifiers| Add a colormap png in `polytone/block_modifiers` named like your block|
 |A GUI's Visuals|Gui Modifiers| Follow the instructions on the page (Sprites and Slot Modifiers section)|
 |Lightmaps|Lightmaps|Add a texture in `polytone/lightmaps/overworld.png`|
-|Block Sounds| Block Properties, Custom Sound Events| Use a block property json to specify a new Sound Type|
+|Block Sounds| Block Properties Modifiers, Custom Sound Events| Use a block property json to specify a new Sound Type|
 |Particle Color|Custom Colors, Particle Modifiers|Add a single line in color.properties for static colors or use Particle Modifiers for more control|
-|Fog Color / Sky Color|Biome Effects, Dimension Effects| Use biome modifiers to change a biome fog color or Dimension Effects to have a colormap that controls them|
+|Fog Color / Sky Color|Biome Effects Modifiers, Dimension Effects Modifiers| Use biome modifiers to change a biome fog color or Dimension Effects to have a colormap that controls them|
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
 |Make Hotbar bigger|Overlay Modifiers| Follow the example there.|
 |Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
