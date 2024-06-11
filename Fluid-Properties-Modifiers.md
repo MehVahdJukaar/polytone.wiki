@@ -15,9 +15,11 @@ First you'll need to create a `.json` file in your resource pack folder in `asse
 
 Say for example the block you want to edit is `create:honey`, then the file will be `assets/create/polytone/fluid_modifiers/honey.json`
 
+NOTE: On Forge you'll have to target fluids by their fluid 
+
 ### Explicit targeting
 
-Alternatively, if you want to manually specify your targets blocks, you can place this json in `assets/[your pack namespace]/polytone/fluid_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets fluids, you can place this json in `assets/[your pack namespace]/polytone/fluid_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 Useful if you want yo modify more than 1 target for the same json.
 
 Then you can add the `targets` field containing a list of valid fluid ids to the json as follows:
@@ -28,7 +30,7 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 }
 ```
 
-Should be noted that Flowing and Still fluids are 2 separate fluids so you'll need to target both.
+**NOTE**: Flowing and Still fluids are 2 separate fluids so you'll most likely need to target both (i.e `water`, `flowing_water`)
 
 ### Json Format
 
