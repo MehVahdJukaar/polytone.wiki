@@ -80,6 +80,7 @@ In addition to adding one or more texture files you can also add a `.json` file 
 |`lightning_strike_columns`| true| true if last column should represent lightning strike colors.|
 | `sky_lerp_factor`| 0.5 | affects sky colors iterpolation time. Set to 0 to have instant transitions. Set to a higher numbers to have smoother transition between colors.|
 | `sorch_lerp_factor`| 0 | affects sky colors iterpolation time. Best to keep it low if you intend to use torch flicker.|
+|`base_light`|0.04 | increases brightness slightly. Only set to 0 if you intend on having pitch black lightmap|
 
 All parameters are optional.
 
