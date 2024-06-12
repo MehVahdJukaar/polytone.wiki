@@ -48,12 +48,12 @@ Just like colormaps, Lightmaps are just a texture that will be sampled at specif
 Lightmaps work in Rows. Only the first one is required as the rest is optional. 
 Here's what each of them does
 
-| row| use|
-|----|----|
-| 1| Sky light|
-| 2| Torch Light |
-|3| Night Vision Sky Light|
-|4 | Night Vision Torch Light |
+| row| texture height | use|
+|----|----|----|
+| 1| 16 | Sky light|
+| 2| 32 |Torch Light |
+|3| 48 |Night Vision Sky Light|
+|4 | 64 \Night Vision Torch Light |
 
 ### Color Layout
 
