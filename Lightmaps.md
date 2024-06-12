@@ -53,7 +53,7 @@ Here's what each of them does
 | 1| 16 | Sky light|
 | 2| 32 |Torch Light |
 |3| 48 |Night Vision Sky Light|
-|4 | 64 \Night Vision Torch Light |
+|4 | 64 |Night Vision Torch Light |
 
 ### Color Layout
 
