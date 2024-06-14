@@ -117,9 +117,10 @@ An _Item Addition_ object has the following syntax:
 
 |field | explanation|
 |---|----|
-|`items`|A or a single of either an Item or an Itemstack to be added to the Tab|
+|`items`|A or a single of either an Item or an Itemstack to be added to the Tab. Also supports Holder Set so you can type tags too|
 |`before`| Optional, Boolean. Wether to add these items before or after the items targeted by `predicate`|
 |`predicate`| Optional. An _Item Predicate_ (explained above). Determines before or after which item these items will be added|
+|`inverse`| When true will add all registered items except what's inside the `items` field|
 
 As you can see the _Item Predicate_ object from before was reused here. Check it out above.
 
