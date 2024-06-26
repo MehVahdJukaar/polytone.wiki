@@ -20,6 +20,13 @@ Here is an example of a simple expressions that returns the abslolute value of a
 ```
 "xGetter": "0.2 + abs(POS_X) + random() * 0.2"
 ```
+
+... Or you can just return a constant number. Sometime simple is better!
+
+```
+"yGetter": "0.5"
+```
+
 ## Variables and Functions
 
 The functions and variables accesible to each expression changes depending on the object the expression belongs to.
