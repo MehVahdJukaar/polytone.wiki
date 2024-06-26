@@ -29,12 +29,13 @@ Inside this file you'll be able to place a list of _Math Expression_ (see [Scrip
 ```json
 {
    "red": "(GAMETIME % 1000)/1000",
-   "green": "0",
+   "green": "0.2",
    "size": "SIZE * 2",
    "speed": "sin(rand()*2*pi)",
    "lifetime": "20 + rand()*20"
 }
 ```
+
 
 Here are all the particle properties you can use to modify:
 
