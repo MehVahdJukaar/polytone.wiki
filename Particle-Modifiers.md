@@ -6,6 +6,8 @@ While changing the behavior of a partice during its lifetime is not possible, th
 * Speed
 * Lifetime
 
+Note that if you JUST want to change the Color of a particle to a simple static one, you should use [Custom Colors](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Colors) as it's simpler to use.
+
 ## Json Format
 
 To create one simply create a `.json` file in `assets/[particle id namespace]/polytone/particle_modifiers/[particle id name].json` will also work.
