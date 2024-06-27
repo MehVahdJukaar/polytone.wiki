@@ -43,6 +43,8 @@ Once you have your _Item Modifier_ json file you can add many attributes to it.
 |`tooltips`| A list of `Components` to be added to tooltips|
 |`removed_tooltips`| A list of Regex Strings that will be used to figure out which components to remove|
 
+As usual all parameters are optional.
+
 Here's an example:
 
 ```json
