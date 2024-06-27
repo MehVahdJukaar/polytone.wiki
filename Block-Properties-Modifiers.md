@@ -46,6 +46,7 @@ These are the valid top level keys you can use:
 * `offset_type`
 * `particle_emitters`
 * `block_set_type`
+* `render_type`
 
 Below we'll see in detail what each of them does and how to use them.
 
@@ -327,6 +328,18 @@ As an example to change `minecraft:sugar_cane` to have an offset on xz axis you 
    "offset_type": "xz"
 }
 ```
+
+## Render Type
+
+This feature is Fabric only as forge already has no need for it since you can change it very similarly inside your block models json files.
+Render Types can be one of the following `cutout`, `solid`, `translucent`. If you are looking at this you likely want to set it to `cutout` for blocks with non solid textures or overlays.
+
+```json
+{
+   "render_type": "cutout"
+}
+```
+
 
 ## Map Color
 
