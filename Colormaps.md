@@ -138,6 +138,7 @@ Note that the first 3 types already have a texture associated as those are the 3
 | `triangular_biome_sample`| true| Samples with same logic as `grass_color` and requires a custom texture file|
 | `fixed` | true |Just gets a single pixel at 0,0 |
 | `grid` | true | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for Optifine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
+|`damage`| true | Used for Items only. Samples a texture picking a x value that depends on the damage of the item, 0 at no damage and 1 at max damage|
 
 
 Example of using a pre defined (or custom) colormap by reference in _Block Properties Modifier_ Json
@@ -156,6 +157,7 @@ Example of using a pre defined (or custom) colormap by reference in _Block Prope
 |`downfall`| equivalent of DOWNFALL. gets the downfall of the biome at that pos|
 |`legacy_temperature`| returns height dependant temperature. This is how colormaps used to operate before 1.17|
 |`biome_id` | returns the current biome Registry Index divided by 255 or the value given by `biome_id_mapper`. Ideally only use when paired with `biome_id_mapper` |
+|`item_damage`| returns a number from 0 to 1 depending on the itemstack damage |
 
 Example of using a pre defined sampler (on the y axis). Showing here a _Colormap_ Json instead.
 As you can see the second one is an expression while the first one is equivalent of having written just "TEMPERATURE" and will use the pre defined temperature sampler.
