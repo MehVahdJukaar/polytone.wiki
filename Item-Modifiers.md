@@ -35,7 +35,7 @@ Then you can add the `targets` field containing a list of valid item ids to the 
 
 Once you have your _Item Modifier_ json file you can add many attributes to it.
 
-|parameter | explanation | default value |
+|parameter | explanation |
 |--|--|
 |`colormap`| A `Colormap` to be used for item model tint. Needs a model with `tint_index`|
 |`bar_color`| A `Colormap` to be used for item durability bar color |
