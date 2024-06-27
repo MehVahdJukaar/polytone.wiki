@@ -71,7 +71,7 @@ Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -
 }
 ```
 
-Once you have added your Colormap file the only thing you need to do is reference it in all your _Block Properties_, _Fluid Properties_ or _Particle Modifers_ Json files like so:
+Once you have added your Colormap file the only thing you need to do is Reference it in all your _Block Modifiers_, _Fluid Modifiers_ _Item Modifiers_ or _Particle Modifers_ Json files like so:
 
 ```json
 {
