@@ -24,7 +24,7 @@ The first 2 methods are very similar as in the second we are essentally creating
 
 ## The Colormaps Folder
 
-When defined in their own `/colormaps` folder, colormaps will be able to be referenced and used elswhere.
+When defined in their own `/colormaps` folder, colormaps will be able to be Referenced and used elswhere.
 
 You can however also add them to either the `/block_properties` folder or the `/fluid_properties` to have them automatically attached to either entries. This mainly servers as a shorthand.
 We'll first go over how to add one in `/colormaps`.
