@@ -69,4 +69,13 @@ In this example we are giving that item tint the existing `foliage_color` colorm
 As for the `bar_color` we are creating a new `Colormap` with the builit-in type of `damage` (see [Colormaps section](https://github.com/MehVahdJukaar/polytone/wiki/Colormaps)) which will sample a colormap texture exactly in the same way that normal durability color does, so from 0 at no damage to 1 at max damage.
 For tooltips we are adding a simple tooltip line and removing all the ones that contain the keyword "minecraft:"
 
-If you want to use colormaps it is recommended to refer to its appropriate section as well as read on the Scripting page
+## Colormaps
+When adding Tint or Bar Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
+
+If you want, as in other places, you can also inline a colormap definition (read about them in their own as well as the Block Modifiers pages).
+
+When inlining, similarly to what was done in block modifiers, you'll have to place a texture file in the same path as the .json file.
+
+Its name will have to be [json_name].png and or [json_name]_bar.png, depending on the colormaps that you added. When just adding one of the two, adding a single texture called [json_name].png will aslo work.
+
+Also note that if you DONT add a json at all and just add a .png texture, like in Block and Fluid Modifiers, a modifier will be implicitly created using the default colormap type. Caveat is that in this case instead of `biome_sample` like it was used for blocks, the `damage` type will be used for the `bar_colormap` field (same behavior as vanilla durability bar, read about it on the Colormaps section)
