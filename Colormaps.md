@@ -16,10 +16,11 @@ Consider using Embeddium (fabric) instead.
 
 There are THREE ways of using a Colormap:
 
-- Using an Built-in Colormap type By _Reference_ in your _Modifiers_
-- Creating a new Colormap .json in its own `colormaps` folder, then using it _By Reference_ in your _Modifiers_ (same as above but we make a new custom type)
-- Inlining a Colormap definition direction IN your _Modifier_
+- Using an Built-in Colormap type By _Reference_ in your _Modifiers_ (some types dont need a new texture)
+- Creating a new Colormap .json in its own `colormaps` folder, then using it _By Reference_ in your _Modifiers_ (texture is needed)
+- Inlining a Colormap definition direction IN your _Modifier_ (texture is needed)
 
+The first 2 methods are very similar as in the second we are essentally creating our own Type instead of using a builtin one.
 
 ## The Colormaps Folder
 
