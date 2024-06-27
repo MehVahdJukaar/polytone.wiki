@@ -12,6 +12,14 @@ If you are using Sodium, due to [this issue](https://github.com/CaffeineMC/sodiu
 
 Consider using Embeddium (fabric) instead.
 
+## Usage
+
+There are THREE ways of using a Colormap:
+
+- Using an Built-in Colormap type `By Reference` in your `Modifiers`
+- Creating a new Colormap .json in its own `colormaps` folder, then using it _By Reference_ in your _Modifiers_ (same as above but we make a new custom type)
+- Inlining a Colormap definition direction IN your _Modifier_
+
 
 ## The Colormaps Folder
 
