@@ -78,6 +78,7 @@ Once you have added your Colormap file the only thing you need to do is Referenc
    "colormap": "[your pack namespace]:[your colormap name]"
 }
 ```
+Note that some might usemultiple Colormaps and thus have different names for their fields. Item Modifiers for example use the `colormap` field for item tint and `bar_colormap` for durability bar colors.
 
 ## Inlining
 
