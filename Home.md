@@ -125,6 +125,7 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
 |Make Hotbar bigger|Overlay Modifiers| Follow the example there.|
 |Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
+|Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
 
 
 ## F.A.Q.
