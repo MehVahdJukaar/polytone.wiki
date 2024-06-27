@@ -16,7 +16,7 @@ Consider using Embeddium (fabric) instead.
 
 There are THREE ways of using a Colormap:
 
-- Using an Built-in Colormap type By _Reference_ in your _Modifiers_ (some types dont need a new texture)
+- Using an [Built-in Colormap](https://github.com/MehVahdJukaar/polytone/wiki/Colormaps#built-in-colormaps) type By _Reference_ in your _Modifiers_ (some types dont need a new texture)
 - Creating a new Colormap .json in its own `colormaps` folder, then using it _By Reference_ in your _Modifiers_ (texture is needed)
 - Inlining a Colormap definition direction IN your _Modifier_ (texture is needed)
 
@@ -122,7 +122,7 @@ These work exactly the same as block properties except you wont have to define a
 }
 ```
 
-## Default Colormaps
+## Built-In Colormaps
 
 Below follows a list of all the already defined colormaps (types) you can use incase you dont want to define your own. 
 Note that the first 3 types already have a texture associated as those are the 3 vanilla existing colormaps so you won't need to add a texture when using those.
