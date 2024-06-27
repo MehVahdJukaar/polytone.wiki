@@ -109,6 +109,7 @@ Here will be a list of function and variables specific to certain scopes:
 |POS_Z|Block position Z|
 |DOWNFALL| Downfall (Humidity) Biome parameter at that block position|
 |TEMPERATURE| Temperature Biome parameter at that block position|
+|DAMAGE| Damage value of the provided itemstack (only makes sense for item colormaps|
 
 ## Particles Modifiers & Custom Particles Tickers
 |Variables| Explanation|
