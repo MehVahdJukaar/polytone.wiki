@@ -5,6 +5,7 @@ Colormaps are a special object added by the mod. By themselves they do nothing b
 * Blocks -> Block Properties Modifiers
 * Particles -> Particle Modifiers
 * Sky/Fog -> Dimension Effects
+* Item -> Item Modifiers
 
 ### Note
 If you are using Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), Colormaps will be completely off until they fix.
@@ -39,7 +40,7 @@ You can omit it to have the vanilla biome `temperature/humidity` sampler used in
 It must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
 
 
-Each Json can needs to have the following attributes:
+Each Json needs to have the following attributes:
 
 | Attribute Name | Default Value | Explanation |
 |---|----|----|
