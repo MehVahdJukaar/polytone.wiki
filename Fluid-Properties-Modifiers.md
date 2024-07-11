@@ -34,17 +34,18 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 
 ### Json Format
 
-This file will just contain the `colormap` field, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
+This file will just contain the `colormap` and 'fog_colormap' fields, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
 
 Here's an example:
 
 ```json
 {
-  "colormap": "foliage_color"
+  "colormap": "foliage_color",
+  "fog_colormap": "00ff00"
 }
 ```
 
-In this example we simply assing the pre existing `foliage_color` colormap to our fluid tint
+In this example we simply assing the pre existing `foliage_color` colormap to our fluid tint and a flat colour for the fog tint. Once again refer to the colormap section.
 
 ## Texture only
 
