@@ -305,7 +305,7 @@ Here is a table explaining in more detail what each of the parameters do.
 
 |Parameter | Function |
 |----|-----|
-|`type`|Id of the target Particle Type you want to spawn|
+|`particle`|Id of the target Particle Type you want to spawn|
 |`chance`| Chance that this particle will be spawned|
 |`x`|Particle x position|
 |`y`|Particle y position|
