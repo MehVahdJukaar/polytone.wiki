@@ -18,7 +18,7 @@ You can read about it here on its official documentation: https://www.objecthunt
 Here is an example of a simple expressions that returns the abslolute value of a block position with some added randomness.
 
 ```
-"xGetter": "0.2 + abs(POS_X) + random() * 0.2"
+"xGetter": "0.2 + abs(POS_X) + rand() * 0.2"
 ```
 
 ... Or you can just return a constant number. Sometime simple is better!
