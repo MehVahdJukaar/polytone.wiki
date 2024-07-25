@@ -59,7 +59,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 
 If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler sintax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`.
 
-```
+```json
 {
   "copy_from": "minecraft:flame"
 }
