@@ -1,6 +1,6 @@
 # Overlay Modifiers
 
-1.20.4 only.
+1.20.4+ only.
 
 These are some jsons that will allow you to modify arbitrary textures of any screen overlay.
 
