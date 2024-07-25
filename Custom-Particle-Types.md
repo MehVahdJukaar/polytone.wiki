@@ -65,6 +65,8 @@ If you instead wish to _copy_ an existing particle behavior (with different spri
 }
 ```
 
+Information below will now only be relevant to the _Full Custom_ type
+
 ## Initializer
 
 This object is a set of _Math Expressions_ (refer to the [scripting section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), that determine how the particle initial parameters wil be setup. Here's a list of all of them with their function. All parameters are optional.
