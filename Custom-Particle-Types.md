@@ -49,13 +49,21 @@ Following section will explain what you can add to this file to tweak how the pa
 
 ## Json Format
 
-Once you have your _Custom Particle Type_ json file you can add many attributes to it to alter the behavior of the particle.
+Once you have your _Custom Particle Type_ json file you can add many attributes to it to alter the behavior of the particle. There are 2 possible ways you can have this: completely custom and a copy of an existing particle. Here's the custm one.
 
 |parameter | explanation | default value |
 |--|--|--|
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain` | `opaque`|
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
+
+If you instead wish to _copy_ an existing particle behavior (with different sprites of course), you can use this simpler sintax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`.
+
+```
+{
+  "copy_from": "minecraft:flame"
+}
+```
 
 ## Initializer
 
