@@ -1,4 +1,28 @@
-# Biome Variant Textures
+# Variant Textures
+
+## Day Time Animated Textures
+
+This is a feature that allows having a new type of Animated Texture that depends on Day Time instead of Game Time.
+You can use this to create smart animations that change at night. Think about a window block that changes at night for example.
+
+To activate it all you need to do is adding the `use_day_time` parameter to yout animatex texture `.png.mcmeta` file.
+
+Here's an example:
+
+```json
+{
+  "animation": {
+    "frametime": 25,
+    "use_day_time": true
+  }
+}
+```
+
+Note that the frame timings parameters that you can normally use in a `.mcmeta` file will still work but won't represent time in ticks anymore.
+Instead the entire animation duration will be stretched and scaled to fit exactly 1 minecraft day worth of ticks, or 24000 ticks.
+
+
+## Biome Variant Textures
 
 Biome Variant Texture features allows users to define specific textures for a specific Block to have Variants based off the biome.
 
