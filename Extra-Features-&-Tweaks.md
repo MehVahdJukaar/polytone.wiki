@@ -239,7 +239,7 @@ This line needs to be added to the top of each 'separate_transforms' file to hav
 }
 ```
 
-## Textures
+### Textures
 
 You will need to specify the texture paths of the texture for the GUI model in your 'separate_transforms' model:
 
