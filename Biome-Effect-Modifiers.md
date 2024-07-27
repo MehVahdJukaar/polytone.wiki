@@ -67,3 +67,11 @@ For redundancy here is an image showing the revelant section on Misode website a
 
 ![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/88ceb250-d904-4c73-83ce-9b2d0877ca90)
 
+## Fog Shape
+
+Additionall thise json element can contain 2 more fields that can control the shape of fog in a particular biome.These are:
+
+`fog_start` and `fog_end`
+
+They will both scale the current fog far and near plane by their amount.
+
