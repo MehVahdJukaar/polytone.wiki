@@ -301,7 +301,7 @@ In this example we are creating a flame particle right above the target block in
 As you can see each emitter will have to contain all the fields listed above. These directly control the type of particle and its parameters at every tick.
 The value of each parameter is a Math Expression. Refer to the [Scripting Section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) for more info.
 
-Here is a table explaining in more detail what each of the parameters do.
+Here is a table explaining in more detail what each of the parameters do. Most parameters are optional.
 
 |Parameter | Function |
 |----|-----|
@@ -313,9 +313,10 @@ Here is a table explaining in more detail what each of the parameters do.
 |`dx`|Particle x velocity|
 |`dy`|Particle y velocity|
 |`dz`|Particle z velocity|
+|`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|
 |`spawn_location`| Where, on the block the particle will spawn. Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
 
-Note that what each particle do with the last 3 parameters is up to their own classes. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
+Note that what each particle do with the last 3 parameters (dx,dy,dz) is up to their own classes and may not equal their velocity all the time. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
 
 ## Block Offset
 
