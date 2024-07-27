@@ -21,6 +21,8 @@ Here's an example:
 Note that the frame timings parameters that you can normally use in a `.mcmeta` file will still work but won't represent time in ticks anymore.
 Instead the entire animation duration will be stretched and scaled to fit exactly 1 minecraft day worth of ticks, or 24000 ticks.
 
+On and in case you have any mod that changes day time and does NOT change its value in SharedConstants (as it should), you can add here the `day_duration` parameter.
+
 
 ## Biome Variant Textures
 
