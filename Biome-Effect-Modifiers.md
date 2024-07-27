@@ -74,4 +74,5 @@ Additionall thise json element can contain 2 more fields that can control the sh
 `fog_start` and `fog_end`
 
 They will both scale the current fog far and near plane by their amount.
+Fog End will scale the fog far plane and Fog Start will scale the distance from fog end to the fog near plane.
 
