@@ -307,9 +307,9 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |----|-----|
 |`particle`|Id of the target Particle Type you want to spawn|
 |`chance`| Chance that this particle will be spawned|
-|`x`|Particle x position|
-|`y`|Particle y position|
-|`z`|Particle z position|
+|`x`|Particle x position, relative to spawn_location|
+|`y`|Particle y position, relative to spawn_location|
+|`z`|Particle z position, relative to spawn_location|
 |`dx`|Particle x velocity|
 |`dy`|Particle y velocity|
 |`dz`|Particle z velocity|
