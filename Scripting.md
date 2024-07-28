@@ -144,4 +144,5 @@ Here will be a list of function and variables specific to certain scopes:
 |POS_Y|Block position Y|
 |POS_Z|Block position Z|
 |TIME| Current game ticks time|
+|RAIN| Current precipitation amount. 0 for clear|
 
