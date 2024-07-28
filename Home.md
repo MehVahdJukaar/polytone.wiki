@@ -126,7 +126,7 @@ No time to read? Here's a map explaining how to do the most common things you mi
 |Make Hotbar bigger|Overlay Modifiers| Follow the example there.|
 |Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
 |Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
-|Make a day time variant texture | Variant Textures | Add `"use_day_time":true` to your .mcmeta file.|
+|Add a texture that changes when it rains | Variant Textures | Add `"mode": "weather"` to your .mcmeta file.|
 
 
 ## F.A.Q.
