@@ -73,6 +73,29 @@ Additionall thise json element can contain 2 more fields that can control the sh
 
 `fog_start` and `fog_end`
 
+like this:
+
+```json
+{
+  "fog_end": 0.5,
+  "fog_start": 0.9
+}
+```
+
 They will both scale the current fog far and near plane by their amount.
 Fog End will scale the fog far plane and Fog Start will scale the distance from fog end to the fog near plane.
+
+Alternatively you can use this syntax if you want to have them Weather dependant. Once again all parameters are optional.
+
+```json
+{
+  "fog_end": {
+    "clear": 1,
+    "rain": 0.8,
+    "thunder": 0.5
+  }
+}
+```
+
+
 
