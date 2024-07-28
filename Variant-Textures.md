@@ -1,11 +1,11 @@
 # Variant Textures
 
-## Day Time Animated Textures
+## Weather and Day Time Animated Textures
 
-This is a feature that allows having a new type of Animated Texture that depends on Day Time instead of Game Time.
+This is a feature that allows having a new type of Animated Texture that depends on Day Time or Weather instead of Game Time.
 You can use this to create smart animations that change at night. Think about a window block that changes at night for example.
 
-To activate it all you need to do is adding the `use_day_time` parameter to yout animatex texture `.png.mcmeta` file.
+To activate it all you need to do is adding the `mode` parameter to yout animatex texture `.png.mcmeta` file. Accepted values are `day_time`, `weather` and `game_time` (vanilla)
 
 Here's an example:
 
@@ -13,7 +13,7 @@ Here's an example:
 {
   "animation": {
     "frametime": 25,
-    "use_day_time": true
+    "mode": "day_time"
   }
 }
 ```
