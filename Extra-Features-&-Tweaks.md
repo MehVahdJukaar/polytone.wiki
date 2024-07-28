@@ -127,6 +127,9 @@ The second file is the in-hand model. This file also needs a different name, jus
 ### Separate Transforms Model
 
 And lastly you will need the 'separate_transforms' model, this model has to be named the exact filename of the model you are trying to overwrite. This file is logically called ``flute.json`` then.
+
+NOTE: on NeoForte the loader id is `neoforge:separate_transforms` instead to match whats there.
+
 ```json
 {
   "loader": "forge:separate_transforms",
