@@ -82,6 +82,7 @@ This object is a set of _Math Expressions_ (refer to the [scripting section](htt
 |`roll`|Particle z axis rotation| "0" |
 |`friction`|Particle friction or drag| "0.98" |
 |`has_physics`|Boolean value. Wether particle has physics or not| `true` |
+|`colormap`| A polytone colormap. Overrides color info defined above.| none |
 
 Note that things like x,y,z, dx,dy,dz will be determined by the _Particle Emitter_ logic
 
@@ -117,6 +118,7 @@ All parameters are optional and when missing wont be applied.
 |`blue`|Particle blue channel (from 0 to 1)|
 |`alpha`|Particle alpha channel (from 0 to 1)|
 |`roll`|Particle z axis rotation|
+|`colormap`| A polytone colormap. Overrides color info defined above.| none |
 
 In this example we'll make a particle that accelerates on the x axis and loses red color as time goes on while also rotating on z axis.
 
