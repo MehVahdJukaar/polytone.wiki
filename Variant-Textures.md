@@ -10,7 +10,7 @@ To activate it all you need to do is adding the `mode` parameter to yout animate
 |`mode`|explanation|
 |---|---|
 |`day_time`|Time of day. First frame at time 0, last frame at time 23999. Loops back|
-|`game_time`|Ingame days. First frame at time 0, last frame at days `29`. Loops back|
+|`game_time`|Ingame days. First frame at time 0, last frame at days 29. Loops back|
 |`weather`|Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back|
 
 Here's an example:
