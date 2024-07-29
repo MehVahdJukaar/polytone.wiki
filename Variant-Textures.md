@@ -3,15 +3,22 @@
 ## Weather and Day Time Animated Textures
 
 This is a feature that allows having a new type of Animated Texture that depends on Day Time or Weather instead of Game Time.
-You can use this to create smart animations that change at night. Think about a window block that changes at night for example.
+You can use this to create smart animations that change at night. Think about a window block that changes at night for example or flowers that change as day pass, simulating seasons.
 
-To activate it all you need to do is adding the `mode` parameter to yout animatex texture `.png.mcmeta` file. Accepted values are `day_time`, `weather` and `game_time` (vanilla)
+To activate it all you need to do is adding the `mode` parameter to yout animatex texture `.png.mcmeta` file. 
+
+|`mode`|explanation|
+|---|---|
+|`day_time`|Time of day. First frame at time 0, last frame at time 23999. Loops back|
+|`game_time`|Ingame days. First frame at time 0, last frame at days `29`. Loops back|
+|`weather`|Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back|
 
 Here's an example:
 
 ```json
 {
   "animation": {
+    "interpolate": true,
     "frametime": 25,
     "mode": "day_time"
   }
@@ -21,7 +28,9 @@ Here's an example:
 Note that the frame timings parameters that you can normally use in a `.mcmeta` file will still work but won't represent time in ticks anymore.
 Instead the entire animation duration will be stretched and scaled to fit exactly 1 minecraft day worth of ticks, or 24000 ticks.
 
-On and in case you have any mod that changes day time and does NOT change its value in SharedConstants (as it should), you can add here the `day_duration` parameter.
+On and in case you have any mod that changes day time and does NOT change its value in SharedConstants (as it should), you can add here the `time_cycle_duration` parameter. This is used for both `day_time` mode, to represent max day duration, and `game_time` mode, to represent max days duration before the animation loops back.
+
+Remember thar you can turn on or off interpolation depending on your needs.
 
 
 ## Biome Variant Textures
