@@ -85,9 +85,9 @@ Note that some might usemultiple Colormaps and thus have different names for the
 Inlining allows to create and immediately associate Colormaps directly in any _Modifier_ .json that supports it (for example such as in `block_modifiers` and `item_modifiers`).
 
 There are two ways of doing this:
-- If you have a `Modifier` .json already (such as a `biome_modifier` one), you can fill in its `colormap`(s) field(s) with a Colormap definition.
+- If you have a _Modifier_ .json already (such as a `biome_modifier` one), you can fill in its `colormap`(s) field(s) with a Colormap definition.
 Then you will have to place the relevant textures in that same folder using the same name as the .json. For Modifiers that support multiple colormaps this name will be postfixed by some name (i.e. `_fog` and `_sky` for _Biome Modifiers_)
-- If you dont have a `Modifier` .json you can omit creating one. You can then just paste the colormap texture in the Modifier folder, calling with the same name as the _Target_ of that `Modifier`. For example `dirt` to target Dirt block in a `Block Modifier`.
+- If you dont have a _Modifier_ .json you can omit creating one. You can then just paste the colormap texture in the Modifier folder, calling with the same name as the _Target_ of that `Modifier`. For example `dirt` to target Dirt block in a _Block Modifier_.
 
 
 
