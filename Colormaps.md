@@ -26,7 +26,7 @@ The first 2 methods are very similar as in the second we are essentally creating
 
 When defined in their own `/colormaps` folder, colormaps will be able to be Referenced and used elswhere.
 
-You can however also add them to either the `/block_properties` folder or the `/fluid_properties` to have them automatically attached to either entries. This mainly servers as a shorthand.
+You can however also add them to either the `/block_modifiers` folder or the `/fluid_modifiers` to have them automatically attached to either entries. This mainly servers as a shorthand.
 We'll first go over how to add one in `/colormaps`.
 
 To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps`.
@@ -82,9 +82,13 @@ Note that some might usemultiple Colormaps and thus have different names for the
 
 ## Inlining
 
-If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in `/block_properties` or `/fluid_properties` with the name of any block/fluid of your choosing and it will be assigned to that block/fluid.
+If this is too much and you just want a simple colormap with vanilla sampler you can place your texture file(s) directly in any _Modifier_ .json that supports it (for example such as in `block_modifiers` and `item_modifiers`).
 
-Note however that it is NOT RECCOMENDED to do so if you are using the SAME COLORMAP MULTIPLE TIMES.
+The name of it WILL have to be the one of the Object you want to target (for example `dirt` when in `blick_modifiers`, targeting dirt block) IF you dont have a deicated .json associated with it.
+If you do have an associated .json for that colormap, it must be the SAME name.
+
+
+Note however that inlining is NOT RECCOMENDED if you are using the SAME COLORMAP MULTIPLE TIMES.
 This is because the game will create MULTIPLE Colormap instances which needlessly wastes resources. Expecially relevant if those maps have Biome Blend on.
 
 ### Compound Colormaps
