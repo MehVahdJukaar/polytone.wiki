@@ -414,7 +414,7 @@ Color given is in decimal format.
 
 
 
-### Multiple Colormaps
+### Compound Colormaps
 Finally if you happen to have a block with multiple tint indexes you can have multiple colormaps as Compound Colormap as follows (refer to Colormap section for more detailed info)
 
 ```json
