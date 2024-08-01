@@ -89,14 +89,15 @@ This is because the game will create MULTIPLE Colormap instances which needlessl
 
 ### Compound Colormaps
 
-NOTE: this section is only usable for INLINED colormaps in BLOCK MODIFIERS or ITEM MODIFIERS
+**NOTE**: this section is only usable for INLINED colormaps in BLOCK MODIFIERS or ITEM MODIFIERS
 
-Compound colormaps are used to assing a _Different Colormap_ to each `tintindex`
-In this format acolormap definition can be composed of one or more colormap deifnitions/references. Here's an example:
+Compound colormaps are used to assing a _Different Colormap_ to each `tintindex`, usefulif you want to have different colormaps for each model part for example.
+
+Here's an example that assings the first colormap to tint index 1 and the second to tint index 3.
 ```json
 {
-  "1": [first colormap definition/refence],
-  "2": [second colormap definition/reference]
+  "1": "[first colormap definition/refence]",
+  "3": "[second colormap definition/reference]"
 }
 ```
 
