@@ -87,6 +87,20 @@ If this is too much and you just want a simple colormap with vanilla sampler you
 Note however that it is NOT RECCOMENDED to do so if you are using the SAME COLORMAP MULTIPLE TIMES.
 This is because the game will create MULTIPLE Colormap instances which needlessly wastes resources. Expecially relevant if those maps have Biome Blend on.
 
+### Compound Colormaps
+
+NOTE: this section is only usable for INLINED colormaps in BLOCK MODIFIERS or ITEM MODIFIERS
+
+Compound colormaps are used to assing a _Different Colormap_ to each `tintindex`
+In this format acolormap definition can be composed of one or more colormap deifnitions/references. Here's an example:
+```json
+{
+  "1": [first colormap definition/refence],
+  "2": [second colormap definition/reference]
+}
+```
+
+
 ### In Block Properties
 
 As an example, to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
