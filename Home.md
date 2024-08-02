@@ -33,11 +33,11 @@ Expand this section to read about some IMPORTANT preliminary concepts that are n
 <details>
   <summary>Click me!</summary>
 
-## Resource Packs
+##] Resource Packs
 
 Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
-## Json Files
+##] Json Files
 
 The mod makes extensive use of Json files. These is what the game already uses for the entire data and resource system, for example when adding models or recipes. 
 
@@ -53,11 +53,9 @@ Json syntax is not something exclusive to MC and its is recommened you get comfo
 
 For example, some important concepts to have clear are how lists are defined (enclosed by `[]` brackets) or how objects are defined (anything inclused by `{}` brackets)
 
-## Modularity
+### Modularity
 
 The mod works by creating .json files that define speicfic behaviors. These can be nested in specific ways as explained in each section. In many of these cases a second option is also available that allows to EXTRACT commonly used Json "pieces" into their own separate folder. 
-
-
 
 
 For example you can assing AND create a colormap in a _Block Property Modifier_ directly or extract it into the separate `colormaps` folder to be reused in other places. This applies to many objects that the mod defines. Here's an example:
@@ -85,7 +83,7 @@ And here is that same block modifier using that colormap
 ```
 
 
-## Resource Locations
+##] Resource Locations
 For anybody not familiar, this is a very important concept used everywhere (mods, packs, datapacks) so lets get over some definition. A `resource location` is a string composed by Namespace (mod of origin) and Path (name) like as follows:
 
 ```java
@@ -101,7 +99,7 @@ Any file in a resource pack can and very often will have a resource locaton assi
 
 This means that file paths themselves MUST also be a valid resource location all the times so be careful of capitals and spaces.
 
-## Conditions
+### Conditions
 
 If you ever find yourself wanting to reference an object from another mod in these `.json` files you will NEED to add the `require_mods` field like so:
 
