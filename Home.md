@@ -26,6 +26,13 @@ To do so it **expands** the game **Resource Pack** system.
 
 The mod not only offers backwards compatibility with old concepts originating from McPatcher such as Colormaps, Lightmaps and Custom Colors but also adds a bunch of its owns like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers and more!
 
+## Preliminary Concepts
+
+Expand this section to read about some IMPORTANT preliminary concepts that are needed when using the mod.
+
+<details>
+  <summary>Click me!</summary>
+
 ## Resource Packs
 
 Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
@@ -51,8 +58,7 @@ For example, some important concepts to have clear are how lists are defined (en
 The mod works by creating .json files that define speicfic behaviors. These can be nested in specific ways as explained in each section. In many of these cases a second option is also available that allows to EXTRACT commonly used Json "pieces" into their own separate folder. 
 
 
-<details>
-  <summary>See more here</summary>
+
 
 For example you can assing AND create a colormap in a _Block Property Modifier_ directly or extract it into the separate `colormaps` folder to be reused in other places. This applies to many objects that the mod defines. Here's an example:
 
@@ -77,7 +83,7 @@ And here is that same block modifier using that colormap
   "colormap": "my_namespace:my_colormap"
 }
 ```
-</details>
+
 
 ## Resource Locations
 For anybody not familiar, this is a very important concept used everywhere (mods, packs, datapacks) so lets get over some definition. A `resource location` is a string composed by Namespace (mod of origin) and Path (name) like as follows:
@@ -108,6 +114,8 @@ If you ever find yourself wanting to reference an object from another mod in the
 ```
 
 This will cause that file to ONLY load if the requrired mod is installed. If you omit that line it will error when loaded without that mod on.
+
+</details>
 
 ## Cheat Sheet
 
