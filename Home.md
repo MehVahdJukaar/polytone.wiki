@@ -28,15 +28,15 @@ Having trouble following this wiki? Check out the mod example pack [HERE](https:
 
 ## How it works
 
-The mod works by having `Modifier` objects defined in .json files.
-Each `Modifier` will act on/be applied to an existing game obect such as Block, Item, Particle, Biome, Dimension and so on.
+The mod works by having _Modifier_ objects defined in .json files.
+Each _Modifier_ will act on/be applied to an existing game obect such as Block, Item, Particle, Biome, Dimension and so on.
 There can be more than one of these per game oblect.
 
-Each `Modifier` will be covered in detail in a dedicated wiki page.
+Each _Modifier_ will be covered in detail in a dedicated wiki page.
 
 ## Preliminary Concepts
 
-Expand this section to read about some IMPORTANT preliminary concepts that are needed when using the mod.
+Expand this section to read about some **IMPORTANT** preliminary concepts that are needed when using the mod.
 
 <details>
   <summary>Click me!</summary>
@@ -45,7 +45,7 @@ Expand this section to read about some IMPORTANT preliminary concepts that are n
 
 Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
-##] Json Files
+### Json Files
 
 The mod makes extensive use of Json files. These is what the game already uses for the entire data and resource system, for example when adding models or recipes. 
 
@@ -91,7 +91,7 @@ And here is that same block modifier using that colormap
 ```
 
 
-##] Resource Locations
+### Resource Locations
 For anybody not familiar, this is a very important concept used everywhere (mods, packs, datapacks) so lets get over some definition. A `resource location` is a string composed by Namespace (mod of origin) and Path (name) like as follows:
 
 ```java
