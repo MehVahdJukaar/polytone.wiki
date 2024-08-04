@@ -13,7 +13,7 @@ If you have any questions feel free to contact ME [HERE](https://discord.com/inv
 
 ## You can find all the WIKI pages on the SIDEBAR on the right --->
 
-**Dont forget to also click on _show more pages_ at the bottom**
+Dont forget to also click on _show more pages_ at the bottom
 
 ## Introduction
 
