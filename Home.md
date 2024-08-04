@@ -5,7 +5,8 @@ Thanks for using Polytone. If you enjoy this mod, please remember to **add Polyt
 Polytone is a Forge, Fabric and Quilt client side customization mod that allows you to customize many of the game visuals via Resource Packs.
 
 
-**DONT BE SCARED! The mod can seem complex but this wiki is VERY in depth and will walk you through every aspect of it.**
+**DONT BE SCARED! **
+The mod can seem complex but this wiki is VERY in depth and will walk you through every aspect of it.
 
 If you have any questions feel free to contact ME [HERE](https://discord.com/invite/qdKRTDf8Cv)
 
@@ -25,6 +26,14 @@ Polytone is a Mod that allows you to tweak many visual aspects of the game.
 To do so it **expands** the game **Resource Pack** system.
 
 The mod not only offers backwards compatibility with old concepts originating from McPatcher such as Colormaps, Lightmaps and Custom Colors but also adds a bunch of its owns like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers and more!
+
+## How it works
+
+The mod works by having `Modifier` objects defined in .json files.
+Each `Modifier` will act on/be applied to an existing game obect such as Block, Item, Particle, Biome, Dimension and so on.
+There can be more than one of these per game oblect.
+
+Each `Modifier` will be covered in detail in a dedicated wiki page.
 
 ## Preliminary Concepts
 
