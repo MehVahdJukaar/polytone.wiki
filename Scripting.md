@@ -17,13 +17,13 @@ You can read about it here on its official documentation: https://www.objecthunt
 
 Here is an example of a simple expressions that returns the abslolute value of a block position with some added randomness.
 
-```
+```json
 "xGetter": "0.2 + abs(POS_X) + rand() * 0.2"
 ```
 
 ... Or you can just return a constant number. Sometime simple is better!
 
-```
+```json
 "yGetter": "0.5"
 ```
 
@@ -109,7 +109,9 @@ Here will be a list of function and variables specific to certain scopes:
 |POS_Z|Block position Z|
 |DOWNFALL| Downfall (Humidity) Biome parameter at that block position|
 |TEMPERATURE| Temperature Biome parameter at that block position|
-|DAMAGE| Damage value of the provided itemstack (only makes sense for item colormaps|
+|DAMAGE| Damage value of the provided itemstack (only makes sense for item colormaps)|
+|TIME| Current game ticks time (only makes sense for non-block colormaps)|
+|RAIN| Current precipitation amount. 0 for clear (only makes sense for non-block colormaps)|
 
 ## Particles Modifiers & Custom Particles Tickers
 |Variables| Explanation|
