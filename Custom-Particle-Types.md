@@ -118,6 +118,7 @@ All parameters are optional and when missing wont be applied.
 |`blue`|Particle blue channel (from 0 to 1)|
 |`alpha`|Particle alpha channel (from 0 to 1)|
 |`roll`|Particle z axis rotation|
+|`remove_condition`|Kills this particle when this expression is not 0|
 |`colormap`| A polytone colormap. Overrides color info defined above.| none |
 
 In this example we'll make a particle that accelerates on the x axis and loses red color as time goes on while also rotating on z axis.
