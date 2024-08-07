@@ -111,12 +111,12 @@ Here will be a list of function and variables specific to certain scopes:
 |TEMPERATURE| Temperature Biome parameter at that block position|
 |DAMAGE| Damage value of the provided itemstack (only makes sense for item colormaps)|
 |TIME| Current game ticks time (only makes sense for non-block colormaps)|
-|RAIN| Current precipitation amount. 0 for clear (only makes sense for non-block colormaps)|
+|DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
+|RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
 
 ## Particles Modifiers & Custom Particles Tickers
 |Variables| Explanation|
 |---|----|
-|GAMETIME| Gametime in ticks. i.e use to have color varying particles|
 |SCALE|Initial particle scale|
 |LIFETIME|Max particle lifetime|
 |AGE|Current particle Age|
@@ -131,6 +131,9 @@ Here will be a list of function and variables specific to certain scopes:
 |DX|Initial particle delta x|
 |DY|Initial particle delta y|
 |DZ|Initial particle delta z|
+|TIME| Gametime in ticks. i.e use to have color varying particles|
+|DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
+|RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
 
 
 
@@ -145,6 +148,7 @@ Here will be a list of function and variables specific to certain scopes:
 |POS_X|Block position X|
 |POS_Y|Block position Y|
 |POS_Z|Block position Z|
-|TIME| Current game ticks time|
-|RAIN| Current precipitation amount. 0 for clear|
+|TIME| Gametime in ticks. i.e use to have color varying particles|
+|DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
+|RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
 
