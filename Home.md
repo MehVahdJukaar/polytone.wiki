@@ -25,6 +25,7 @@ The mod not only offers backwards compatibility with old concepts originating fr
 
 ## Example Pack
 Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/1.21/polytone_sample_pack)
+Direct Download [HERE](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip)
 
 ## How it works
 
