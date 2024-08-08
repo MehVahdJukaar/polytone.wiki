@@ -11,6 +11,7 @@ Things that support these are
 * Colormap `xGetter`
 * Colormap `yGetter`
 * Particle Parameters (all)
+* Some things in Custom Colors
 
 The language used is very simple and is powered by **Exp4J** library. 
 You can read about it here on its official documentation: https://www.objecthunter.net/exp4j/#Usage
