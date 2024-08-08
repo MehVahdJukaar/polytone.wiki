@@ -66,6 +66,7 @@ All functions follow their standard definition, basically they are what you woul
 |tanh(val)|
 |signum(val)|
 |rand()|
+|gaussian()|
 |max(a,b)|
 |min(a,b)|
 |step(val, threshold)|
