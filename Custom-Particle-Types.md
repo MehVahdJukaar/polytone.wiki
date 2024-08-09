@@ -4,7 +4,7 @@ This feature allows you to define entirely new and unique particle.
 
 These will be client only so only you will be able to see them.
 
-For older versions, the only way to actually spawn them is through `block_properties_modifiers`'s `[particle_emitters](https://github.com/MehVahdJukaar/polytone/wiki/Block-Properties#particle-emission)` so refer to that section.
+For older versions, the only way to actually spawn them is through `block_properties_modifiers`'s [particle_emitters](https://github.com/MehVahdJukaar/polytone/wiki/Block-Properties#particle-emission) so refer to that section.
 
 
 ## Getting started
