@@ -82,7 +82,9 @@ This object is a set of _Math Expressions_ (refer to the [scripting section](htt
 |`roll`|Particle z axis rotation| "0" |
 |`friction`|Particle friction or drag| "0.98" |
 |`has_physics`|Boolean value. Wether particle has physics or not| `true` |
+|`habitat`| Where this particle can exist. Can be `air`, `liquid` or `any`|`any`|
 |`colormap`| A polytone colormap. Overrides color info defined above.| none |
+|`custom`| A variable that you can fill with whatever you want| 0|
 
 Note that things like x,y,z, dx,dy,dz will be determined by the _Particle Emitter_ logic
 
@@ -120,6 +122,7 @@ All parameters are optional and when missing wont be applied.
 |`roll`|Particle z axis rotation|
 |`remove_condition`|Kills this particle when this expression is not 0|
 |`colormap`| A polytone colormap. Overrides color info defined above.| none |
+|`custom`| A variable that you can fill with whatever you want| 0|
 
 In this example we'll make a particle that accelerates on the x axis and loses red color as time goes on while also rotating on z axis.
 
