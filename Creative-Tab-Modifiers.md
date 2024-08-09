@@ -91,8 +91,7 @@ Here's a list of all the types you can use:
 |`tag_match`|`tag`. An item tag| Returns true if an item belongs to that tag|
 |`items_match`|`items`. A list of Items | Returns true if an item is contained in that list|
 |`itemstack_match`|`itemstack`. An ItemStack (using vanilla syntax)| Returns true if an item matches the entire itemstack, this include its nbt|
-|`id_match`|`namespace`, `path`. Two Regular Expression strings. Only one is required| Returns true if the item ID's namespace and path both match those 
-regular expressions|
+|`id_match`|`namespace`, `path`. Two Regular Expression strings. Only one is required| Returns true if the item ID's namespace and path both match those regular expressions|
 |`true`| None | Matches all items| 
 
 
