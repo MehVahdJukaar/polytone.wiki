@@ -6,6 +6,7 @@ Using a _Block Modifiers_ file, you will be able to change many features of a sp
 * Render Offset
 * Map Color
 * Particle Emission
+* Sound Emission
 
 ## Json Format
 
@@ -319,6 +320,33 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`spawn_location`| Where, on the block the particle will spawn. Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
 
 Note that what each particle do with the last 3 parameters (dx,dy,dz) is up to their own classes and may not equal their velocity all the time. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
+
+## Sound Emission
+
+Works very similar to particle emission. Just like that one you will need to be in particle ticking range for it to trigger.
+
+Here is a simple example:
+
+```json
+{
+  "sound_emitters": [
+    {
+      "sound": "my_pack:my_custom_sound",
+      "chance": "rand()*0.3",
+      "pitch: "gaussian()"
+    }
+  ]
+}
+```
+
+Here are all the parameters on an emitter.
+
+|Parameter| Function|
+|---|----|
+|`sound`| ID of the sound event to play|
+|`source`| sound source of the sound|
+|`volume`| sound volume|
+...others same as particle
 
 ## Block Offset
 
