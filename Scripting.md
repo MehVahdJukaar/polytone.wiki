@@ -133,6 +133,7 @@ Here will be a list of function and variables specific to certain scopes:
 |DX|Initial particle delta x|
 |DY|Initial particle delta y|
 |DZ|Initial particle delta z|
+|CUSTOM| Custom Particle Type "custom" variable value|
 |TIME| Gametime in ticks. i.e use to have color varying particles|
 |DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
 |RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
