@@ -183,6 +183,8 @@ Note that what each particle do with the last 3 parameters (dx,dy,dz) is up to t
 
 ## Sound Emission
 
+These too are very similar to their Block Modifiers counterpart with only difference being the type of Expression type used (Particle Expressions instead of Block Expressions)
+
 Sound emission works very similar to particle emission. Just like that one you will need to be in particle ticking range for it to trigger.
 You can start by adding a `sound_emitters` field as in the following example:
 
@@ -192,7 +194,7 @@ You can start by adding a `sound_emitters` field as in the following example:
     {
       "sound": "my_pack:my_custom_sound",
       "chance": "rand()*0.3",
-      "pitch: "0.2+gaussian()*0.3",
+      "pitch": "0.2+gaussian()*0.3",
       "volume": "SPEED"
     }
   ]
