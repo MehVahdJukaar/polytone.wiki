@@ -51,11 +51,13 @@ Following section will explain what you can add to this file to tweak how the pa
 
 Once you have your _Custom Particle Type_ json file you can add many attributes to it to alter the behavior of the particle. There are 2 possible ways you can have this: completely custom and a copy of an existing particle. Here's the custm one.
 
-|parameter | explanation | default value |
+|Parameter | Description | Default value |
 |--|--|--|
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain` | `opaque`|
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
+|`sound_emitters`| A list of Particle Sound Emitters to run each tick | empty |
+|`particle_emitters`| A list of Particle Particle Emitters to run each tick | empty|
 
 If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler sintax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`.
 
@@ -136,3 +138,79 @@ In this example we'll make a particle that accelerates on the x axis and loses r
 }
 ```
 
+## Particle Emission
+
+With this feature you can make a particle spawn other particles just like an explosion emitter particle would.
+This feature is VERY similar to Block Modifiers Particle Emitters so refer to that section frist. 
+The main difference with that one is that these use _Particle Expressions_ insetead of _Block Expressions_ (refer to the Scripting page).
+
+You'll be able to do so by adding the `particle_emitters` field as follows:
+
+```json
+{
+  "particle_emitters": [
+     {
+       "type": "minecraft:flame",
+       "chance": "0.2",
+       "x": "cos(AGE)+0.5", 
+       "z": "cos(AGE)+0.5",
+       "y": "1"
+       "dy": "DX"
+     }
+  ]
+}
+```
+
+In this example we are creating a flame particle on the current particle in a circle pattern, rotating and giving it the same Y velocity as the spawner particle.
+
+The value of each parameter is a Particle Expression. Refer to the [Scripting Section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) for more info.
+
+Here is a table explaining in more detail what each of the parameters do. Most parameters are optional.
+
+|Parameter | Description | Type|
+|----|-----|----|
+|`particle`|Id of the target Particle Type you want to spawn|String|
+|`chance`| Chance that this particle will be spawned|Particle Expression|
+|`x`|Particle x position, relative to spawn_location|Particle Expression|
+|`y`|Particle y position, relative to spawn_location|Particle Expression|
+|`z`|Particle z position, relative to spawn_location|Particle Expression|
+|`dx`|Particle x velocity|Particle Expression|
+|`dy`|Particle y velocity|Particle Expression|
+|`dz`|Particle z velocity|Particle Expression|
+|`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
+
+Note that what each particle do with the last 3 parameters (dx,dy,dz) is up to their own classes and may not equal their velocity all the time. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
+
+## Sound Emission
+
+Sound emission works very similar to particle emission. Just like that one you will need to be in particle ticking range for it to trigger.
+You can start by adding a `sound_emitters` field as in the following example:
+
+```json
+{
+  "sound_emitters": [
+    {
+      "sound": "my_pack:my_custom_sound",
+      "chance": "rand()*0.3",
+      "pitch: "0.2+gaussian()*0.3",
+      "volume": "SPEED"
+    }
+  ]
+}
+```
+
+Here we create a sound that changes its volume depending on the particle speed
+
+Here are all the parameters on an emitter.
+
+|Parameter| Description| Type|
+|---|----|----|
+|`sound`| ID of the sound event to play| String|
+|`chance`| Chance that this sound will be spawned|Particle Expression|
+|`x`|Sound x position|Particle Expression|
+|`y`|Sound y position|Particle Expression|
+|`z`|Sound z position|Particle Expression|
+|`pitch`|Sound Pitch|Particle Expression|
+|`volume`|Sound Volume|Particle Expression|
+|`distance_delay`|Wether this sound is delayed the further you are (like fireworks)|Boolean|
+|`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
