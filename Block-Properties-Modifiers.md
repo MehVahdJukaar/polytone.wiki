@@ -305,7 +305,7 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
 In this example we are creating a flame particle right above the target block in a circle pattern, rotating with time around its circumference.
 
 As you can see each emitter will have to contain all the fields listed above. These directly control the type of particle and its parameters at every tick.
-The value of each parameter is a Math Expression. Refer to the [Scripting Section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) for more info.
+The value of each parameter is a Block Expression. Refer to the [Scripting Section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) for more info.
 
 Here is a table explaining in more detail what each of the parameters do. Most parameters are optional.
 
@@ -346,7 +346,7 @@ Here are all the parameters on an emitter.
 |Parameter| Description| Type|
 |---|----|----|
 |`sound`| ID of the sound event to play| String|
-|`chance`| Chance that this particle will be spawned|Block Expression|
+|`chance`| Chance that this sound will be spawned|Block Expression|
 |`x`|Sound x position|Block Expression|
 |`y`|Sound y position|Block Expression|
 |`z`|Sound z position|Block Expression|
