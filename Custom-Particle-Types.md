@@ -71,9 +71,9 @@ Information below will now only be relevant to the _Full Custom_ type
 
 ## Initializer
 
-This object is a set of _Math Expressions_ (refer to the [scripting section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), that determine how the particle initial parameters wil be setup. Here's a list of all of them with their function. All parameters are optional.
+This object is a set of _Block Expressions_ (refer to the [scripting section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), that determine how the particle initial parameters wil be setup. Here's a list of all of them with their function. All parameters are optional.
 
-|parameter| explanation | default value |
+|Parameter | Description | Default value |
 |----|----|----|
 |`size`|Particle size| random number from 0.1 to 2 (vanilla logic) |
 |`lifetime`|Particle max age in ticks| Random number between 4 and 40 (vanilla logic)|
@@ -107,8 +107,9 @@ Here's an example
 
 Similar to the initializer this block will contain expressions that will be run every tick and re assing values to the particle parameters.
 All parameters are optional and when missing wont be applied.
+All parameters are of type of _Particle Expression_. See Scripting section for more.
 
-|parameter| explanation |
+|Parameter| Description|
 |----|----|
 |`x` |Force sets particle x position|
 |`y` |Force sets particle y position|
