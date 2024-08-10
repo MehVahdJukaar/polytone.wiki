@@ -260,6 +260,9 @@ By Inlining a BlockSetType definition:
 }
 ```
 
+The parameters this definition takes are:
+`door_open`, `door_close`, `trapdoor_close`, `trapdoor_open`, `pressure_plate_click_off`, `pressure_plate_click_on`, `button_click_off`, `button_click_on`
+
 In this case we are definint a new BlockSetType just for our block.
 
 If you are feeling fancy and would like to not define a new BlockSetTypes each time, you can also define that `block_set_type` block in the `assets/[your pack namespace]/polytone/custom_block_set_types/[your block set type name].json` folder.
