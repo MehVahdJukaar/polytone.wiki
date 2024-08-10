@@ -335,7 +335,7 @@ You can start by adding a `sound_emitters` field as in the following example:
     {
       "sound": "my_pack:my_custom_sound",
       "chance": "rand()*0.3",
-      "pitch: "0.2+gaussian()*0.3"
+      "pitch": "0.2+gaussian()*0.3"
     }
   ]
 }
