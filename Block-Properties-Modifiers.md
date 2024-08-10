@@ -306,26 +306,25 @@ The value of each parameter is a Math Expression. Refer to the [Scripting Sectio
 
 Here is a table explaining in more detail what each of the parameters do. Most parameters are optional.
 
-|Parameter | Function |
-|----|-----|
-|`particle`|Id of the target Particle Type you want to spawn|
-|`chance`| Chance that this particle will be spawned|
-|`x`|Particle x position, relative to spawn_location|
-|`y`|Particle y position, relative to spawn_location|
-|`z`|Particle z position, relative to spawn_location|
-|`dx`|Particle x velocity|
-|`dy`|Particle y velocity|
-|`dz`|Particle z velocity|
-|`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|
-|`spawn_location`| Where, on the block the particle will spawn. Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
+|Parameter | Description | Type|
+|----|-----|----|
+|`particle`|Id of the target Particle Type you want to spawn|String|
+|`chance`| Chance that this particle will be spawned|Block Expression|
+|`x`|Particle x position, relative to spawn_location|Block Expression|
+|`y`|Particle y position, relative to spawn_location|Block Expression|
+|`z`|Particle z position, relative to spawn_location|Block Expression|
+|`dx`|Particle x velocity|Block Expression|
+|`dy`|Particle y velocity|Block Expression|
+|`dz`|Particle z velocity|Block Expression|
+|`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
+|`spawn_location`| Where, on the block the particle will spawn| Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
 
 Note that what each particle do with the last 3 parameters (dx,dy,dz) is up to their own classes and may not equal their velocity all the time. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
 
 ## Sound Emission
 
-Works very similar to particle emission. Just like that one you will need to be in particle ticking range for it to trigger.
-
-Here is a simple example:
+Sound emission works very similar to particle emission. Just like that one you will need to be in particle ticking range for it to trigger.
+You can start by adding a `sound_emitters` field as in the following example:
 
 ```json
 {
@@ -333,7 +332,7 @@ Here is a simple example:
     {
       "sound": "my_pack:my_custom_sound",
       "chance": "rand()*0.3",
-      "pitch: "gaussian()"
+      "pitch: "0.2+gaussian()*0.3"
     }
   ]
 }
@@ -341,12 +340,17 @@ Here is a simple example:
 
 Here are all the parameters on an emitter.
 
-|Parameter| Function|
-|---|----|
-|`sound`| ID of the sound event to play|
-|`source`| sound source of the sound|
-|`volume`| sound volume|
-...others same as particle
+|Parameter| Description| Type|
+|---|----|----|
+|`sound`| ID of the sound event to play| String|
+|`chance`| Chance that this particle will be spawned|Block Expression|
+|`x`|Sound x position|Block Expression|
+|`y`|Sound y position|Block Expression|
+|`z`|Sound z position|Block Expression|
+|`pitch`|Sound Pitch|Block Expression|
+|`volume`|Sound Volume|Block Expression|
+|`distance_delay`|Wether this sound is delayed the further you are (like fireworks)|Boolean|
+|`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 
 ## Block Offset
 
