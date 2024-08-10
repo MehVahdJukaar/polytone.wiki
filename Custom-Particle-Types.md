@@ -83,7 +83,7 @@ This object is a set of _Block Expressions_ (refer to the [scripting section](ht
 |`alpha`|Particle alpha channel (from 0 to 1)| "1" |
 |`roll`|Particle z axis rotation| "0" |
 |`friction`|Particle friction or drag| "0.98" |
-|`has_physics`|Boolean value. Wether particle has physics or not| `true` |
+|`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving| `true` |
 |`habitat`| Where this particle can exist. Can be `air`, `liquid` or `any`|`any`|
 |`colormap`| A polytone colormap. Overrides color info defined above.| none |
 |`custom`| A variable that you can fill with whatever you want| 0|
