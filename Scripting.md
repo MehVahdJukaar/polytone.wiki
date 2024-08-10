@@ -116,7 +116,7 @@ Here will be a list of function and variables specific to certain scopes:
 |DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
 |RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
 
-## Particles Modifiers & Custom Particles Tickers
+## Particle Expressions (Particles Modifiers, Custom Particles Tickers, Particle Sound and Particle Emitters)
 |Variables| Explanation|
 |---|----|
 |SCALE|Initial particle scale|
@@ -140,7 +140,7 @@ Here will be a list of function and variables specific to certain scopes:
 
 
 
-## Particle Emitters & Custom Particle Initializer
+## Block Expressions (Block Particle Emitters, Block Sound Emitters, Custom Particle Initializer)
 |Functions| Explanation |
 |---|---|
 |state_prop_i(index)| Gets the blockstate property of the block with the given index and returns the index of the value it has. |
@@ -154,4 +154,6 @@ Here will be a list of function and variables specific to certain scopes:
 |TIME| Gametime in ticks. i.e use to have color varying particles|
 |DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
 |RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
+|BLOCK_LIGHT| Block Light value at position. From 0 to 15|
+|SKY_LIGHT| ky Light value at position. From 0 to 15|
 
