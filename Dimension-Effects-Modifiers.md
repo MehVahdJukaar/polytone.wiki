@@ -41,6 +41,7 @@ Here's a list of all the json file attributes and their function
 |`force_bright_lightmap`| Changes how lightmap work in the dimension. Used in The End|
 |`constant_ambient_light`| Makes lightmap brighter. Used in The End|
 |`no_weather_fog_darken`| Makes fog color not get darkened during rain and thunder|
+|`no_weather_sky_darken`| Makes sky color not get darkened during rain and thunder|
 |`targets`|A list of IDS to use for explicit targeting|
 
 Here is an example of how the `.json` could look.
