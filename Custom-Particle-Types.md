@@ -53,7 +53,8 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 
 |Parameter | Description | Default value |
 |--|--|--|
-|`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain` or `invisible` | `opaque`| 
+|`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain`, `lit` or `invisible` | `opaque`| 
+|`light_level`| Particle block light emission (0-15)|
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
 |`sound_emitters`| A list of Particle Sound Emitters to run each tick | empty |
