@@ -54,7 +54,10 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |Parameter | Description | Default value |
 |--|--|--|
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain`, `lit` or `invisible` | `opaque`| 
-|`light_level`| Particle block light emission (0-15)|
+|`light_level`| Particle block light emission (0-15)|0|
+|`colormap`| A polytone colormap. Overrides color info defined above.| null |
+|`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving or when colliding with a solid block| `true` |
+|`liquid_affinity`| Where this particle likes liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
 |`sound_emitters`| A list of Particle Sound Emitters to run each tick | empty |
@@ -84,9 +87,8 @@ This object is a set of _Block Expressions_ (refer to the [scripting section](ht
 |`alpha`|Particle alpha channel (from 0 to 1)| "1" |
 |`roll`|Particle z axis rotation| "0" |
 |`friction`|Particle friction or drag| "0.98" |
-|`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving| `true` |
-|`liquid_affinity`| Where this particle likes liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
-|`colormap`| A polytone colormap. Overrides color info defined above.| none |
+
+
 |`custom`| A variable that you can fill with whatever you want| 0|
 
 Note that things like x,y,z, dx,dy,dz will be determined by the _Particle Emitter_ logic
@@ -125,7 +127,6 @@ All parameters are of type of _Particle Expression_. See Scripting section for m
 |`alpha`|Particle alpha channel (from 0 to 1)|
 |`roll`|Particle z axis rotation|
 |`remove_condition`|Kills this particle when this expression is not 0|
-|`colormap`| A polytone colormap. Overrides color info defined above.| none |
 |`custom`| A variable that you can fill with whatever you want| 0|
 
 In this example we'll make a particle that accelerates on the x axis and loses red color as time goes on while also rotating on z axis.
