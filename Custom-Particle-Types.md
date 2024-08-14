@@ -87,8 +87,6 @@ This object is a set of _Block Expressions_ (refer to the [scripting section](ht
 |`alpha`|Particle alpha channel (from 0 to 1)| "1" |
 |`roll`|Particle z axis rotation| "0" |
 |`friction`|Particle friction or drag| "0.98" |
-
-
 |`custom`| A variable that you can fill with whatever you want| 0|
 
 Note that things like x,y,z, dx,dy,dz will be determined by the _Particle Emitter_ logic
