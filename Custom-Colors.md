@@ -172,8 +172,8 @@ particle.poof = 0
 Special color that redstone block applies to redstone particle. Again you could do this with particle modifiers but wouldbe trickier since redstone does NOT have a dedicated particle. Colors here allow you to replace the color array that is used in there directly. Specify color from 0 to 15 to work poperly.
 
 ```properties
-redstone.0 = ff0000ff
-redstone.1 = bb0000ff
+redstone.0 = ff00ff
+redstone.1 = bb00ff
 ...
 redstone.15 = 220000ff
 ```
