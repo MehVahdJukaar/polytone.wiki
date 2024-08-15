@@ -129,6 +129,8 @@ This will cause that file to ONLY load if the requrired mod is installed. If you
 
 No time to read? Here's a map explaining how to do the most common things you might want to do with Polytone
 
+Before doing anything its still recomended to START FROM the SAMPLE PACK.
+
 |I Want To Change...| Which Pages| TLDR on What To Do|
 |---|---|----|
 |Water Color|Colormaps, Fluid Properties Modifiers & Biome Effects| Want to change single biome Color? Go to Biome Effects Modifiers. Want to use colormap? Add a file named water.png in `polytone/fluid_modifiers`. More info in Fluid Properties Modifiers page|
