@@ -26,7 +26,7 @@ You can also add ones for blinking hearths or hardcoded ones such as `container_
 
 ## Custom Leash Texture
 
-You can now change the texture used by leash. Simply put any texture in `assets/minecraft/textures/entity/leash.png`. Texture can be any size but default one is 1x24 pixels.
+You can now change the texture used by leash. Simply put any texture in `assets/minecraft/textures/entity/lead.png`. Texture can be any size but default one is 1x24 pixels.
 
 
 ## BlockState offset
