@@ -5,6 +5,7 @@ This section contains some extra misc customization features which expand on exi
 As of now these include
 
 - Custom HUD Heart Textures
+- Custom Leash Texture
 - BlockState Model offset
 - Separate Transform Model on Fabric
 
@@ -21,6 +22,11 @@ and
 name can be one of the following: `poisoned`, `withered`, `absorbing`, `frozen`
 
 You can also add ones for blinking hearths or hardcoded ones such as `container_withered_full_blinking` or `container_withered_hardcode_half_blinking`
+
+
+## Custom Leash Texture
+
+You can now change the texture used by leash. Simply put any texture in `assets/minecraft/textures/entity/leash.png`. Texture can be any size but default one is 1x24 pixels.
 
 
 ## BlockState offset
