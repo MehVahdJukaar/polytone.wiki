@@ -85,15 +85,12 @@ like this:
 They will both scale the current fog far and near plane by their amount.
 Fog End will scale the fog far plane and Fog Start will scale the distance from fog end to the fog near plane.
 
-Alternatively you can use this syntax if you want to have them Weather dependant. Once again all parameters are optional.
+Alternatively, if you want more control for things such as making fog Weather or Day Time dependent you can use an _MathExpression_ (check out Scripting section), as follows:
+In this example fog end will decrease when weather is rainy
 
 ```json
 {
-  "fog_end": {
-    "clear": 1,
-    "rain": 0.8,
-    "thunder": 0.5
-  }
+  "fog_end": "1 - RAIN"
 }
 ```
 
