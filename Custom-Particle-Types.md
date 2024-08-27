@@ -56,8 +56,9 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain`, `lit` or `invisible` | `opaque`| 
 |`light_level`| Particle block light emission (0-15)|0|
 |`colormap`| A polytone colormap. Overrides color info defined above.| null |
-|`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving or when colliding with a solid block| `true` |
-|`liquid_affinity`| Where this particle likes liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
+|`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving| `true` |
+|`kill_on_contact`|Boolean value. Wether particle will despawn when colliding with anything. Collision will only occur when it has physics| `true` |
+|`liquid_affinity`| Where this particle can exist in liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
 |`sound_emitters`| A list of Particle Sound Emitters to run each tick | empty |
