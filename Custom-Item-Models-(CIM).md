@@ -24,3 +24,5 @@ You can add a cusotm item model by adding a json file in `custom_item_models` di
 
 This examples adds a single model override to emerald item. The override object contains a list of single overrides.
 Each of them has a model path, which is simply the model that will be used and will NEED to be added to your resource pack, and a `components` block which will contain the components the item needs to have to match the predicate.
+
+also you might need to reload the pack twice for these to work
