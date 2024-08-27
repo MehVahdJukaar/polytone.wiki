@@ -1,5 +1,7 @@
 Very WIP section.
 
+All this is likely to heavily change in format 
+
 This feature allows you to give custom models to items. Only works in 1.21 and system is based of the game Components system.
 You will have to get familiar with _that_ one first and you can do so on the official Minecraft wiki.
 
