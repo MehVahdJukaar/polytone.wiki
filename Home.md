@@ -142,6 +142,7 @@ Before doing anything its still recomended to START FROM the SAMPLE PACK.
 |Fog Color / Sky Color|Biome Effects Modifiers, Dimension Effects Modifiers| Use biome modifiers to change a biome fog color or Dimension Effects to have a colormap that controls them|
 |Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
 |Make Hotbar bigger|Overlay Modifiers| Follow the example there.|
+|Add a new texture to a named item| Custom Item Models | Add a texture and json file in `custom_item_models` folder
 |Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
 |Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
 |Add a texture that changes when it rains | Variant Textures | Add `"mode": "weather"` to your .mcmeta file.|
