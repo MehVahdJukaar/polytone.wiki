@@ -11,6 +11,12 @@ The system uses the vanilla Component system and is thus automatically compatibl
 
 This means that watever item you are holding, if it has variants (being with different names, properties or data associated to it) you can give EACH of their combination a different model!
 
+
+## Preliminary concepts
+
+This system is Components based.
+The entire syntax of a _Component Map_ object that will be used below here can be read on the Official Minecraft Wiki.
+
 ## Getting Started
 
 You have two ways to add custom item models:
@@ -54,5 +60,31 @@ A Model override has the following syntax:
 
 This alternative method to defining CIM exist simply to make it easier and cleaner for pack makers to add models. Also the fact that Item Modifiers can target multuple items at once make them a but less intutive and suited for this task.
 
-To start you will simply need to define a .json file in
+To start you'll need to create a .json file in your resource pack folder in assets/[your namespace]/polytone/custom_item_models/[some name].json.
+
+The name of the file and namespace has little importance here.
+
+Here is how a simple one could look like:
+
+````json
+{
+  "item": "minecraft:leather_chestplate",
+  "model": "generated",
+  "components": {
+    "minecraft:dyed_color": {
+       "rgb": "-1"
+     }
+  }
+}
+````
+
+Here's the JSON syntax.
+
+|field|explanation|
+|---|-----|
+|`item`| target item that will have this model|
+|`components`| A Component Map containing all the components and their values. Each of them will need to match what an item has for the model to be applied |
+|`model`| Path to the model file. When left to `generated`, the mod will automatically generate a flat item model for you, provided you have a texture file |
+
+As explained above the `generated` model can be used as a shorthand to avoid having to manually add a model json. For it to be valid simply add a `.png` file with the same name as your `.json` in the same directory.
 
