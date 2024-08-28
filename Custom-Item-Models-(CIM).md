@@ -93,7 +93,7 @@ As explained above the `generated` model can be used as a shorthand to avoid hav
 - If you want to have a specific item only appear when on your head or maybe in the inventory, you can use a `separate_transform` model.
 Check that out on the [Exta Featurs](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks) page
 
-- If you want to easily see what the Components of an item are, you can use the /data get command on your player or a dropped item.
+- If you want to easily see what the Components of an item are, you can use the `/data get` command on your player or a dropped item.
 Component syntax is same as its used anywhere else in the game, such as in recipes, so those are another place where you can find examples.
 
 - When not using the `generated` model type, remember that you will have to manually add a model file in your resource pack
