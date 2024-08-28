@@ -58,7 +58,7 @@ A Model override has the following syntax:
 
 ## In Custom Item Models Folder
 
-This alternative method to defining CIM exist simply to make it easier and cleaner for pack makers to add models. Also the fact that Item Modifiers can target multuple items at once make them a but less intutive and suited for this task.
+This alternative method to defining CIM exist simply to make it easier and cleaner for pack makers to add models. Also the fact that Item Modifiers can target multuple items at once make them a bit less intutive and suited for this task.
 
 To start you'll need to create a .json file in your resource pack folder in assets/[your namespace]/polytone/custom_item_models/[some name].json.
 
