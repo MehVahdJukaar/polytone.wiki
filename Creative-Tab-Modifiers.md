@@ -10,6 +10,11 @@ This feature allows you to edit the content of a creative tab. This inclues:
 - Adding a new tab (WIP)
 - Hiding a tab entirely (WIP)
 
+## Preliminary concepts
+
+An _Item Stack_ is a game object that contains an item + its count + its NBT / Components. Tab modifiers can add these to creative tabs.
+This concept is explained on the Official Minecraft wiki and is used in many places such as in Loot Tables or Recipes. 
+
 ## Getting Started
 To start you'll need to create a .json file in your resource pack folder in `assets/[tab namespace]/polytone/creative_tab_modifiers/[tab name].json`.
 
