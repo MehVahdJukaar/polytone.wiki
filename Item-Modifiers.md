@@ -6,6 +6,7 @@ With these files you'll be ableto modify some visual property of an Item. These 
 - Tooltips
 - Durability Bar Color
 - Item Tint
+- Custom Item Moedels
 
 ## Getting Started
 
@@ -42,6 +43,7 @@ Once you have your _Item Modifier_ json file you can add many attributes to it.
 |`rarity`| Rairty of the item. Can be `common`, `uncommon`, `rare`, `epic` |
 |`tooltips`| A list of `Components` to be added to tooltips|
 |`removed_tooltips`| A list of Regex Strings that will be used to figure out which components to remove|
+|`custom_models`| A list of Custom Item Models. Check out the related wiki page for more info |
 
 As usual all parameters are optional.
 
