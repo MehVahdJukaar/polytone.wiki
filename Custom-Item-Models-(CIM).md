@@ -88,3 +88,8 @@ Here's the JSON syntax.
 
 As explained above the `generated` model can be used as a shorthand to avoid having to manually add a model json. For it to be valid simply add a `.png` file with the same name as your `.json` in the same directory.
 
+## Tips
+
+If you want to have a specific item only appear when on your head or maybe in the inventory, you can use a `separate_transform` model.
+Check that out on the [Exta Featurs](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks) page
+
