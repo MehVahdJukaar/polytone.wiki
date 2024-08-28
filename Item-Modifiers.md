@@ -78,6 +78,6 @@ If you want, as in other places, you can also inline a colormap definition (read
 
 When inlining, similarly to what was done in block modifiers, you'll have to place a texture file in the same path as the .json file.
 
-Its name will have to be [json_name].png and or [json_name]_bar.png, depending on the colormaps that you added. When just adding one of the two, adding a single texture called [json_name].png will aslo work.
+Its name will have to be `[json_name].png` and or `[json_name]_bar.png`, depending on the colormaps that you added. When just adding one of the two, adding a single texture called `[json_name].png` will aslo work.
 
 Also note that if you DONT add a json at all and just add a .png texture, like in Block and Fluid Modifiers, a modifier will be implicitly created using the default colormap type. Caveat is that in this case instead of `biome_sample` like it was used for blocks, the `damage` type will be used for the `bar_colormap` field (same behavior as vanilla durability bar, read about it on the Colormaps section)
