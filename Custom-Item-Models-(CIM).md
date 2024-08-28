@@ -24,7 +24,7 @@ You have two ways to add custom item models:
 - via _Item Modifiers_
 - via `custom_item_models` folder
 
-### In Item Modifiers
+## In Item Modifiers
 
 You can define a custom item model list directly in your items modifiers. Syntax of your _Item Modifier_ `.json` can be as follows:
 
@@ -56,7 +56,7 @@ A Model override has the following syntax:
 - `components`: the components the item needs to have to match. Note that the item can have other components too.
 
 
-### In Custom Item Models Folder
+## In Custom Item Models Folder
 
 This alternative method to defining CIM exist simply to make it easier and cleaner for pack makers to add models. Also the fact that Item Modifiers can target multuple items at once make them a but less intutive and suited for this task.
 
