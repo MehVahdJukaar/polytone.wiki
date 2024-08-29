@@ -67,7 +67,7 @@ Here's an example of how a basic modifier could look
       {
         "id":"minecraft:diamond_hoe",
         "components":{
-          "minecraft:custom_name":""bro""
+          "minecraft:custom_name":"\"bro\""
         }
       }
     }
