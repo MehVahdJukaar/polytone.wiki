@@ -1,4 +1,6 @@
-# Custom Item Models (CIM)
+# [WIP] Custom Item Models (CIM)
+
+This feature is new in 1.21 and is a WIP meaning it could have some visial bugs
 
 With CIM you'll be able to assing multiple arbitrary models to any items, similar to what bows do.
 
