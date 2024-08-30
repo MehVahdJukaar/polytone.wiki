@@ -43,7 +43,8 @@ You can define a custom item model list directly in your items modifiers. Syntax
       "model": "my_namespace:item/staff",
       "components": {
         "minecraft:custom_name": "\"staff\""
-      }
+      },
+      "stack_count": 1
     }
   ]
 }
