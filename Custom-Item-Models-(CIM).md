@@ -54,8 +54,13 @@ In this example we are assinging 2 models to an item when it is renamed to "staf
 As you can see the file contains a `custom_models` field which houses a list of Model Overrides.
 A Model override has the following syntax:
 
-- `model`: the location of the model file to apply (remember to add *that* to your pack)
-- `components`: the components the item needs to have to match. Note that the item can have other components too.
+
+|field| explanation|
+|---|---|
+|`model`|the location of the model file to apply (remember to add *that* to your pack)|
+|`components`| The components the item needs to have to match. Note that the item can have other components too|
+|`stack_count`|Required item stack count|
+|`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
 
 
 ## In Custom Item Models Folder
@@ -87,6 +92,8 @@ Here's the JSON syntax.
 |`item`| target item that will have this model|
 |`components`| A Component Map containing all the components and their values. Each of them will need to match what an item has for the model to be applied |
 |`model`| Path to the model file. When left to `generated`, the mod will automatically generate a flat item model for you, provided you have a texture file |
+|`stack_count`|Required item stack count|
+|`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
 
 As explained above the `generated` model can be used as a shorthand to avoid having to manually add a model json. For it to be valid simply add a `.png` file with the same name as your `.json` in the same directory.
 
