@@ -88,7 +88,7 @@ Here is how a simple one could look like:
   "model": "generated",
   "components": {
     "minecraft:dyed_color": {
-       "rgb": "-1"
+       "rgb": -1
      }
   }
 }
