@@ -28,7 +28,9 @@ You have two ways to add custom item models:
 
 ## In Item Modifiers
 
-You can define a custom item model list directly in your items modifiers. Syntax of your _Item Modifier_ `.json` can be as follows:
+You can define a custom item model list directly in your items modifiers.
+More precisely you can add the `custom_models` field which will contain a LIST of model overrides.
+Syntax of your _Item Modifier_ `.json` can be as follows:
 
 ```json
 {
@@ -62,6 +64,12 @@ A Model override has the following syntax:
 |`components`| The components the item needs to have to match. Note that the item can have other components too|
 |`stack_count`|Required item stack count|
 |`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
+|`entity_tag`| Contains a partial entity NBT which the holding entity will need to have in order for this model to be applied|
+|`expression`| A math expression for further filtering. Notably you can use the `DAMAGE` variable here to filter items with a range of damage falues. The expression will evaluate to true when its output is not zero.|
+
+NOTE:
+
+Try to avoid using the last 3 fields when possible as those will need to be checked every render tick for all your models for a specific item. Using just the `components` one will be much faster especially when one has many item models for a single item.
 
 
 ## In Custom Item Models Folder
@@ -86,7 +94,7 @@ Here is how a simple one could look like:
 }
 ````
 
-Here's the JSON syntax.
+The json syntax is the same as the one previously see in item modifiers, with the addition of the `item` field which specifies the only target.
 
 |field|explanation|
 |---|-----|
@@ -95,6 +103,9 @@ Here's the JSON syntax.
 |`model`| Path to the model file. When left to `generated`, the mod will automatically generate a flat item model for you, provided you have a texture file |
 |`stack_count`|Required item stack count|
 |`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
+|`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
+|`entity_tag`| Contains a partial entity NBT which the holding entity will need to have in order for this model to be applied|
+|`expression`| A math expression for further filtering. Notably you can use the `DAMAGE` variable here to filter items with a range of damage falues. The expression will evaluate to true when its output is not zero.|
 
 As explained above the `generated` model can be used as a shorthand to avoid having to manually add a model json. For it to be valid simply add a `.png` file with the same name as your `.json` in the same directory.
 
