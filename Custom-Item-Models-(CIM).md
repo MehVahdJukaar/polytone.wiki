@@ -17,7 +17,7 @@ This means that watever item you are holding, if it has variants (being with dif
 ## Preliminary concepts
 
 This system is Components based.
-The entire syntax of a _Component Map_ object that will be used below here can be read on the Official Minecraft Wiki.
+The entire syntax of a _Component Map_ object that will be used below here can be read on the [Official Minecraft Wiki](https://minecraft.wiki/w/Data_component_format#List_of_components).
 
 ## Getting Started
 
