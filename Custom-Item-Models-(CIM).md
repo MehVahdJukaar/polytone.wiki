@@ -71,6 +71,8 @@ NOTE:
 
 Try to avoid using the last 3 fields when possible as those will need to be checked every render tick for all your models for a specific item. Using just the `components` one will be much faster especially when one has many item models for a single item.
 
+Also you can NOT use the auto generated `generated`  model type here. Only references to actual model files
+
 
 ## In Custom Item Models Folder
 
