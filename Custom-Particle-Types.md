@@ -54,6 +54,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |Parameter | Description | Default value |
 |--|--|--|
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain`, `lit` or `invisible` | `opaque`| 
+|`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y` or `movement_aligned`|`look_at_xyz`|
 |`light_level`| Particle block light emission (0-15)|0|
 |`colormap`| A polytone colormap. Overrides color info defined above.| null |
 |`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving| `true` |
