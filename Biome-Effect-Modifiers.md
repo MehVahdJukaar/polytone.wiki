@@ -73,6 +73,9 @@ Additionall thise json element can contain 2 more fields that can control the sh
 
 `fog_start` and `fog_end`
 
+- `fog_end`: How far away the fog will be
+- `fog_start`: This controls how harsh the transition from no fog to foggy will be. set to 0 for no transition, 1 for default one.
+
 like this:
 
 ```json
