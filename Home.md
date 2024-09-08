@@ -123,6 +123,46 @@ If you ever find yourself wanting to reference an object from another mod in the
 
 This will cause that file to ONLY load if the requrired mod is installed. If you omit that line it will error when loaded without that mod on.
 
+### Targeting
+
+As stated previously, most of Polytone Jsons are Modifiers which will be attached to specific game objects (blocks, biomes, items and so on).
+As such they will all have a targeting mechanism. This can be of two type:
+- Explicit targeting, defined as a list of IDs in each Modifier `targets` field. Can also be a single ID instead.
+- Implcit targeting, will atomatically target the game object with ID and Namespace same as the Json file itself (json name and its namespace folder)
+
+For Explicit targeting you can also make use of Wildcard `*` to target all entries at once or all entries of the same namespace at once.
+
+Here's an example of _Explicit Targeting_:
+
+Targets `minecraft:stone` and `minecraft:dirt` objects
+
+```json
+"targets": [
+  "minecraft:stone",
+  "minecraft:dirt"
+]
+```
+
+Targets all objects from `create` namespace
+
+```json
+"targets": "create:*"
+
+```
+
+Targets ALL objects
+
+```json
+"targets": "*"
+```
+
+Here's an example of _Implicit Targeting_:
+
+
+`Biome Modifier` Json location
+`assets/byg/polytone/biome_modifiers/redwood_forest.json.`
+will target -> `byg:redwood_forest` biome
+
 </details>
 
 ## Cheat Sheet
