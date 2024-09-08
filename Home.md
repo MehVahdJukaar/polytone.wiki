@@ -185,9 +185,12 @@ If you dont want to do that here's a quick reminer here:
 
 ## Cheat Sheet
 
-No time to read? Here's a map explaining how to do the most common things you might want to do with Polytone
+TL/DR? Just two steps:
+Build your own resource pack (see [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack)) first and reference this wiki...
+...Or start from the [SAMPLE PACK](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
 
-Before doing anything its still recomended to START FROM the SAMPLE PACK.
+
+Use the following chart to add the most common things you might want to do with Polytone to your resource pack.
 
 |I Want To Change...| Which Pages| TLDR on What To Do|
 |---|---|----|
@@ -204,8 +207,6 @@ Before doing anything its still recomended to START FROM the SAMPLE PACK.
 |Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
 |Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
 |Add a texture that changes when it rains | Variant Textures | Add `"mode": "weather"` to your .mcmeta file.|
-
-No time to read? Dodnwload the sample pack [HERE](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip)
 
 
 ## F.A.Q.
