@@ -168,6 +168,20 @@ will target -> `byg:redwood_forest` biome
 
 Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
+If you dont want to do that here's a quick reminer here:
+- Make a foler in your `/resourcepacks` foler in yout game direcotry
+- Add a pack.mcmeta so its recognized as a pack. Use the following content:
+```json
+{
+  "pack": {
+    "pack_format": 24,
+    "description": "My new resource pack"
+  }
+}
+```
+- Add an `/assets` folder there. Every resource will always be in this very folder.
+- Every time you add a file or create a folder remember that their file name can only contain [a-z,0-9,/-] characters. This means no capitals!
+
 ## Cheat Sheet
 
 No time to read? Here's a map explaining how to do the most common things you might want to do with Polytone
