@@ -170,7 +170,7 @@ Polytone is Resource Pack based. If you dont know what a resource pack is or nev
 
 If you dont want to do that here's a quick reminer here:
 - Make a foler in your `/resourcepacks` foler in yout game direcotry
-- Add a pack.mcmeta so its recognized as a pack. Use the following content:
+- Add a `pack.mcmeta` so its recognized as a pack. Use the following content:
 ```json
 {
   "pack": {
@@ -181,6 +181,7 @@ If you dont want to do that here's a quick reminer here:
 ```
 - Add an `/assets` folder there. Every resource will always be in this very folder.
 - Every time you add a file or create a folder remember that their file name can only contain [a-z,0-9,/-] characters. This means no capitals!
+- When in game, actually load the pack with the resource packs screen. You can change the pack content while ingame and reload the packs by pressing `F3+T`
 
 ## Cheat Sheet
 
