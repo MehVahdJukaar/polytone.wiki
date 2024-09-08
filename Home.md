@@ -186,8 +186,8 @@ If you dont want to do that here's a quick reminer here:
 ## Cheat Sheet
 
 TL/DR? Just two steps:
-Not familiar with resource packs? See the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack)).
-Then start from the [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
+Not familiar with resource packs? See the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
+Then download and start editing the Polytone [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
 
 
 Use the following chart to add the most common things you might want to do with Polytone to your resource pack.
