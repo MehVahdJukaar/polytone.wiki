@@ -159,7 +159,7 @@ Targets ALL objects
 Here's an example of _Implicit Targeting_:
 
 
-`Biome Modifier` Json location
+_Biome Modifier_ Json location
 `assets/byg/polytone/biome_modifiers/redwood_forest.json.`
 will target -> `byg:redwood_forest` biome
 
