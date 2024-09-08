@@ -43,9 +43,7 @@ Expand this section to read about some **IMPORTANT** preliminary concepts that a
 <details>
   <summary>Click me!</summary>
 
-### Resource Packs
 
-Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
 ### Json Files
 
@@ -164,6 +162,11 @@ _Biome Modifier_ Json location
 will target -> `byg:redwood_forest` biome
 
 </details>
+
+
+### Resource Packs
+
+Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
 ## Cheat Sheet
 
