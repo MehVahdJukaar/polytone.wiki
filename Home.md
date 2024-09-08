@@ -205,6 +205,8 @@ Before doing anything its still recomended to START FROM the SAMPLE PACK.
 |Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
 |Add a texture that changes when it rains | Variant Textures | Add `"mode": "weather"` to your .mcmeta file.|
 
+No time to read? Dodnwload the sample pack [HERE](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip)
+
 
 ## F.A.Q.
 
