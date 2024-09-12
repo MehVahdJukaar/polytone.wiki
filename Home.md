@@ -216,6 +216,12 @@ Use the following chart to add the most common things you might want to do with 
 **A**: Yes, mostly. Concepts like Lightmaps, Block colors will work just the same.
 
 
+**Q**: Does this work with Sodium?
+
+**A**: Yes but use its latest version! Incase isseus arises tho report to Sodium (and here)
+
+
+
 **Q**: Does this have performance impact?
 
 **A**: No, the mod is designed to directly change the color value the game ises, no lookup used! This means theres no downsides in using it. Experimental systems like Biome Variant Textures however do not follow this hence why they are experimental.
