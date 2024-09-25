@@ -191,6 +191,20 @@ egg.spots.minecraft:cow_spawn_egg = 23fa43
 egg.shell.pig = -1
 ```
 
+## World Border Colors
+
+Used to change the world border colors. Here listed are them with their default values
+
+```json
+{ 
+  "world_border":{
+    "growing": "4259712",
+    "shrinking": "16724016",
+    "stationary": "2138367"
+  }
+}
+```
+
 
 ## Potion Effect Colors
 
