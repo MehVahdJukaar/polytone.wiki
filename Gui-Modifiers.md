@@ -62,6 +62,7 @@ Each modifier can contain these fields:
 |`title_color`| Title color|
 |`label_color`| Label color|
 |`sprites`|Extra images to render on the Screen|
+|`texts`|Extra text strings to render|
 
 ### Target Type
 
@@ -226,6 +227,14 @@ These are used to target the buttons upper left corner, the coordinates are meas
       }   
     ]
 ```
+
+### Text Strings
+
+Very similar to sprites. They have the following fields:
+- `text`: a Component of text. AS such can contain stuff as styles, bold, and formatting
+- `x`, `y`, `z`: position on screen
+- `centered`: if it shoul be rendered centered on the gievn coords
+- `color`: text color
 
 ### Title Offset
 `title_x_offset` and `title_y_offset` move the title text of the GUI/screen.
