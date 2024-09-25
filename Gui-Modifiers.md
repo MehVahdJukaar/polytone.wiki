@@ -122,7 +122,7 @@ Here is a list of all the parameters and their use
 
 |Parameter| Content |
 |--|--|
-|`slots`| Slots to target|
+|`slots`| Slots (ids) to target|
 |`x_offset`| Screen X pixel offset|
 |`y_offset`| Screen Y pixel offset|
 |`color`| Slot Highlight primary color|
