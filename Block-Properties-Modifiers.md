@@ -289,14 +289,14 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
 {
   "particle_emitters": [
      {
-       "type": "minecraft:flame",
+       "particle": "minecraft:flame",
        "chance": "0.2",
        "x": "cos(TIME)+0.5", 
        "z": "cos(TIME)+0.5",
        "y": "1",
        "dx": "0",
        "dy": "0.001 + rand()*0.001",
-       "dz": "0",
+       "dz": "0"
      }
   ]
 }
