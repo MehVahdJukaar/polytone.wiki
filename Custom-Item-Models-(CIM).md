@@ -107,7 +107,7 @@ The json syntax is the same as the one previously see in item modifiers, with th
 |`stack_count`|Required item stack count|
 |`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
 |`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
-|`entity_tag`| Contains a partial entity NBT which the holding entity will need to have in order for this model to be applied|
+|`entity_nbt`| Contains a partial entity NBT which the holding entity will need to have in order for this model to be applied|
 |`item_nbt_components`| A map of component types to NBT. The NBT is gotten from one of the few "custom_data" component types in the game which contain NBT. Can contain partial matches|
 |`expression`| A math expression for further filtering. Notably you can use the `DAMAGE` variable here to filter items with a range of damage falues. The expression will evaluate to true when its output is not zero.|
 
