@@ -64,7 +64,8 @@ A Model override has the following syntax:
 |`components`| The components the item needs to have to match. Note that the item can have other components too|
 |`stack_count`|Required item stack count|
 |`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
-|`entity_tag`| Contains a partial entity NBT which the holding entity will need to have in order for this model to be applied|
+|`entity_nbt`| Contains a partial entity NBT which the holding entity will need to have in order for this model to be applied (can contain partial matches)|
+|`item_nbt_components`| A map of component types to NBT. The NBT is gotten from one of the few "custom_data" component types in the game which contain NBT. Can contain partial matches|
 |`expression`| A math expression for further filtering. Notably you can use the `DAMAGE` variable here to filter items with a range of damage falues. The expression will evaluate to true when its output is not zero.|
 
 NOTE:
@@ -107,6 +108,7 @@ The json syntax is the same as the one previously see in item modifiers, with th
 |`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
 |`name_pattern`| A regex pattern that will match the item custom name. Only use this if you really need it as its slower. For exact match use the component name instead|
 |`entity_tag`| Contains a partial entity NBT which the holding entity will need to have in order for this model to be applied|
+|`item_nbt_components`| A map of component types to NBT. The NBT is gotten from one of the few "custom_data" component types in the game which contain NBT. Can contain partial matches|
 |`expression`| A math expression for further filtering. Notably you can use the `DAMAGE` variable here to filter items with a range of damage falues. The expression will evaluate to true when its output is not zero.|
 
 As explained above the `generated` model can be used as a shorthand to avoid having to manually add a model json. For it to be valid simply add a `.png` file with the same name as your `.json` in the same directory.
@@ -120,4 +122,24 @@ Check that out on the [Exta Featurs](https://github.com/MehVahdJukaar/polytone/w
 Component syntax is same as its used anywhere else in the game, such as in recipes, so those are another place where you can find examples.
 
 - When not using the `generated` model type, remember that you will have to manually add a model file in your resource pack
+
+
+## NBT match example
+
+This field is used to PARTIALLY match one of the CustomData component types (components that hold NBT). This must ONLY be used when partial matching is need. If exact one is needed you should use the `components` block normally. 
+The components that this applies to in vanilla are `custom_data`, `entity_data`, `block_entity_data` and `bucket_entity_data`. Mods might add more.
+Here's an example
+
+```json
+{
+  "item": "minecraft:salmon_bucket",
+  "model": "generated",
+  "item_nbt_components": {
+     "minecraft:bucket_entity_data": {
+       "age": 0
+     }
+  }
+}
+
+```
 
