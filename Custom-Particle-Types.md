@@ -18,7 +18,7 @@ To start you'll have to create two identically named files:
 
 First place a particle list json in `assets/[your namespace]/particles/[particle name].json`.
 
-The particle ID will be `[your namespace]:[particle name]`. You can choose any particle name, and put it under a custom namespace, or under the vanilla namespace, which would look like "minecraft:[particle name]".
+The particle ID will be `[your namespace]:[particle name]`. You can choose any particle name, and put it under a custom namespace, or under the vanilla namespace, which would look like `minecraft:[particle name]`.
 
 The json content is a list of sprites as follows. The list of sprites play in order like an animated texture, for particles with a texture that is not animated, simply list one texture. All texture files must be located in the particles texture folder. This is a vanilla concept so refer to the official minecraft wiki on the subject. Here's an example one
 
