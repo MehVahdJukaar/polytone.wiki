@@ -9,7 +9,7 @@ For older versions, the only way to actually spawn them is through `block_proper
 
 ## Getting started
 
-To start you'll have to create TWO files:
+To start you'll have to create two identically named files:
 - A particle texture list json (vanilla concept)
 - A custom particle type json (polytone concept)
 
@@ -18,15 +18,15 @@ To start you'll have to create TWO files:
 
 First place a particle list json in `assets/[your namespace]/particles/[particle name].json`.
 
-The particle ID will be `[your namespace]:[particle name]`. Both of them cna be what you want but its suggested to use a unique namespace and a name of your choosing.
+The particle ID will be `[your namespace]:[particle name]`. You can choose any particle name, and put it under a custom namespace, or under the vanilla namespace, which would look like "minecraft:[particle name]".
 
-The json content is a list of sprites as follows. This is a vanilla concept so refer to the official minecraft wiki on the subject. Here's an example one
+The json content is a list of sprites as follows. The list of sprites play in order like an animated texture, for particles with a texture that is not animated, simply list one texture. All texture files must be located in the particles texture folder. This is a vanilla concept so refer to the official minecraft wiki on the subject. Here's an example one
 
 ```json
 {
   "textures": [
-    "minecraft:spark_7",
-    "minecraft:spark_6"
+    "minecraft:spark_1",
+    "minecraft:spark_2"
   ]
 }
 ```
@@ -37,7 +37,7 @@ The second file will have to be placed in `assets/[your namespace]/polytone/cust
 
 You must use the same particle ID. Not doing so will throw an error.
 
-Here's an example of what this file could look like (yes it can be left empty)
+Here's an example of what this file could look like:
 
 ```json
 {
@@ -46,12 +46,13 @@ Here's an example of what this file could look like (yes it can be left empty)
     "alpha": "0.5",
     "size": "0",
     "dx": "rand()",
+    "dy": "rand()",
     "dz": "rand()"
   },
   "ticker": {
-    "dx": "0.03",
+    "dx": "0.05",
     "dy": "-0.5",
-    "dz": "0.03",
+    "dz": "0.05",
     "size": "0.1 * (AGE / 10)",
   },
   "render_type": "translucent",
@@ -64,13 +65,13 @@ Following section will explain what you can add to this file to tweak how the pa
 
 ## Json Format
 
-Once you have your _Custom Particle Type_ json file you can add many attributes to it to alter the behavior of the particle. There are 2 possible ways you can have this: completely custom and a copy of an existing particle. Here's the custm one.
+Once you have your _Custom Particle Type_ json file you can add many attributes to create behavior of the particle. Additionally, you can copy the behavior of an existing vanilla particle. Here's the custom one.
 
 |Parameter | Description | Default value |
 |--|--|--|
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain`, `lit` or `invisible` | `opaque`| 
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y` or `movement_aligned`|`look_at_xyz`|
-|`light_level`| Particle block light emission (0-15)|0|
+|`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
 |`colormap`| A polytone colormap. Overrides color info defined above.| null |
 |`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving| `true` |
 |`kill_on_contact`|Boolean value. Wether particle will despawn when colliding with anything. Collision will only occur when it has physics| `true` |
