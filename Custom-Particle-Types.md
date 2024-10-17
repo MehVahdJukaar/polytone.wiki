@@ -1,8 +1,8 @@
 # Custom Particle Type
 
-This feature allows you to define entirely new and unique particle.
+This feature allows you to create entirely new and unique particle.
 
-These will be client only so only you will be able to see them.
+These will be client side, so only you will be able to see them.
 
 For older versions, the only way to actually spawn them is through `block_properties_modifiers`'s [particle_emitters](https://github.com/MehVahdJukaar/polytone/wiki/Block-Properties-Modifiers#particle-emission) so refer to that section.
 
@@ -72,7 +72,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `terrain`, `lit` or `invisible` | `opaque`| 
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y` or `movement_aligned`|`look_at_xyz`|
 |`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
-|`colormap`| Defines the colormap set to a particle, must be a polytone colormap, not optifine. Overrides color info defined above.| N/A |
+|`colormap`| Defines the colormap set to a particle, must be a polytone colormap, not optifine. Overrides color info defined above.| null |
 |`has_physics`|Boolean value. Wether particle has physics or not. If true particle **will despawn** when not moving| `true` |
 |`kill_on_contact`|Boolean value. Wether particle will despawn when colliding with anything. Collision will only occur when it has physics| `true` |
 |`liquid_affinity`| Where this particle can exist in liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
@@ -81,7 +81,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`sound_emitters`| A list of Particle Sound Emitters to run each tick | empty |
 |`particle_emitters`| A list of Particle Particle Emitters to run each tick | empty|
 
-If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler sintax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`.
+If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler syntax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`. Please note that particles with copied behaviour cannot be modified by most other parameters.
 
 ```json
 {
