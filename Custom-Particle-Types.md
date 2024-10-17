@@ -41,6 +41,21 @@ Here's an example of what this file could look like (yes it can be left empty)
 
 ```json
 {
+  "initializer": {
+    "lifetime": "10",
+    "alpha": "0.5",
+    "size": "0",
+    "dx": "rand()",
+    "dz": "rand()"
+  },
+  "ticker": {
+    "dx": "0.03",
+    "dy": "-0.5",
+    "dz": "0.03",
+    "size": "0.1 * (AGE / 10)",
+  },
+  "render_type": "translucent",
+  "liquid_affinity": "non_liquids"
 }
 ```
 
