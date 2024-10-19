@@ -71,29 +71,30 @@ For redundancy here is an image showing the revelant section on Misode website a
 
 Additionall thise json element can contain 2 more fields that can control the shape of fog in a particular biome.These are:
 
-`fog_start` and `fog_end`
+`fog_fade` and `fog_radius`
 
-- `fog_end`: How far away the fog will be
-- `fog_start`: This controls how harsh the transition from no fog to foggy will be. set to 0 for no transition, 1 for default one.
+- `fog_radius`: How far away the fog will be.
+- `fog_fade`: This controls how harsh the transition from no fog to foggy will be. set to 0 for no transition, 1 for default one.
+
+Both are Multipliers for the game current fog radius and fade values. Set to 1 to have no effect.
+
+(in previous versions these were called `fog_end` and `fog_start`)
 
 like this:
 
 ```json
 {
-  "fog_end": 0.5,
-  "fog_start": 0.9
+  "fog_radius": 0.5,
+  "fog_fade": 0.9
 }
 ```
-
-They will both scale the current fog far and near plane by their amount.
-Fog End will scale the fog far plane and Fog Start will scale the distance from fog end to the fog near plane.
 
 Alternatively, if you want more control for things such as making fog Weather or Day Time dependent you can use an _MathExpression_ (check out Scripting section), as follows:
 In this example fog end will decrease when weather is rainy
 
 ```json
 {
-  "fog_end": "1 - RAIN"
+  "fog_radius": "1 - RAIN"
 }
 ```
 
