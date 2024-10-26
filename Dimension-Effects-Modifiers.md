@@ -6,6 +6,7 @@ These include:
 
 * Fog Colormap
 * Sky Colormap
+* Sunset Colors
 * Cloud Level
 * Ambient Lighting
 
@@ -35,6 +36,7 @@ Here's a list of all the json file attributes and their function
 |-------|---------|
 |`fog_colormap`| A Colormap that determines the fog color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
 |`sky_colormap`| A Colormap that determines the sky color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
+|`sunset_colormap`| A Colormap that determines the sunset color of the Dimension|
 |`cloud_level`| Cloud Y level. Can be a number or an expression|
 |`has_ground`| Affects the sky renderer. Used in the end for example |
 |`sky_type`| Can be either `NONE`, `NORMAL`, `END`|
@@ -56,11 +58,31 @@ Here is an example of how the `.json` could look.
 
 ## Colormaps
 
-When adding Sky or Fog Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
+When adding Sky, Fog or Sunset Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
 
 If you want, as in other places, you can also _inline_ a colormap definition (read about them in their own as well as the Block Modifiers pages).
 
 When inlining, similarly to what was done in block modifiers, you'll have to place a texture file in the same path as the .json file.
 
-Its name will have to be `[json_name]_sky.png` and or `[json_name]_fog.png`, depending on the colormaps that you added. 
-When just adding one of the two, adding a single texture called `[json_name].png` will aslo work.
+Its name will have to be `[json_name]_sky.png` and or `[json_name]_fog.png` and or `[json_name]_sunset.png` depending on the colormaps that you added. 
+When just adding one of the three, adding a single texture called `[json_name].png` will aslo work.
+
+### Sunset Colormaps
+
+Being a little diffeernt than the rest, here's a section talking about the Sunset Colormap specifically.
+The colormap works like any other so you can tweak them like you did with those.
+By default it will use these samplers (you dont need to copy these, they are implied, just here to explain the vanilla behavior)
+
+```json
+{
+ "x_axis": "DAY_TIME",
+ "y_axis": "0"
+}
+
+As youcan see the Vanilla-equivalent "implementation" of a sunset color samples a 1D texture linearlly depending on the time of day. Here's a high resolution texture which closely matches what the game uses internally. 
+Note that as with all colormaps the smoother the texture is, the smoother color transitions will be.
+
+![sunrise_colors](https://github.com/user-attachments/assets/f56e7a2b-e572-4ff4-89a9-15d8c845ad72)
+
+
+```
