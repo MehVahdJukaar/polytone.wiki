@@ -70,7 +70,9 @@ When just adding one of the three, adding a single texture called `[json_name].p
 ### Sunset Colormaps
 
 Being a little diffeernt than the rest, here's a section talking about the Sunset Colormap specifically.
+
 The colormap works like any other so you can tweak them like you did with those.
+
 By default it will use these samplers (you dont need to copy these, they are implied, just here to explain the vanilla behavior)
 
 ```json
@@ -80,7 +82,9 @@ By default it will use these samplers (you dont need to copy these, they are imp
 }
 ```
 
-As you can see the Vanilla-equivalent "implementation" of a sunset color samples a 1D texture linearlly depending on the time of day. Here's a high resolution texture which closely matches what the game uses internally. 
+As you can see the Vanilla-equivalent "implementation" of a sunset color samples a 1D texture linearlly depending on the time of day (0-2400) 
+
+Here's a high resolution texture which closely matches what the game uses internally. 
 Note that as with all colormaps the smoother the texture is, the smoother color transitions will be.
 
 ![sunrise_colors](https://github.com/user-attachments/assets/f56e7a2b-e572-4ff4-89a9-15d8c845ad72)
