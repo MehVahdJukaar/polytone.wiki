@@ -68,6 +68,7 @@ All functions follow their standard definition, basically they are what you woul
 |signum(val)|
 |rand()|
 |gaussian()|
+|noise(a,b)|
 |max(a,b)|
 |min(a,b)|
 |step(val, threshold)|
@@ -159,7 +160,10 @@ Here will be a list of function and variables specific to certain scopes:
 
 # Custom Noises
 
-Incase you want more randomness you can also define custom Perlin Noises.
+As mentioned above there is already a pre made `noise()` function. This is a simplex perlin noise with one octave of 1 and seed of 0.
+
+Incase you want different types of noises you can define your own Perlin Noises!
+
 You'll be able to do so in `polytone/noises`.
 
 The noise definition has 2 parameters, a `seed` and an `octaves`. Both are self explanatory if you know what perlin noise is.
