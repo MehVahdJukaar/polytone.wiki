@@ -157,3 +157,31 @@ Here will be a list of function and variables specific to certain scopes:
 |BLOCK_LIGHT| Block Light value at position. From 0 to 15|
 |SKY_LIGHT| ky Light value at position. From 0 to 15|
 
+# Custom Noises
+
+Incase you want more randomness you can also define custom Perlin Noises.
+You'll be able to do so in `polytone/noises`.
+
+The noise definition has 2 parameters, a `seed` and an `octaves`. Both are self explanatory if you know what perlin noise is.
+
+Here's an example definition
+
+```json
+{
+  "seec": 42,
+  "octaves": [
+    -5, 1, 2
+  ]
+}
+```
+
+To then use these noises in your expressions you'll be able to reference them following this naming scheme: `noise_[noise namespace]_[noise name]` or just `noise_[noise name]` if they have been defined under the `minecraft` namespace. 
+
+Here's an example using a noise with path `mypack:mynoise`
+
+```json
+{
+  "some_expression": "noise_mypack_mynoise(TIME, 0)"
+}
+```
+
