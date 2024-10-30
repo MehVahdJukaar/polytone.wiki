@@ -36,7 +36,10 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 
 This file will just contain the `colormap` and `fog_colormap` fields, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
 
-Here's an example:
+Here's a couple of examples:
+
+In this example we simply assing the pre existing `foliage_color` colormap to our fluid tint and a flat colour for the fog tint. Once again refer to the colormap section.
+
 
 ```json
 {
@@ -45,7 +48,27 @@ Here's an example:
 }
 ```
 
-In this example we simply assing the pre existing `foliage_color` colormap to our fluid tint and a flat colour for the fog tint. Once again refer to the colormap section.
+
+In this second one we use the pre made builtin `grid` colormap type (which requires us adding a texture in the files unlike the last example.
+
+```json
+{
+  "colormap": "grid"
+}
+```
+
+In this last example we go full custom and have a custom colormap implementation that uses perlin noise to sample a texture varying y coordinate depending on the temperature.
+
+```json
+{
+  "colormap":{
+     "x_axis": "noise(POS_X,POS_Z)"
+     "y_axis": "TEMPERATURE"
+  }
+}
+```
+
+Once again this is explained in the Colormaps section
 
 ## Texture only
 
