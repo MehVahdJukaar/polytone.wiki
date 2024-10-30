@@ -15,7 +15,7 @@ First you'll need to create a `.json` file in your resource pack folder in `asse
 
 Say for example the block you want to edit is `create:honey`, then the file will be `assets/create/polytone/fluid_modifiers/honey.json`
 
-NOTE: On Forge you'll have to target fluids by their fluid 
+NOTE: FLuid modifies are applied per fluid ID. This means you will need BOTH a flowing and a still one for most use cases (i.e. water and water_flowing)
 
 ### Explicit targeting
 
