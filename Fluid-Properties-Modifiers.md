@@ -34,7 +34,7 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 
 ### Json Format
 
-This file will just contain the `colormap` and 'fog_colormap' fields, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
+This file will just contain the `colormap` and `fog_colormap` fields, being either a reference or inline definition of a Colormap. Again read on it in the Custom Block Properties section.
 
 Here's an example:
 
