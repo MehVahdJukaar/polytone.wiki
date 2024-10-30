@@ -68,7 +68,7 @@ In this last example we go full custom and have a custom colormap implementation
 }
 ```
 
-Once again this is explained in the Colormaps section
+Once last time this is explained in the Colormaps section
 
 ## Texture only
 
