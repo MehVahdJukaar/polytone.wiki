@@ -86,6 +86,8 @@ As you can see the Vanilla-equivalent "implementation" of a sunset color samples
 
 Here's a high resolution texture which closely matches what the game uses internally. 
 Note that as with all colormaps the smoother the texture is, the smoother color transitions will be.
+Texture has is 10 pixel wide justbecause its easier to see. you can make any dimension you like but vanilla Impl just has it as a 1D one since Y sampler is 0. Texture is quite large so you might want to scale it down.
 
 ![sunrise_colors](https://github.com/user-attachments/assets/f56e7a2b-e572-4ff4-89a9-15d8c845ad72)
+![sunrise_colors](https://github.com/user-attachments/assets/8a23563e-d5ef-4090-8deb-8ec7e1cd67eb)
 
