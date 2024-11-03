@@ -170,7 +170,7 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
 {
   "particle_emitters": [
      {
-       "type": "minecraft:flame",
+       "particle": "minecraft:flame",
        "chance": "0.2",
        "x": "cos(AGE)+0.5", 
        "z": "cos(AGE)+0.5",
