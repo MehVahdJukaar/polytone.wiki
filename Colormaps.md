@@ -156,8 +156,8 @@ Note that the first 3 types already have a texture associated as those are the 3
 | `grass_color` | false | Vanilla grass biome color resolver (grasscolor.png) |
 | `foliage_color`| false |Vanilla foliage biome color resolver (foliagecolor.png)|
 | `water_color`| false |Vanilla biome water color resolver (watercolor.png)|
-| `biome_sample`| true |Samples with same logic as `grass_color` but its NOT triangular and requires a custom texture file|
-| `triangular_biome_sample`| true| Samples with same logic as `grass_color` and requires a custom texture file|
+| `biome_sample`| true |Samples with similar logic as `grass_color`, having `TEMPERATURE` on one axis and `HUMIDIFY` on the other. Unlike grass color its NOT triangular|
+| `triangular_biome_sample`| true| Samples with same exact logic as `grass_color` (temperature/ humidity on each axis, with triangular shape)|
 | `fixed` | true |Just gets a single pixel at 0,0 |
 | `grid` | true | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for Optifine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
 |`damage`| true | Used for Items only. Samples a texture picking a x value that depends on the damage of the item, 0 at no damage and 1 at max damage|
