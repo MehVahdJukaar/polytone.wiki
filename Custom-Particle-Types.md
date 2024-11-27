@@ -1,6 +1,6 @@
 # Custom Particle Type
 
-This feature allows you to create entirely new and unique particle.
+This feature allows you to create entirely NEW and unique particle or OVERRIDE existing ones.
 
 These will be client side, so only you will be able to see them.
 
@@ -15,6 +15,8 @@ To start you'll have to create two identically named files:
 
 
 ### Particle Texture List
+
+This step is only mandatory for new Custom particles.
 
 First place a particle list json in `assets/[your namespace]/particles/[particle name].json`.
 
@@ -33,9 +35,13 @@ The json content is a list of sprites as follows. The list of sprites play in or
 
 ### Particle Type Json
 
-The second file will have to be placed in `assets/[your namespace]/polytone/custom_particles/[particle name].json`.
+The second file will have to be placed in `assets/[particle namespace]/polytone/custom_particles/[particle name].json`.
 
-You must use the same particle ID. Not doing so will throw an error.
+This means that particle ID is `[particle namespace]:[particle name]`.
+Incase you want to override an existing particle this ID will have to match _that_.
+For custom particles its good convention to use your own namespace.
+
+Important to note that you must use the same particle ID as used in the texture list above. Not doing so will throw an error.
 
 Here's an example of what this file could look like:
 
