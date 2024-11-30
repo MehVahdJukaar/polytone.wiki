@@ -26,7 +26,7 @@ Then you can add the `targets` field containing a list of valid fluid ids to the
 
 ```json
 {
-   "targets": ["minecraft:lava", "minecraft:water"]
+   "targets": ["minecraft:lava", "minecraft:water", "minecraft:flowing_water"]
 }
 ```
 
