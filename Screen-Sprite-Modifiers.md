@@ -1,8 +1,8 @@
-# Overlay Modifiers
+# Sprites Modifiers
 
 1.20.4+ only.
 
-These are some jsons that will allow you to modify arbitrary textures of any screen overlay.
+These are some jsons that will allow you to modify arbitrary textures of any screen sprite, be it rendered in a HUD or a GUI texture.
 
 Some practical examples are things like:
 - moving xp bar
@@ -11,7 +11,7 @@ Some practical examples are things like:
 - moving off hand slot to the left
 - adding an overlay to your minimap border texture
 
-Overlay modifiers act on SPRITES and can modify their position, texture location or UV.
+Sprite modifiers act on SPRITES and can modify their position, texture location or UV.
 
 ## Getting Started
 
@@ -33,6 +33,7 @@ Here are all the parameters that you can include in your modifier. Only `texture
 |`u1`|float| New UV u1 value|
 |`v0`|float| New UV v0 value|
 |`v1`|float | New UV v1 value|
+|`color`|int | New color value|
 |`new_texture`|New texture location to use instead|
 |`overlays`|List of extra sprites to render. Their syntax is the same as the stuff above (x_inc...)|
 
