@@ -243,6 +243,18 @@ text.code.0 = ff00ff
 text.gold = ffff00
 ```
 
+## Splash color
+
+Title screen splash color
+
+```json
+{ 
+  "text":{
+    "splash": "0x00ff22"
+  }
+}
+```
+
 ## Xp Bar
 
 Changes the xp number on your xp bar. Uses `text.xpbar` like so
