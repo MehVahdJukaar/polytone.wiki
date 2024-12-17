@@ -128,9 +128,11 @@ As such they will all have a targeting mechanism. This can be of two type:
 - Explicit targeting, defined as a list of IDs in each Modifier `targets` field. Can also be a single ID instead.
 - Implcit targeting, will atomatically target the game object with ID and Namespace same as the Json file itself (json name and its namespace folder)
 
-For Explicit targeting you can also make use of Wildcard `*` to target all entries at once or all entries of the same namespace at once.
+For Explicit targeting you can also make use Regular Expressions to, for example, target all entries at once or all entries of the same namespace at once.
 
 Here's an example of _Explicit Targeting_:
+
+Targets filed can hold a single entry or a list. Each entry can hold an ID, a Tag, a Regular Expression or an optioanl entry
 
 Targets `minecraft:stone` and `minecraft:dirt` objects
 
@@ -144,15 +146,32 @@ Targets `minecraft:stone` and `minecraft:dirt` objects
 Targets all objects from `create` namespace
 
 ```json
-"targets": "create:*"
+"targets": "create:.*"
 
 ```
 
 Targets ALL objects
 
 ```json
-"targets": "*"
+"targets": ".*"
 ```
+
+Target a Tag
+
+```json
+"targets": "#minecraft:flowers"
+```
+
+Targets some optional components (technically not that useful since conditions exist)
+```json
+"targets":[
+ {
+  "id": "create:brass_ingot",
+  "required": "false"
+ }
+]
+```
+
 
 Here's an example of _Implicit Targeting_:
 
