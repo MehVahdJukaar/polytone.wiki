@@ -9,8 +9,8 @@ To activate it all you need to do is adding the `mode` parameter to yout animate
 
 |`mode`|explanation|
 |---|---|
-|`day_time`|Time of day. First frame at time 0, last frame at time 23999. Loops back|
-|`game_time`|Ingame days. First frame at time 0, last frame at days 29. Loops back|
+|`day_time`|Time of day. First frame at time 0, last frame at time 23999, by default. Loops back|
+|`game_time`|gametime. By default does not loop back|
 |`weather`|Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back|
 
 Here's an example:
@@ -25,8 +25,10 @@ Here's an example:
 }
 ```
 
+If you want custom cycle durations (aka to make months for things like seasons). you can use the `time_cycle_duration` variable, by default its set at 24000 or 1 ingame day.
+
 Note that the frame timings parameters that you can normally use in a `.mcmeta` file will still work but won't represent time in ticks anymore.
-Instead the entire animation duration will be stretched and scaled to fit exactly 1 minecraft day worth of ticks, or 24000 ticks.
+Instead the entire animation duration will be stretched and scaled to fit exactly 1 minecraft day worth of ticks, or 24000 ticks or whatever is specified in `time_cycle_duration`.
 
 On and in case you have any mod that changes day time and does NOT change its value in SharedConstants (as it should), you can add here the `time_cycle_duration` parameter. This is used for both `day_time` mode, to represent max day duration, and `game_time` mode, to represent max days duration before the animation loops back.
 
