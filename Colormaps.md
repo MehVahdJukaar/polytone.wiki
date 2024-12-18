@@ -247,9 +247,9 @@ Once you have done that you can simply reference them in your colormaps as follo
 }
 ```
 
-## Tips:
+## Noise
 
-Want to add perlin noise to your block colors? Check out the scripting /math expressions section on this wiki to know more.
+Want to add perlin noise to your block colors? Check out the _Scripting /Expressions_ section on this wiki to know more.
 For a quick summary you'll be able to define custom 2d perlin noise samplers functions which you can reference in any expression field such as a colormap sampler. A simple usa case could be this where the X axis of our texture will be sampled according to some noise value calculated using the X and Z coordinates of the block. This uses the builtin noise function but you can add more with more octaves if you want.
 
 ```json
