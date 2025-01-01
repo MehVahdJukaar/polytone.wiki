@@ -79,7 +79,7 @@ Also you can NOT use the auto generated `generated`  model type here. Only refer
 
 This alternative method to defining CIM exist simply to make it easier and cleaner for pack makers to add models. Also the fact that Item Modifiers can target multuple items at once make them a bit less intutive and suited for this task.
 
-To start you'll need to create a .json file in your resource pack folder in assets/[your namespace]/polytone/custom_item_models/[some name].json.
+To start you'll need to create a .json file in your resource pack folder in `assets/[your namespace]/polytone/custom_item_models/[some name].json`.
 
 The name of the file and namespace has little importance here.
 
@@ -133,7 +133,7 @@ Here's an example
 ```json
 {
   "item": "minecraft:salmon_bucket",
-  "model": "generated",
+  "model": "my_namespace:item/my_custom_model",
   "item_nbt_components": {
      "minecraft:bucket_entity_data": {
        "age": 0
