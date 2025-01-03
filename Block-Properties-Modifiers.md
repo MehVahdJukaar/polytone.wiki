@@ -319,7 +319,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`dx`|Particle x velocity|Block Expression|
 |`dy`|Particle y velocity|Block Expression|
 |`dz`|Particle z velocity|Block Expression|
-|`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out official MC wiki on Rule Tests|always true test|
+|`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out [official MC wiki](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test) on Rule Tests|always true test|
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 |`spawn_location`| Where, on the block the particle will spawn| Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
 
@@ -355,7 +355,7 @@ Here are all the parameters on an emitter.
 |`volume`|Sound Volume|Block Expression|
 |`distance_delay`|Wether this sound is delayed the further you are (like fireworks)|Boolean|
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
-|`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out official MC wiki on Rule Tests|always true test|
+|`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out [official MC wiki](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test) on Rule Tests|always true test|
 
 ## Block Offset
 
