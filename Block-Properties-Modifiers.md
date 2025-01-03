@@ -319,7 +319,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`dx`|Particle x velocity|Block Expression|
 |`dy`|Particle y velocity|Block Expression|
 |`dz`|Particle z velocity|Block Expression|
-|`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out official MC wiki on Rule Tests|
+|`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out official MC wiki on Rule Tests|always true test|
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 |`spawn_location`| Where, on the block the particle will spawn| Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
 
