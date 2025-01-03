@@ -355,6 +355,7 @@ Here are all the parameters on an emitter.
 |`volume`|Sound Volume|Block Expression|
 |`distance_delay`|Wether this sound is delayed the further you are (like fireworks)|Boolean|
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
+|`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out official MC wiki on Rule Tests|always true test|
 
 ## Block Offset
 
