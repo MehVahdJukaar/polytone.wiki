@@ -45,7 +45,7 @@ Here's another example of an **Inlined** colormap in a _Fluid Modifier_ file. A 
 }
 ```
 
-Finally here is a colormap with idential logic to the above but defined as a **Standalone** one in `colormaps` folder.
+Finally here is a colormap with idential logic to the above but defined as a **Standalone** one in `colormaps` folder. It can be them used _By Reference_ in any of our modifiers, very similar to the builtin example above, just having a different ID.
 
 
 ```json
