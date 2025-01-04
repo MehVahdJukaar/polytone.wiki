@@ -8,7 +8,7 @@ Colormaps are a special object added by the mod. By themselves they do nothing b
 * Item -> Item Modifiers
 
 ### Note
-If you are using Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), Colormaps will be completely off until they fix.
+If you are using (some versions of) Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), some Colormaps will be completely off until they fix.
 
 Consider using Embeddium (fabric) instead.
 
