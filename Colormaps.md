@@ -4,7 +4,7 @@ Colormaps are a special object added by the mod. By themselves they do nothing b
 * Fluids -> Fluid Modifiers
 * Blocks -> Block Properties Modifiers
 * Particles -> Particle Modifiers
-* Sky/Fog -> Dimension Effects
+* Sky/Fog -> Dimension Modifiers
 * Item -> Item Modifiers
 
 ### Note
@@ -14,22 +14,57 @@ Consider using Embeddium (fabric) instead.
 
 ## Usage
 
-There are THREE ways of using a Colormap:
+Colormaps are composed of 1 or 2 objects depending on their type: a `.png` texture and a `.json` configuration file.
 
-- Using an [Built-in Colormap](https://github.com/MehVahdJukaar/polytone/wiki/Colormaps#built-in-colormaps) type _By Reference_ in your _Modifiers_ (some types dont need a new texture)
-- Creating a new Colormap .json in its own `colormaps` folder, then using it _By Reference_ in your _Modifiers_ (texture is needed)
-- Inlining a Colormap definition direction IN your _Modifier_ (texture is needed)
+There are 4 types of colormaps you can use/create:
 
-The first 2 methods are very similar as in the second we are essentally creating our own Type instead of using a builtin one.
+- **Builtin**: [Built-in Colormap](https://github.com/MehVahdJukaar/polytone/wiki/Colormaps#built-in-colormaps). Can be added _By Reference_ in your _Modifiers_ (some kinds of these such as grass color dont need a new texture)
+- **Standalone**: Colormap object created in its own folder in `colormaps`. It can be made with a `.png` and or`.json`. Can be added _By Reference_ in your _Modifiers_ 
+- **Inlined**: Colormap json definition can be inlined directly into the `colormap` field IN your _Modifier_ (`.png` texture will have to be placed in the folder where your modifier lives)
+- **Implicit Inlined**: Just like above but without anything in the modifier, Simply adding a `.png` file i the _Modifier_ folder will attach the colormap to it, provided the `.png` has matching name fo the _Modifier_
 
-## The Colormaps Folder
 
-When defined in their own `/colormaps` folder, colormaps will be able to be Referenced and used elswhere.
+Without devling into the specifics immediately here are some examples to keep things practical.
 
-You can however also add them to either the `/block_modifiers` folder or the `/fluid_modifiers` to have them automatically attached to either entries. This mainly servers as a shorthand.
-We'll first go over how to add one in `/colormaps`.
+Here we are using a **Builtin** colormap in a _Block Modifier_ `.json`, assigning the already existing grass color logic to the block.
+
+```json
+{
+  "colormap": "minecraft:grass_color"
+}
+```
+
+Here's another example of an **Inlined** colormap in a _Fluid Modifier_ file. A `.png` file needs to be added to the path of this modifier.
+
+```json
+{
+  "fog_colormap": {
+    "x_axis": "POS_Y/256",
+    "y_axis": 0
+  }
+}
+```
+
+Finally here is a colormap with idential logic to the above but defined as a **Standalone** one in `colormaps` folder.
+
+
+```json
+{
+  "x_axis": "POS_Y/256",
+  "y_axis": 0
+}
+```
+
+## The Colormaps Folder 
+
+Standalone Colormaps will be defined in their own `/colormaps` folder. Then they will be able to be Referenced and used elswhere.
 
 To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps`.
+
+
+As stated previously, you can also inline colormaps by adding their `.png` to either the `/block_modifiers`, `/dimension_modifiers` or `/fluid_modifiers` folders to have them automatically attached to either entries. This mainly servers as a shorthand.
+
+We'll first go over how to add one in `/colormaps`.
 
 
 ### Png Texture
