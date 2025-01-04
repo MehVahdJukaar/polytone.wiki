@@ -34,7 +34,7 @@ Here we are using a **Builtin** colormap in a _Block Modifier_ `.json`, assignin
 }
 ```
 
-Here's another example of an **Inlined** colormap in a _Fluid Modifier_ file. A `.png` file needs to be added to the path of this modifier.
+Here's another example of an **Inlined** colormap in a _Fluid Modifier_ file. A `.png` file needs to be added to the folder where this modifier lives.
 
 ```json
 {
