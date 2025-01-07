@@ -97,7 +97,7 @@ Here's a list of all the types you can use:
 |predicate name| value(s) | explanation |
 |---|----|---|
 |`or`|`predicates`. A list of Item Predicates objects| Returns true if just one of its predicates is true|
-|`all`| `predicates`. A list of Item Predicates objects| Returns true if all of its predicates are true|
+|`all`| `predicates`. A list of Item Predicates objects| Returns true if any predicate is true|
 |`not`| `predicate`. A single predicate object| Returns true if that predicate is false|
 |`tag_match`|`tag`. An item tag| Returns true if an item belongs to that tag|
 |`items_match`|`items`. A list of Items | Returns true if an item is contained in that list|
