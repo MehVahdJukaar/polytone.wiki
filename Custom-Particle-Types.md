@@ -84,6 +84,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`random_sprite`| When true the particle will pick a random sprite from its sprite set instead of cycling through them as it ages |
 |`has_physics`|Boolean value. Wether particle has physics or not. **If true particle will despawn when not moving**| `true` |
 |`kill_on_contact`|Boolean value. Wether particle will despawn when colliding with anything. Collision will only occur when it has physics| `true` |
+|`kill_when_still`|Boolean value. Wether particle will despawn when not moving. Will only occur when it has physics| `true` |
 |`liquid_affinity`| Where this particle can exist in liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
