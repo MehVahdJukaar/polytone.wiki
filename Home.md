@@ -114,7 +114,8 @@ If you ever find yourself wanting to reference an object from another mod in the
 ```java
 {
    "require_mods": [
-     "create"  
+     "create",
+     "quark"
    ]
 }
 ```
