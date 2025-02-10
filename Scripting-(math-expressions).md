@@ -96,6 +96,28 @@ All functions follow their standard definition, basically they are what you woul
 |a / b| division| 
 |a % b| modulo|
 
+These are variables that can be used in any expression
+
+|Global Variables|
+|TIME|
+|DAY_TIME|
+|SUN_TIME|
+|RAIN|
+|POS_X|
+|POS_Y|
+|POS_Z|
+|SKY_LIGHT|
+|BLOCK_LIGHT|
+|TEMPERATURE|
+|DOWNFALL|
+|PLAYER_X|
+|PLAYER_Y|
+|PLAYER_Z|
+|DISTANCE_SQUARED|
+|PLAYER_SPEED_SQUARED|
+|RENDER_DISTANCE|
+
+
 Here will be a list of function and variables specific to certain scopes:
 
 
