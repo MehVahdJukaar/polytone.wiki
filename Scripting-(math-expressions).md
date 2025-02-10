@@ -99,6 +99,7 @@ All functions follow their standard definition, basically they are what you woul
 These are variables that can be used in any expression
 
 |Global Variables|
+|----|
 |TIME|
 |DAY_TIME|
 |SUN_TIME|
