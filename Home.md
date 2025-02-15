@@ -189,6 +189,11 @@ _Biome Modifier_ Json location
 `assets/byg/polytone/biome_modifiers/redwood_forest.json.`
 will target -> `byg:redwood_forest` biome
 
+### Neoforge/Forge models
+
+If you are using forge or neoforge remember that IT itself has a bunch of customization of its own so check out this page first.
+https://docs.neoforged.net/docs/resources/client/models/
+
 </details>
 
 
