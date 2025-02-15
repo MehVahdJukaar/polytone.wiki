@@ -41,7 +41,7 @@ Each _Modifier_ will be covered in detail in a dedicated wiki page.
 Expand this section to read about some **IMPORTANT** preliminary concepts that are needed when using the mod.
 
 <details>
-  <summary>Click me!</summary>
+  <summary>**CLICK ME**!</summary>
 
 
 
