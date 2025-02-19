@@ -111,7 +111,7 @@ This means that file paths themselves MUST also be a valid resource location all
 
 If you ever find yourself wanting to reference an object from another mod in these `.json` files you will NEED to add the `require_mods` field, accepting either a list of a string, like so:
 
-```java
+```properties
 {
    "require_mods": [
      "create",
@@ -129,6 +129,13 @@ If for example you want to exclude one of such files from the compatibily conver
 ```properties
 polytone_ignore = true 
 ```
+
+You can also specify MC version in your conditions as such.
+
+```properties
+version = "[1.20, 1.21.1)" 
+```
+
 
 ### Targeting
 
