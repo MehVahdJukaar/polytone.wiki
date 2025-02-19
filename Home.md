@@ -127,13 +127,17 @@ Both these can also be added to `.properties` files, relevant for the backward c
 If for example you want to exclude one of such files from the compatibily conversion, you can do as follows:
 
 ```properties
-polytone_ignore = true 
+{
+  polytone_ignore = true 
+}
 ```
 
 You can also specify MC version in your conditions as such.
 
 ```properties
-version = "[1.20, 1.21.1)" 
+{
+  version = "[1.20, 1.21.1)" 
+}
 ```
 
 
