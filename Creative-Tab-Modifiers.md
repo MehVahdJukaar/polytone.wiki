@@ -118,6 +118,17 @@ Here's an example defining a predicate that targets all items that do NOT contai
 }
 ```
 
+
+```json
+{
+  "type": "items_match",
+  "items": [
+    "minecraft:dirt",
+    "minecraft:stone
+  ]
+}
+```
+
 ### Additions
 
 The `additions` block contains a list of _Item Addition_ objects.
