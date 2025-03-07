@@ -12,7 +12,7 @@ To activate it all you need to do is adding the `mode` parameter to yout animate
 |`day_time`|Time of day. First frame at time 0, last frame at time 23999, by default. Loops back|
 |`game_time`|gametime. By default does not loop back|
 |`weather`|Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back|
-|`screen_time`|Time that player has been in a particular screen in ticks|
+|`screen_time`|Time that player has been in a particular screen in ticks. Doesn't loop back|
 
 Here's an example:
 
