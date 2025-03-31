@@ -213,7 +213,7 @@ https://docs.neoforged.net/docs/resources/client/models/
 Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
 If you dont want to do that here's a quick reminer here:
-- Make a foler in your `/resourcepacks` foler in yout game direcotry
+- Make a folder in your `/resourcepacks` folder in your game directory
 - Add a `pack.mcmeta` so its recognized as a pack. Use the following content:
 ```json
 {
