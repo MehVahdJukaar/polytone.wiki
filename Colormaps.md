@@ -93,6 +93,8 @@ Each Json needs to have the following attributes:
 | `default_color`| Color at texture 0.5, 0.5| The default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color. |
 | `triangular` | true | Boolean. Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
 | `biome_blend` | true* | Boolean. If colors should blend in between biomes. Active by default for all maps that use the TEMPERATURE or DOWNFALL values in their samplers |
+| `biome_id_mapper` | Hardcoded biome mapper | Assigns each biome name a unique number to be used in the `BIOME` variable or `biome_id` sampler type|
+| `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
 
 For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
 
