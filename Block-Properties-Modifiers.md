@@ -46,6 +46,7 @@ These are the valid top level keys you can use:
 * `colormap`
 * `offset_type`
 * `particle_emitters`
+* `destroy_particle_emitters`
 * `block_set_type`
 * `render_type`
 * `can_occlude`
