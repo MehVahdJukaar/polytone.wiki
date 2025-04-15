@@ -77,12 +77,12 @@ By default it will use these samplers (you dont need to copy these, they are imp
 
 ```json
 {
- "x_axis": "DAY_TIME",
+ "x_axis": "DAY_TIME/24000",
  "y_axis": "0"
 }
 ```
 
-As you can see the Vanilla-equivalent "implementation" of a sunset color samples a 1D texture linearlly depending on the time of day (0-2400) 
+As you can see the Vanilla-equivalent "implementation" of a sunset color samples a 1D texture linearlly depending on the time of day (0-24000) 
 
 Here's a high resolution texture which closely matches what the game uses internally. 
 Note that as with all colormaps the smoother the texture is, the smoother color transitions will be.
