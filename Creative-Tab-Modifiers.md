@@ -124,7 +124,7 @@ Here's an example defining a predicate that targets all items that do NOT contai
   "type": "items_match",
   "items": [
     "minecraft:dirt",
-    "minecraft:stone
+    "minecraft:stone"
   ]
 }
 ```
