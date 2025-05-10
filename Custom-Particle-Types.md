@@ -209,6 +209,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`dx`|Particle x velocity|Particle Expression|
 |`dy`|Particle y velocity|Particle Expression|
 |`dz`|Particle z velocity|Particle Expression|
+|`state_predicate`| Additional _Rule Test_ object to filter the blockstate where particle is. Can be expensive if overused. Check out [official MC wiki]
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 
 Note that what each particle do with the last 3 parameters (dx,dy,dz) is up to their own classes and may not equal their velocity all the time. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
