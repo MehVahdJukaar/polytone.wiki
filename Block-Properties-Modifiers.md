@@ -321,6 +321,13 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`dx`|Particle x velocity|Block Expression|
 |`dy`|Particle y velocity|Block Expression|
 |`dz`|Particle z velocity|Block Expression|
+|`red`|Particle red|Particle Expression. Only works on custom particles|
+|`green`|Particle green|Particle Expression. Only works on custom particles|
+|`blue`|Particle blue|Particle Expression. Only works on custom particles|
+|`alpha`|Particle alpha|Particle Expression. Only works on custom particles|
+|`roll`|Particle roll|Particle Expression. Only works on custom particles|
+|`size`|Particle size|Particle Expression. Only works on custom particles|
+|`custom`|Particle custom|Particle Expression. Only works on custom particles|
 |`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out [official MC wiki](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test) on Rule Tests|always true test|
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 |`spawn_location`| Where, on the block the particle will spawn| Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
