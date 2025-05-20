@@ -210,11 +210,12 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`dy`|Particle y velocity|Particle Expression|
 |`dz`|Particle z velocity|Particle Expression|
 |`red`|Particle red|Particle Expression|
-|`red`|Particle red|Particle Expression|
-|`red`|Particle red|Particle Expression|
-|`red`|Particle red|Particle Expression|
-|`red`|Particle red|Particle Expression|
-|`red`|Particle red|Particle Expression|
+|`green`|Particle green|Particle Expression|
+|`blue`|Particle blue|Particle Expression|
+|`alpha`|Particle alpha|Particle Expression|
+|`roll`|Particle roll|Particle Expression|
+|`size`|Particle size|Particle Expression|
+|`custom`|Particle custom|Particle Expression|
 |`state_predicate`| Additional _Rule Test_ object to filter the blockstate where particle is. Can be expensive if overused. Check out [official MC wiki]
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 
