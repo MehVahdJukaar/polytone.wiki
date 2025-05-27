@@ -32,7 +32,7 @@ Then you can add the `targets` field to the json containing a list of valid Biom
 }
 ```
 
-Here is an example of how the `.json` could look.
+Here is an example of how the `.json` could look (using implicit target mode. Json at `assets/minecraft/polytone/biome_modifiers/forest.json`, thus targeting forest).
 
 ```json
 {
