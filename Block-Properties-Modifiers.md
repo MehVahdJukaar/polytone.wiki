@@ -27,8 +27,9 @@ Then you can add the `targets` field containing a list of valid block ids to the
 }
 ```
 
+### Example Json
 
-Here's how one of this files could look like:
+Here's how one of this files could look like (uses implicit targeting, json at `assets/minecraft/polytone/block_modifiers/dirt.json`):
 ```json
 {
   "sound_type": "stone",
