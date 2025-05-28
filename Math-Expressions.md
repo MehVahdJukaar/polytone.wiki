@@ -1,6 +1,6 @@
-# Scripting
+# Expressions
 
-Many aspects of polytone can support _Math Expression Scripting_.
+Many aspects of polytone can support _Math Expression 'Scripting_'.
 This allows you to add simple math expressions in your jsons to define more intricate behaviors.
 
 All epression must be in a string format and can use some custom defined variables as well as some statically defined ones.
