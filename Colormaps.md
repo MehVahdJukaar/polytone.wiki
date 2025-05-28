@@ -96,7 +96,7 @@ Each Json needs to have the following attributes:
 | `biome_id_mapper` | Hardcoded biome mapper | Assigns each biome name a unique number to be used in the `BIOME` variable or `biome_id` sampler type|
 | `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
 
-For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting).
+For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-(math-expressions)).
 
 Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -1 to apply the colormap to all Tint Inexes.
 
