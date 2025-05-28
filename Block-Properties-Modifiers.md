@@ -19,11 +19,19 @@ Say for example the block you want to edit is `create:deployer`, then the file w
 Alternatively, if you want to manually specify your targets blocks, or need to target more than one, you can place this json in `assets/[your pack namespace]/polytone/block_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 Useful if you want yo modify more than 1 target for the same json.
 
-Then you can add the `targets` field containing a list of valid block ids to the json as follows:
+Then you can add the `targets` field containing a _list_ of valid block ids or a _tag_ to the json as follows:
 
 ```json
 {
    "targets": ["minecraft:stone", "minecraft:andesite"]
+}
+```
+
+or
+
+```json
+{
+   "targets": "#minecraft:leaves"
 }
 ```
 
