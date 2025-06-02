@@ -39,7 +39,7 @@ Here's a list of all the json file attributes and their function
 |`sunset_colormap`| A Colormap that determines the sunset color of the Dimension|
 |`cloud_level`| Cloud Y level. Can be a number or an expression|
 |`has_ground`| Affects the sky renderer. Used in the end for example |
-|`sky_type`| Can be either `NONE`, `NORMAL`, `END`|
+|`sky_type`| Can be either `NONE`, `NORMAL` (`OVERWORLD` in 1.21.4+), `END`|
 |`force_bright_lightmap`| Changes how lightmap work in the dimension. Used in The End|
 |`constant_ambient_light`| Makes lightmap brighter. Used in The End|
 |`no_weather_fog_darken`| Makes fog color not get darkened during rain and thunder|
