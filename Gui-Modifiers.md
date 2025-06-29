@@ -123,6 +123,8 @@ Here is a list of all the parameters and their use
 |Parameter| Content |
 |--|--|
 |`slots`| Slots (ids) to target|
+|`target_x`| Screen X Slot target|
+|`target_y`| Screen Y Slot target|
 |`x_offset`| Screen X pixel offset|
 |`y_offset`| Screen Y pixel offset|
 |`color`| Slot Highlight primary color|
@@ -160,6 +162,17 @@ or as a string formatted as "[from slot]->[to slot]".
           "y_offset": -1,  
           "color": "#696969",  
           "color2": "#tf67hj"  
+        }
+      ]
+```
+Slots can also be moved and targeted with `target_x` and `target_y`. The integer is the coordinates of the top left pixel of the slot measured from screen center.
+```json
+    "slot_modifiers": [  
+        {
+          "target_x": 134,  
+          "target_y": 68,  
+          "x_offset": 78,  
+          "y_offset": 15,  
         }
       ]
 ```
