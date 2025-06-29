@@ -3,7 +3,7 @@
 Custom Colors feature allows to change some hardcoded color values via a simple text file in your **Resource Pack**.
 
 
-These properties are defined in a `color.properties` or `colors.json` file located in `assets/[your pack namespace]/polytone/color.properties` or in `assets/[your pack namespace]/polytone/colors.json`
+These properties are defined in a `colors.json` (Preferred) or `color.properties` file located in `assets/[your pack namespace]/polytone/color.properties` or in `assets/[your pack namespace]/polytone/colors.json`
 
 Inside the file you will be able to insert a list of color names and their **HEX** color value. 
 The final file could look something like this:
@@ -20,7 +20,7 @@ dye.white.firework = 04343
 
 As you might nave noticed `.properties` and `.json` are 2 of the supported schema, with the Properties file being there for legacy reason as its more familiar to resource pack creator and its simplidify suits itself well for a string to color mapping system such as this one.
 
-You can however also use the more modern `.json` schema if you so prefer.
+You can however also use the more modern `.json` schema if you so prefer. Some features, speciically anything that has IDs, ONLY work with .json schema.
 
 Here's an example of two files in the different schemas having equivalent semantics. For more info google both standards, they are nothing specific to MC.
 
@@ -213,9 +213,23 @@ To change a Mob Effect (the ones you get from potions and similar) color you can
 Note that the id is the one of the Mob Effect and not the one of the Potion!
 
 For legacy reason the key `potion.` will also work but this is DEPRECATED and only there to assure backward compatibility with Optifine packs. Potions and Mob effects are 2 different things in the game, the correct name is Mob Effect.
+Adding the paticle key will allow you to change the particle of the effect (1.21.4+)
 You can also change the Water Bottle and Empty Potion colors using the special keywords `water` and `empty`.
 
 Here's an example
+
+```json
+{
+  "effect": {
+      "minecraft:poison": {
+          "color": "0xff00ffff",
+          "particle": "minecraft:poof"
+      }
+   }
+}
+```
+
+Or using the older format:
 
 ```properties
 effect.absorption = a32124
