@@ -130,7 +130,7 @@ Here is a list of all the parameters and their use
 |`color`| Slot Highlight primary color|
 |`color2`| Slot Highlight secondary color|
  
-Each slot has a unique number assigned to it, for figuring out which slot has which number, you can use [this website](https://wiki.vg/Inventory).
+Each slot has a unique number assigned to it, for figuring out which slot has which number, you can use [this website](https://web.archive.org/web/20241129034336/https://wiki.vg/Inventory).
 
 They can be defined either as an integer,
 ```json
