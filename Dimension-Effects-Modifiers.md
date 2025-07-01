@@ -56,6 +56,17 @@ Here is an example of how the `.json` could look.
 }
 ```
 
+Example of a "dimension template" explicit targeting type, will target all dimensions where fire does not get put off.
+
+```json
+{
+   "targets": {
+    "infiniburn": true
+   },
+   "sky_type": "END"
+}
+```
+
 ## Colormaps
 
 When adding Sky, Fog or Sunset Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
