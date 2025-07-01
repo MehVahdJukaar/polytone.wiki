@@ -149,6 +149,9 @@ You can also notice how smooth_2 and linear_2 allow to map each time of day to a
 ![smooth](https://github.com/MehVahdJukaar/polytone/assets/24719182/6587c284-f788-4f14-812a-347f701a0984)
 
 
+## Default lightmap
+
+Adding a lightmap that targets `minecraft:default` will make it apply to all dimensions that dont have one automatically. You can achieve a similar result by using the `targets` field and using a smart regex, boroad tag or the dimension specific "dimension template" mode where you can add a dimesion json directly in the _targets_ field and it will match all dimensions with those parameters.
 
 ## Gui Lightmap
 
