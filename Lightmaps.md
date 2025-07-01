@@ -75,6 +75,7 @@ In addition to adding one or more texture files you can also add a `.json` file 
 
 | Parameter | Default value | Function |
 |---|----|----|
+|`targets`| `default` | a list of ids or tag of dimensions to target. If empty it will go by the file name. Can also contain an entire _Dimension Type_ Json instead and will match all dimensions that have those poperties. Check the minecraft wiki for more info on dimension types jsons |
 |`sky_getter`| `default` | determines how the game calculates which X axis pixel to choose from the Sky Lightmap (upper 16 pixels).|
 |`torch_getter`| `random` | determines how the game calculates which X axis pixel to choose from the Torch Lightmap (lower 16 pixels).|
 |`lightning_strike_columns`| true| true if last column should represent lightning strike colors.|
