@@ -307,7 +307,10 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
        "y": "1",
        "dx": "0",
        "dy": "0.001 + rand()*0.001",
-       "dz": "0"
+       "dz": "0",
+       "state_predicate": {
+          "predicate_type": "minecraft:always_true"
+       }
      }
   ]
 }
