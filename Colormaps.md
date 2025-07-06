@@ -118,7 +118,7 @@ Once you have added your Colormap file the only thing you need to do is Referenc
 ```
 Note that some might usemultiple Colormaps and thus have different names for their fields. Item Modifiers for example use the `colormap` field for item tint and `bar_colormap` for durability bar colors.
 
-## Inlining
+## Inlining (will be deprecated soon)
 
 Inlining allows to create and immediately associate Colormaps directly in any _Modifier_ .json that supports it (for example such as in `block_modifiers` and `item_modifiers`).
 
