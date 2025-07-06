@@ -160,7 +160,7 @@ Here's an example colormap snipped. Note as mentioned above this will go into a 
   "biomes": {
     "minecraft:forest": "[first colormap refence]",
     "minecraft:plains": "[second colormap refence]",
-  }.
+  },
   "default: "[second colormap refence]"
 }
 ```
