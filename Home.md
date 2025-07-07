@@ -111,7 +111,7 @@ This means that file paths themselves MUST also be a valid resource location all
 
 If you ever find yourself wanting to reference an object from another mod in these `.json` files you will NEED to add the `require_mods` field, accepting either a list of a string, like so:
 
-```properties
+```json
 {
    "require_mods": [
      "create",
@@ -126,14 +126,34 @@ You can also add `polytone_ignored` and it will disable the json entirely.
 Both these can also be added to `.properties` files, relevant for the backward compatibility conversion that polytone uses.
 If for example you want to exclude one of such files from the compatibily conversion, you can do as follows:
 
+```json
+{
+  "polytone_ignore": true 
+}
+```
+
+or in properties
+
+
 ```properties
 polytone_ignore = true 
 ```
 
 You can also specify MC version in your conditions as such.
 
-```properties
-version = "[1.20, 1.21.1)" 
+```json
+{
+  "version": "[1.20, 1.21.1)" 
+}
+```
+
+### Priority
+
+Similar to conditions, all files also have a priority key. Jsons will simply be ordered with their natural order followig their priority. Use this to for example make a biome modifier affect all modded biomes while still allowin higher priority ones to override it. Base priority is 0 if not specified.
+```json
+{
+  "priority": -2
+}
 ```
 
 
