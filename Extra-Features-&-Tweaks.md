@@ -47,6 +47,7 @@ Here's an example blockstate file:
     "": {
       "model": "minecraft:block/poppy",
       "x": 90,
+      "z": 13.1,
       "xoffset": 0.2,
       "zoffset": -0.2
     }
