@@ -29,9 +29,12 @@ You can also add ones for blinking hearths or hardcoded ones such as `container_
 You can now change the texture used by leash. Simply put any texture in `assets/minecraft/textures/entity/lead.png`. Texture can be any size but default one is 1x24 pixels.
 
 
-## BlockState offset
+## Improved BlockState and Block Models
 
-Polytone adds the ability to change the model offset in your `blockstate` model files. These only work for the `variants` type.
+Polytone allows to use `z` rotation in blockstate variants aswell as unrestricts their vaues to be any angle.
+The same is true for Block Models cubes which also can have any angle instead of just multiple of 22.5 degrees.
+
+Additionally, Polytone adds the ability to change the model offset in your `blockstate` model files. These only work for the `variants` type.
 
 The name of the fields are `xoffset`, `yoffset` and `zoffset`.
 
