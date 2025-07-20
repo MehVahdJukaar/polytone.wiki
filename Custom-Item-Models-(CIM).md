@@ -1,6 +1,8 @@
 # Custom Item Models (CIM)
 
-This feature is exclusive to specifinally 1.21.1 as it uses its new components (also was killed in 1.21.4 as Mojang added a very similar thing)
+This feature is exclusive to specifinally **1.21.1** as it uses its new components (also was killed in 1.21.4 as Mojang added a very similar thing)
+
+For **1.21.4+** this feature isn't needed as you can 100% replicate EVERY aspect of is using the **new vanilla model system**. It won't be as convenient but you can totally do it.
 
 With CIM you'll be able to assing multiple arbitrary models to any items, similar to what bows do.
 
