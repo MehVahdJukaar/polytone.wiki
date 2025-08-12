@@ -8,6 +8,7 @@ As of now these include
 - Custom Leash Texture
 - BlockState Model offset
 - Separate Transform Model on Fabric
+- Translucency support for gui textures
 
 ## Custom HUD Heart Textures
 
