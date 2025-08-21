@@ -243,6 +243,13 @@ If you dont want to do that here's a quick reminer here:
 - Every time you add a file or create a folder remember that their file name can only contain [a-z,0-9,/-] characters. This means no capitals!
 - When in game, actually load the pack with the resource packs screen. You can change the pack content while ingame and reload the packs by pressing `F3+T`
 
+## Debug Process
+Is stuff not wroking? Here's a bulletpoint list of thigns to check in order.
+- Is your pack even loaded and does it have high priority? Check resource pack screen and put it up top and remove other packs while testing.
+- Is the folder structure correct? Open op a json file you are working with, add some random commas at the very start such that the format is invalid. Does the pack get rejected or you get errors? That means the file was being read. Good news! Is the pack loading fine? Then it means you are using the wrong file name/folder structure. Check out the relevant wiki section again.
+- Is your file targeting the right targets (blocks/biomes...)? Try altering the targeting to another entry and see if that works.
+- Is a particular line of my json file being read? If you suspect that it isnt you can repeat step 2 but altering that particular line.
+
 ## Cheat Sheet
 
 TL/DR? Just two steps:
