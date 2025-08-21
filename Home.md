@@ -245,7 +245,7 @@ If you dont want to do that here's a quick reminer here:
 
 ## Debug Process
 Is stuff not wroking? Here's a bulletpoint list of thigns to check in order.
-- Are all your mods updated? If not updated them!
+- Are all your mods updated? If not update them! Updates might have fixed bugs or conflicts.
 - Do you have some other mods installed? Try without them first. Especially relevant for graphical mods.
 - Is your pack even loaded and does it have high priority? Check resource pack screen and put it up top and remove other packs while testing. 
 - Is the folder structure correct? Open op a json file you are working with, remove some brackets or add some commas or other nonsense at the very start such that the format is invalid. Does the pack get rejected or you get errors? That means the file was being read. Good news! Is the pack loading fine? Then it means you are using the wrong file name/folder structure. Check out the relevant wiki section again.
