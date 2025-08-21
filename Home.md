@@ -250,7 +250,7 @@ Is stuff not wroking? Here's a bulletpoint list of thigns to check in order.
 - Is your file targeting the right targets (blocks/biomes...)? Try altering the targeting to another entry and see if that works.
 - Is a particular line of my json file being read? If you suspect that it isnt you can repeat step 2 but altering that particular line.
 - Are your changes only partially applied? This could mean some different files are overriding eacnother. Test the pack in isolation, ideally with JUST the single feature you are working on. Pay special attention to files belonging to the legacy compat with optifine format and if you can avoid relying on that entirely in favour of polytone native, or use "polytone ignore" if you have to.
-- All else fail? Join the discord and ask a question on **Resource Pack Corner** channel
+- All else fail? Join the [discord ](https://discord.gg/uUcMm2BS)and ask a question on **Resource Pack Corner** channel
 
 ## Cheat Sheet
 
