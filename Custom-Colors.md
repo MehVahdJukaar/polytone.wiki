@@ -293,7 +293,7 @@ The content here will actually be an Expression that can use the `TIME` and `POS
   "xporb":{
     "red": "1",
     "green": "0.2",
-    "blue": "0.5*sin(TIME)+1"
+    "blue": "0.5*(sin(TIME)+1)"
   }
 }
 ```
