@@ -245,13 +245,13 @@ If you dont want to do that here's a quick reminer here:
 
 ## Debug Process
 Is stuff not wroking? Here's a bulletpoint list of thigns to check in order.
+- Do you have some other mods installed? Try without them first. Especially relevant for graphical mods.
 - Is your pack even loaded and does it have high priority? Check resource pack screen and put it up top and remove other packs while testing. 
 - Is the folder structure correct? Open op a json file you are working with, remove some brackets or add some commas or other nonsense at the very start such that the format is invalid. Does the pack get rejected or you get errors? That means the file was being read. Good news! Is the pack loading fine? Then it means you are using the wrong file name/folder structure. Check out the relevant wiki section again.
 - Is your file targeting the right targets (blocks/biomes...)? Try altering the targeting to another entry and see if that works.
-- Is a particular line of my json file being read? If you suspect that it isnt you can repeat step 2 but altering that particular line.
-- Are your changes only partially applied? This could mean some different files are overriding eacnother. Test the pack in isolation, ideally with JUST the single feature you are working on. Pay special attention to files belonging to the legacy compat with optifine format and if you can avoid relying on that entirely in favour of polytone native, or use "polytone ignore" if you have to.
+- Is a particular line of my json file being read? If you suspect that it isnt you can repeat step 3 but altering that particular line.
+- Are your changes only partially applied? This could mean some different files/packs are overriding eachother. Test the pack in isolation, ideally with JUST the single feature you are working on. Pay special attention to files belonging to the legacy compat with optifine format and if you can avoid relying on that entirely in favour of polytone native, or use "polytone ignore" if you have to.
 - Are you on a beta or alpha version? Try the latest stable release instead. Early versions might have some features missing or even broken
-- Do you have some other mods installed? Try without them first. Especially relevant for graphical mods.
 - Still struggling? Try starting again from the **Polytone Sample Pack** mentioned above
 - All else fail? Join the [discord](https://discord.gg/uUcMm2BS) and ask a question on **Resource Pack Corner** channel
 
