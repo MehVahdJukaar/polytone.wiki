@@ -280,7 +280,7 @@ Use the following chart to add the most common things you might want to do with 
 |Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
 |Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
 |Add a texture that changes when it rains | Variant Textures | Add `"mode": "weather"` to your .mcmeta file.|
-
+|Change a Block Render Type to Translucent| Block Modifiers| Add a modifier with "render_type": "translucent" |
 
 ## F.A.Q.
 
