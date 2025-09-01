@@ -60,6 +60,7 @@ These are the valid top level keys you can use:
 * `render_type`
 * `can_occlude`
 * `spawn_particles_on_break`
+* `tinted_breaking_particles`
 * `disable_particles`
 
 Below we'll see in detail what each of them does and how to use them.
