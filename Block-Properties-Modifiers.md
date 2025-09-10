@@ -291,6 +291,12 @@ You can then Reference it in one or more `block_modifiers` files as explain abov
 
 REMINDER: Polytone allows to register Custom SoundEvents. Use *that* if you want to say modify the door open sound to a new sound. Refer to that section for more info.
 
+## Existing Particles
+
+`tinted_breaking_particles` will make tint apply or not apply to break particles. In vanilla this is normally handled by giving a block a colormap that yeilds a white color on tint_index 0. This works for all blocks EXCEPT for grass_block which is hardcoded to NEVER have tint no matter the colormap.°
+Use this field to remove that restriction.
+`spawn_particles_on_break` is self explanatory while `disable_particles` will block the target from emitting existing particles. For example toch flame for torches.
+
 
 ## Particle Emission
 
