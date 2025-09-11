@@ -55,7 +55,6 @@ These are the valid top level keys you can use:
 * `colormap`
 * `offset_type`
 * `particle_emitters`
-* `destroy_particle_emitters`
 * `block_set_type`
 * `render_type`
 * `can_occlude`
@@ -347,6 +346,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`roll`|Particle roll|Particle Expression. Only works on custom particles|
 |`size`|Particle size|Particle Expression. Only works on custom particles|
 |`custom`|Particle custom|Particle Expression. Only works on custom particles|
+|`tick_source`| What spawns the particle | Can be `animate_tick` (default) or `block_broken`|
 |`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out [official MC wiki](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test) on Rule Tests|always true test|
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 |`spawn_location`| Where, on the block the particle will spawn| Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
