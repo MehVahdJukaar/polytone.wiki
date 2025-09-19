@@ -397,6 +397,16 @@ As an example to change `minecraft:sugar_cane` to have an offset on xz axis you 
 }
 ```
 
+Additionally to pre made values one can also add customvalues, altering _how much_ the block is offset in each axis.
+```json
+{
+   "offset_type": {
+     "max_y": 0.5,
+     "max_z": 0
+   }
+}
+```
+
 ## Render Type
 
 This feature is Fabric only as forge already has no need for it since you can change it very similarly inside your block models json files.
