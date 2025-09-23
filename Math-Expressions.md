@@ -196,7 +196,7 @@ Here's an example definition
 
 ```json
 {
-  "seec": 42,
+  "seed": 42,
   "octaves": [
     -5, 1, 2
   ]
