@@ -7,7 +7,7 @@ This feature allows you to edit the content of a creative tab. This inclues:
 - Changing icon
 - Adding search bar
 - Change background texture
-- Adding a new tab (WIP)
+- Adding a new tab
 - Hiding a tab entirely (WIP)
 
 ## Preliminary concepts
@@ -177,12 +177,8 @@ Polytone lets you register custom Creative Tabs via Resource Pack.
 **NOTE**: This section will only explain how to register them. To actually configure them properly you'll HAVE to also add a Creative Tab Modifier that actually adds items to them, otherwise they won't show up.
 It's recommended to also add a `name` field to their modifier to give them a proper display name.
 
-### Disclaimer
+#Disclaimer
 
-This feature is **EXPERIMENTAL** and will remain so until its proven that it does not have side effects.
-
-While I was not able to have any issues with it, the way this _on the fly_ registration works is quite sketchy as they game doesnt usually do that.
-While its unlikely that these issues could be manifested its still worth using this feature with care.
 One known side effect is the fact that tabs WON'T uen Un-Registered once you disable a pack that adds them and WILL require game reboot.
 
 Moreover if you have access to mods like KubeJs it is recommended to register your Creative Tabs there instead
