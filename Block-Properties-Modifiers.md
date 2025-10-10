@@ -276,7 +276,7 @@ The parameters this definition takes are:
 
 In this case we are definint a new BlockSetType just for our block.
 
-If you are feeling fancy and would like to not define a new BlockSetTypes each time, you can also define that `block_set_type` block in the `assets/[your pack namespace]/polytone/custom_block_set_types/[your block set type name].json` folder.
+If you are feeling fancy and would like to not define a new BlockSetTypes each time, you can also define that `block_set_type` block in the `assets/[your pack namespace]/polytone/custom_block_sets/[your block set type name].json` folder.
 The file you'll place there could be as follows:
 
 ```json
