@@ -56,7 +56,7 @@ Here are all the particle properties you can use to modify:
 
 ### Filtering
 
-Some particle types contain extra information when they are created. These include for example, terrain and item broke  particleswhich, along side the before mentioned parameters, are also passed a BlockState or Itemstack of the block/item they belong to.
+Some particle types contain extra information when they are created. These in vanilla are ONLY the terrain and item break particles, which, along side the before mentioned parameters, are also passed a BlockState or Itemstack of the block/item they belong to.
 
 Filtering allows you to create a modifier that only targets particles of a certain type which have been given a certain parameter.
 These include `BlockParticleOptions` (given a BlockState) and `ItemParticleOption` (given an ItemStack). In vanilla these two are just used for Block Break Particles and Item Break Particles
