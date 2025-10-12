@@ -75,7 +75,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 
 |Parameter | Description | Default value |
 |--|--|--|
-|`render_type`| Particle render type. Can be `opaque`, `translucent`, `invisible` or `additive_translucent` (1.21 only) | `opaque`| 
+|`render_type`| Particle render type. Can be `opaque`, `translucent`, `invisible` or `additive_translucent` | `opaque`| 
 |`model`| Allows specifying a 3d model for the particle | null | 
 |`offset`| Particle render offset |`"offset": [0, 0, 0]`| 
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`, `none`, `look_up`,`look_west`, `movement_aligned` or custom (explained below)|`look_at_xyz`|
