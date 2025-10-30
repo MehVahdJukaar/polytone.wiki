@@ -333,6 +333,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |----|-----|----|
 |`particle`|Id of the target Particle Type you want to spawn|String|
 |`chance`| Chance that this particle will be spawned|Block Expression|
+|`count`| How many paticles to spawn | Block Expression |
 |`x`|Particle x position, relative to spawn_location|Block Expression|
 |`y`|Particle y position, relative to spawn_location|Block Expression|
 |`z`|Particle z position, relative to spawn_location|Block Expression|
