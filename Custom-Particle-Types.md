@@ -83,7 +83,8 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`colormap`| Defines the colormap set to a particle, must be a polytone colormap, not optifine. Overrides color info defined above.| null |
 |`random_sprite`| When true the particle will pick a random sprite from its sprite set instead of cycling through them as it ages |
 |`has_physics`|Boolean value. Wether particle has physics or not. **If true particle will despawn when not moving**| `true` |
-|`limit`| Integer value. Particle group limit, how many paticles the game can spawn at most. In vanilal jsut spore blossom has this at 1000 |
+|`limit`| Integer value. Particle group limit, how many paticles the game can spawn at most. In vanilal jsut spore blossom has this at 1000 | none |
+|`tick_interval`| Integer value. Every how many ticks the particle tick logic should run. Advanced one, leave alone | 1 |
 |`kill_on_contact`|Boolean value. Wether particle will despawn when colliding with anything. Collision will only occur when it has physics| `false` |
 |`kill_when_still`|Boolean value. Wether particle will despawn when not moving. Will only occur when it has physics| `true` |
 |`liquid_affinity`| Where this particle can exist in liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
