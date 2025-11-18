@@ -50,6 +50,7 @@ Here are all the parameters that you can include in your modifier. All fields ar
 |`tabs_image`|Forge Only. Tabs background texture location|
 |`before_tabs`|Forge Only. A List of creative tab IDS that should come before this tab is added|
 |`after_tabs`|Forge Only. A List of creative tab IDS that should come after this tab position|
+|`create_new`|Registers a new tab with the ID of this modifier. Newer way of doing things, you dont need the csv with this. incompatible with `targets `and `removals`|
 
 Here's an example of how a basic modifier could look
 
@@ -185,7 +186,9 @@ Moreover if you have access to mods like KubeJs it is recommended to register yo
 
 ## Registering
 
-To add new creative tabs simply add a list of comma separated creative tab names in `assets/[your pack name]/polytone/creative_tabs.csv`
+To create new tabs there are 2 ways. The old way with a csv file and the new one using `create_new` in creative tabs modifiers themselves.
+Csv method:
+In older versions, to register tabs simply add a list of comma separated creative tab names in `assets/[your pack name]/polytone/creative_tabs.csv`
 Here's an example:
 
 ```csv
