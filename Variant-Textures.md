@@ -36,7 +36,7 @@ On and in case you have any mod that changes day time and does NOT change its va
 Remember thar you can turn on or off interpolation depending on your needs.
 
 
-## Biome Variant Textures
+## Block Model Biome Variant Textures
 
 Biome Variant Texture features allows users to define specific textures for a specific Block to have Variants based off the biome.
 
