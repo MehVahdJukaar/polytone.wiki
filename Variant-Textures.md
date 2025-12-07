@@ -42,9 +42,9 @@ Biome Variant Texture features allows users to define specific textures for a sp
 
 ### Disclaimer
 
-This section is considered **EXPERIMENTAL** and could cause issues / not work with other mods or even slow the game down. Use with care and provide feedback as needed please.
+This section is considered **DEPRECATED** and could cause issues / not work with other mods or even slow the game down. 
 
-As on now this feature only works on **FORGE**.
+This feature only works on **FORGE** 1.20 and wont be ported since there are other mods that can do this way better (like connected textures mods) and also because maintaining this is extremely painful since this stuff is always broken by rendering mods &  fabric itself.
 
 ## Json Format
 
