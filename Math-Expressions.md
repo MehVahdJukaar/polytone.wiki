@@ -117,6 +117,7 @@ These are variables that can be used in any expression
 |DISTANCE_SQUARED|
 |PLAYER_SPEED_SQUARED|
 |RENDER_DISTANCE|
+|SEASON|
 
 
 Here will be a list of function and variables specific to certain scopes:
