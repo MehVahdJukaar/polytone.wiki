@@ -33,7 +33,7 @@ You can now change the texture used by leash. Simply put any texture in `assets/
 ## Improved BlockState and Block Models
 
 Polytone allows to use `z` rotation in blockstate variants aswell as unrestricts their vaues to be any angle.
-The same is true for Block Models cubes which also can have any angle instead of just multiple of 22.5 degrees.
+The same is true for Block Models cubes which also can have any angle instead of just multiple of 22.5 degrees. They can also use the `x` `y` `z` rotation format instead of the axis one allowing for arbitrary rotations.
 
 Additionally, Polytone adds the ability to change the model offset in your `blockstate` model files. These only work for the `variants` type.
 
