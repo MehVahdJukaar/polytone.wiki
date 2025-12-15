@@ -185,10 +185,12 @@ The `special_offsets` currently only includes `player` (the survival inventory p
     "special_offsets": {  
       "player": {  
         "x_offset": 35,  
-        "y_offset": 0  
+        "y_offset": 0
        }  
     }
 ```
+
+Special offset values are `x_offset`, `y_offset`, `z_offset` and `scale`. Not all might be used in a particular setting
 
 ### Sprites
 Sprites are useful for appending further textures in inventories, they use "x", "y" and "z" to determine the position on screen.
