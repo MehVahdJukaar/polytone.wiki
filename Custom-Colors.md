@@ -20,7 +20,8 @@ dye.white.firework = 04343
 
 As you might nave noticed `.properties` and `.json` are 2 of the supported schema, with the Properties file being there for legacy reason as its more familiar to resource pack creator and its simplidify suits itself well for a string to color mapping system such as this one.
 
-You can however also use the more modern `.json` schema if you so prefer. Some features, speciically anything that has IDs, ONLY work with .json schema.
+That being said, when possible, you should however prefer using Json format as it's more powerul and cleaner.
+Some features, speciically anything that has IDs, ONLY work with .json schema.
 
 Here's an example of two files in the different schemas having equivalent semantics. For more info google both standards, they are nothing specific to MC.
 
