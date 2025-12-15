@@ -298,6 +298,19 @@ Changes the xp number on your xp bar. Uses `text.xpbar` like so
 }
 ```
 
+or like so:
+
+```json
+{ 
+  "text":{
+    "xpbar": {
+       "foreground": "0x00ff22",
+       "background": "-1"
+    }
+  }
+}
+```
+
 ## Xp Orb
 
 Changes the color of xp orbs entities.
