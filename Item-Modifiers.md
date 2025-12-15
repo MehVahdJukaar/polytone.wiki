@@ -41,7 +41,7 @@ Once you have your _Item Modifier_ json file you can add many attributes to it.
 |`colormap`| A `Colormap` to be used for item model tint. Needs a model with `tint_index`|
 |`bar_color`| A `Colormap` to be used for item durability bar color |
 |`rarity`| Rairty of the item. Can be `common`, `uncommon`, `rare`, `epic` |
-|`tooltips`| A list of `Components` to be added to tooltips|
+|`tooltips`| A list of `Components` or components with positions to be added to tooltips|
 |`removed_tooltips`| A list of Regex Strings that will be used to figure out which components to remove|
 |`custom_models`| A list of Custom Item Models. Check out the related wiki page for more info |
 
@@ -59,6 +59,14 @@ Here's an example:
       "italic": true,
       "color": "green",
       "text": "Some Text"
+    },
+    {
+      "position": 3,
+      "component": {
+         "bold": true,
+         "color": "red",
+         "text": "Some Other Text"
+       },
     }
   ],
   "remove_tooltips": [
