@@ -206,7 +206,8 @@ Sprites are useful for appending further textures in inventories, they use "x", 
       }  
     ]
 ```
-`z` determines the layer on which the texture is placed, ranging from -200 to 200. use -200 if items should appear on top of the custom sprite.  
+`z` (1.21.5 or less) determines the layer on which the texture is placed, ranging from -200 to 200. use -200 if items should appear on top of the custom sprite.  
+'depth' (1.21.8 +) depth positon in gui render stack. See the `Depth Target` section
 `width` and `height` determine the size of your sprite, it is recommended to use the actual size of your texture to get accurate pixel sizes.  
 
 The texture path is the same as in vanilla, pointing to a .png in your `assets/textures/gui/sprites` folder. 
@@ -247,7 +248,8 @@ These are used to target the buttons upper left corner, the coordinates are meas
 
 Very similar to sprites. They have the following fields:
 - `text`: a Component of text. AS such can contain stuff as styles, bold, and formatting
-- `x`, `y`, `z`: position on screen
+- `x`, `y`, `z`: position on screen. z is only on 1.21.5 or less
+- `depth` (1.21.8+) depth positon in gui render stack. See the `Depth Target` section
 - `centered`: if it shoul be rendered centered on the gievn coords
 - `color`: text color
 
@@ -264,6 +266,25 @@ Very similar to sprites. They have the following fields:
       "label_x_offset": -14,  
       "label_y_offset": 20  
 ```
+
+### Depth Target
+
+This section explains how to specify the `depth` value of Text String and Sprites of a Gui Modifier.
+This concept comes from 1.21.8+ due to the huge gui internal changes that the game went through. The game no longer renders GUIs in 3d and hence a z coordinate doesnt make sense anymore.
+Instead we have to define a `strata` and a `node`.
+Here is an example:
+
+```json
+{
+  "depth": {
+    "strata": 1,
+    "node": 0,
+    "add_above": true
+  }
+}
+```
+The way this works that the game creates a list of strata. each strata has a list of nodes. It's a double layered hierarchical system essentially.
+With a depth target you target a specific node in a strata and have the option to add your stuff right below it or above it
 
 ## Vanilla Menu Registry ID target list
 
