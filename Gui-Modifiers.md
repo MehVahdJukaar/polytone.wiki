@@ -283,7 +283,7 @@ Here is an example:
   }
 }
 ```
-The way this works that the game creates a list of strata. each strata has a list of nodes. It's a double layered hierarchical system essentially.
+The way this works that the game creates a list of strata. Each strata has a list of nodes. All these represent the render order. It's a double layered hierarchical system essentially.
 With a depth target you target a specific node in a strata and have the option to add your stuff right below it or above it
 
 ## Vanilla Menu Registry ID target list
