@@ -17,6 +17,30 @@ You should first be aware that there is a dedicated page on official **Minecraft
 Many of the information here will relay you as the info provided will not be exhaustive and more explanatory in nature.
 
 
+## Example, TLDR:
+
+Given this page is very dense of information, to show that this isnt rocket science, here's a quick example of how a Biome Modifier `attribute_modifier` field might look like:
+
+```json
+"attribute_modifiers": {
+    "minecraft:visual/water_fog_color": "#332211",
+    "minecraft:visual/water_fog_end_distance": "REMOVE",
+    "minecraft:visual/cloud_height": {
+      "argument": 2.0,
+      "modifier": "multiply"
+    },
+    "minecraft:visual/sky_color": "my_pack:swamp_sky_color",
+    "minecraft:visual/sun_angle": "rand() + 0.1"
+}
+
+This modifier will target a particular biome and set its water fog color to a specific value while removing the `water_fog_end_distance` modification that it was otherwise applying (i.e. Swamps).
+The cloud height level will also be multiplied by 2.
+For the sky color we are assigning not just a number (like we could have) but the value gotten from one of our own `Colormaps` (see Colormap section)
+Finally the `sun_angle` we are setting to a random value using a `Math Expression` (See Math Expresison Section)
+
+```
+
+
 ## Types
 
 As mentioned previously the system core idea is to allow customization of various ingame attributes. 
@@ -86,6 +110,9 @@ These vary from dimension to domension. Example: `minecraft:overworld`. Only cli
 - `minecraft:visual/sky_color`
 
 </details>
+
+
+
 
 ## Datapack Parallel
 As mentioned previously these attribute layers are normally defined in 3 places: `biome` .json, `dimension_type` .json and hardcoded in the game code.
