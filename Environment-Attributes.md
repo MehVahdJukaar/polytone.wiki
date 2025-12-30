@@ -28,5 +28,4 @@ While Polytone technically allows editing both, given the modification is client
 
 Each attribute also has a `AttributeType`, this is merely the data type of the attribute, for instance `boolean`, `rgb_color`, `background_music`...
 
-Here is a quick table showing the attributes you might want to be aware of. For a complete list refer to the Minecraft Wiki page linked above.
-
+For a complete list of each Environment Attribute please consult the [Official Wiki](https://minecraft.wiki/w/Environment_attribute) page linked above.
