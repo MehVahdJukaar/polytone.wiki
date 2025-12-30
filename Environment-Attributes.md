@@ -88,12 +88,16 @@ Since we'll move to modify vanilla layers soon, we first need to understand how 
 In particular given the application order of the layers mataters its important to understand it.
 
 The game layers are many bug can be simplified in the following _groups_, listed in application order. 
-Note the plural of `LAYERS` given we have 0 or 1 layer per `EnvironmentAttribute` per group.
+Note each group can contain between 0 or 1 layer for each`EnvironmentAttribute`.
 
-- `DIMENSION LAYER GROUP`
-- `BIOME LAYER GROUP`
-- `DIMENSION TIMELINE GROUP`
-- `WEATHER GROUP`
+| Name                     | Can Be Changed By        | Content                         |
+|--------------------------|--------------------------|----------------------------------|
+| DIMENSION LAYER GROUP    | Dimension Modifiers      | Base dimension attributes        |
+| BIOME LAYER GROUP        | Biome Modifiers          | Biome-changing attributes        |
+| DIMENSION TIMELINE GROUP | —                        | Dimension timeline data          |
+| WEATHER GROUP            | Dimension Modifiers      | Weather attributes               |
+| POST PROCESS GROUP       | Dimension Modifiers      | Empty (added by Polytone)        |
+
 
 Note that usually the `First` layer of each `AttributeType` will be a `SET` operation (basically setting its base value).
 For instance the dimension group might set `visual/cloud_height` at 128 and then the biome layer could modify that by adding 20 to it.
@@ -101,7 +105,7 @@ For instance the dimension group might set `visual/cloud_height` at 128 and then
 Following is a list of one example for each of the `EnvironmentAttributes` that are part of each group.
 
 <details>
-<summary>**Dimension Layer Group**</summary>
+<summary>Dimension Layer Group</summary>
 
 These vary from dimension to domension. Example: `minecraft:overworld`. Only client ones are shown.
 
@@ -115,7 +119,7 @@ These vary from dimension to domension. Example: `minecraft:overworld`. Only cli
 </details>
 
 <details>
-<summary>**Biome Layer Group**</summary>
+<summary>Biome Layer Group</summary>
 
 These vary from biome to domension. Example: `minecraft:forest`. Only client ones are shown.
 
@@ -124,7 +128,8 @@ These vary from biome to domension. Example: `minecraft:forest`. Only client one
 
 </details>
 
-<summary>**Dimension Timeline Group**</summary>
+<details>
+<summary>Dimension Timeline Group</summary>
 
 This one here is special and here we need to open a parenthesys.
 Timelines are basically like an animation, a set of keyframes. These are defined inside a `dimension_type` json.
@@ -143,6 +148,8 @@ The only thing we should know is that each timeline can control various attribut
 
 </details>
 
+<details>
+<summary>Weather Group</summary>
 
 ## Datapack Parallel
 As mentioned previously these attribute layers are normally defined in 3 places: `biome` .json, `dimension_type` .json and hardcoded in the game code.
