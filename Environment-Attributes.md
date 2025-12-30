@@ -75,7 +75,9 @@ Following is a list of one example for each of the `EnvironmentAttributes` that 
 
 <details>
 <summary>Dimension Layer Group</summary>
+
 These vary from dimension to domension. Example: `minecraft:overworld`. Only client ones are shown.
+
 - `minecraft:audio/ambient_sounds`
 - `minecraft:audio/background_music`
 - `minecraft:visual/cloud_color`
