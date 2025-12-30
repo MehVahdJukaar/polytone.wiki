@@ -302,7 +302,7 @@ Their value can be one of two:
 
 Here is a simple example where we multiply fog color by two and set sun angle to 0.
 
-```
+```json
 {
   "minecraft:visual/fog_color": {
     "argument": 0.2,
@@ -340,13 +340,84 @@ Moreover some operations only make sense with certain `AttributeType`s
 
 For the most part the syntax will be VERY similar to the one explained above thats visible in Vanilla fiels with the following 3 additions
 - An Attribute Layer can have the value of `REMOVED`. If it does Polytone will remove the attribute layer that could be present.
-- Layers that modify `EnvironmentAttribute`s of the `AttributeType` of `float` or `rgb_color` or `argb_color` will be able to use not only a number but also a `Math Expression`, allowing for very rich and contextual customization options.
-- Layers that modify 
+- Layers that modify an  `EnvironmentAttribute`s of the `AttributeType` of `float` or `rgb_color` or `argb_color` will be able to use not only a number but also a `Math Expression` as `argument`, allowing for very rich and contextual customization options.
+- Layers that modify an  `EnvironmentAttribute`s of the `AttributeType` of `rgb_color` or `argb_color` can use a Colormap as their `argument` or value.
+
+Example:
+
+```json
+{
+  "minecraft:visual/sun_angle": {
+    "argument": "0.2 * RAIN",
+    "modifier": "override"
+  },
+  "minecraft:visual/cloud_height": "0.2 * RAIN",
+  "minecraft:visual/fog_color": "my_pack:fog_colormap"
+  "minecraft:visual/sky_color": {
+    "argument": "my_pack:sky_colormap",
+    "modifier": "ADD"
+  },
+}
+
+```
+
+Note here that since we used the `override` modifier types, the first 2 attribute values are essentially equal.
 
 ### In Biome Modifiers
 
 This is the simplest of the two. the field content will be a simple map of attribute key to its valyes, _just like_ the vanilla examples shown above.
-The only exception is te extended
+We have already covered all there is to know here, an example could be very well the example from right above inside the `attribute_modifiers` field but here's one anyways:
+
+```json
+{
+"attributes_modifiers": {
+   "minecraft:visual/sky_color": 0
+ }
+}
+```
+
+### In Dimension Modifiers
+
+Tese are a bit more complicated but nothing crazy. 
+
+The main difference is that here we can target `more than 1 Group` at the same time.
+Inside `attributes_modifiers` we'll then find the fields:
+
+- `base`: targeting the base dimension Group
+- `rain`: targeting the rain weather Group
+- `thunder`: targeting the thunder weather Group
+- `post_process`: a final Group added by Polytone that will be applied after all the others. Here removals dont make sense.
+
+
+Here's an example
+
+```json
+{
+  "attributes_modifiers": {
+    "base": {
+      "minecraft:visual/sun_angle": 0
+    },
+    "rain": {
+      "minecraft:visual/sun_angle": {
+      "argument": "0.2 * TIME",
+      "modifier": "ADD"
+    },
+    "post_process": {
+      "minecraft:visual/sky_color": -1
+    }
+  }
+}
+```
+
+You can also omit the inner keys and just use the `same` syntax as Biome Modifiers. In that case the modifications will be applied to the `base` Group.
+
+```json
+{
+"attributes_modifiers": {
+   "minecraft:visual/sky_color": -1
+ }
+}
+```
 
 ## Timelines Modifications
 
