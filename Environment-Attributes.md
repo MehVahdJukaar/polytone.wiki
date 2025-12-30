@@ -1,6 +1,6 @@
 # Environment Attributes
 
-Environment attributes are a very powerful Vanilla Minecraft concept added in 1.21.11 which allow to customize many of the game parameters (called `EnvironmentAttribute`) through a standardized an unified system.
+Environment attributes are a very powerful Vanilla Minecraft concept added in 1.21.11 which allow to customize many of the game parameters (called `EnvironmentAttribute`) through a standardized an unified and modular system that automatically supports both Spacial and Temporal Lerp of its attributes.
 
 Polytone makes uses of this system to allow arbitrary client-sided customization of the game `EnvironmentAttribute`s through designated fields in `BiomeModifiers` and `DimensionModifiers`.
 
@@ -101,7 +101,7 @@ For instance the dimension group might set `visual/cloud_height` at 128 and then
 Following is a list of one example for each of the `EnvironmentAttributes` that are part of each group.
 
 <details>
-<summary>Dimension Layer Group</summary>
+<summary>**Dimension Layer Group**</summary>
 
 These vary from dimension to domension. Example: `minecraft:overworld`. Only client ones are shown.
 
@@ -114,7 +114,34 @@ These vary from dimension to domension. Example: `minecraft:overworld`. Only cli
 
 </details>
 
+<details>
+<summary>**Biome Layer Group**</summary>
 
+These vary from biome to domension. Example: `minecraft:forest`. Only client ones are shown.
+
+- `minecraft:audio/background_music`
+- `minecraft:visual/sky_color`
+
+</details>
+
+<summary>**Dimension Timeline Group**</summary>
+
+This one here is special and here we need to open a parenthesys.
+Timelines are basically like an animation, a set of keyframes. These are defined inside a `dimension_type` json.
+It's not important to know how they work since Polytone does NOT allow to edit them (yet) as we have other ways to achieve similar things like Expressions.
+The only thing we should know is that each timeline can control various attributes, for instance the sun_angle or `sunset_color`, following intricate time driven patterns.
+
+- `minecraft:audio/firefly_bush_sounds`
+- `minecraft:visual/cloud_color`
+- `minecraft:visual/fog_color`
+- `minecraft:visual/cloud_color`
+- `minecraft:visual/moon_angle`
+- `minecraft:visual/sky_color`
+- `minecraft:visual/sky_light_color`
+- `minecraft:visual/sky_light_factor`
+- `minecraft:visual/star_angle`
+
+</details>
 
 
 ## Datapack Parallel
@@ -185,3 +212,9 @@ And here is what a Biome one looks like, in this case `minecraft:swamp`
 This syntax is very similar to what polytone will require you to use when, precisely, targeting these very files.
 
 
+## Attribute Modifications
+
+## Timelines Modifications
+
+The before mentioned `Timelines` can be found and viewed in the `timeline` data folder. I won't paste one here since they can be very big and are not really relevant to what we are doing.
+Timenline modification has not yet been added as one can also do this stuff through Polytone Math Expressions by adding a Layer to your desired attribute in the `post_process` group in `Dimension Modifiers`
