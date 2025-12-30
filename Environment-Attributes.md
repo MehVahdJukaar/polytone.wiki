@@ -29,3 +29,127 @@ While Polytone technically allows editing both, given the modification is client
 Each attribute also has a `AttributeType`, this is merely the data type of the attribute, for instance `boolean`, `rgb_color`, `background_music`...
 
 For a complete list of each Environment Attribute please consult the [Official Wiki](https://minecraft.wiki/w/Environment_attribute) page linked above.
+
+## Layers
+
+This is the core concept to understand. 
+
+Each attribute is not simply set with a static value, the system is built to allow an arbitrary amount of `Layers` per each `EnvironmentAttribute`.
+
+Each layer can do one of 2 things:
+- **Set** the value of the `EnvironmentAttribute`
+- **Modify** the previously assigned value of the `EnvironmentAttribute`
+
+In its most simple form you can think of a layer as an arithmetic operation on the attribute value.
+
+Lets make this clear with an ficticious example where for simplicity we'll take the attribute `visual/cloud_height` that we'll call `X` for brevity.
+
+- Layer 1: `X = 130`
+- Layer 2: `X = X + 20`
+- Layer 3: `X = X * 2`
+
+In this example the final value of `X` will thus be `(128+20)*2 = 300`
+
+### Layers Modularity
+
+You might be wondering _What are layers for?_, since we could have achieved the same result with 1 layer `X = 300`. 
+Well here's where the system shines, each layer can be applied _conditionally_, for instance we could have layer 2 just be on when in a _Taiga_ biome and layer 3 be on when it rains.
+
+### Vanilla Layer Ordering
+
+Since we'll move to modify vanilla layers soon, we first need to understand how these look like.
+In particular given the application order of the layers mataters its important to understand it.
+
+The game layers are many bug can be simplified in the following _groups_, listed in application order. 
+Note the plural of `LAYERS` given we have 0 or 1 layer per `EnvironmentAttribute` per group.
+
+- `DIMENSION LAYER GROUP`
+- `BIOME LAYER GROUP`
+- `DIMENSION TIMELINE GROUP`
+- `WEATHER GROUP`
+
+Note that usually the `First` layer of each `AttributeType` will be a `SET` operation (basically setting its base value).
+For instance the dimension group might set `visual/cloud_height` at 128 and then the biome layer could modify that by adding 20 to it.
+
+Following is a list of one example for each of the `EnvironmentAttributes` that are part of each group.
+
+<details>
+<summary>Dimension Layer Group</summary>
+These vary from dimension to domension. Example: `minecraft:overworld`. Only client ones are shown.
+- `minecraft:audio/ambient_sounds`
+- `minecraft:audio/background_music`
+- `minecraft:visual/cloud_color`
+- `minecraft:visual/cloud_height`
+- `minecraft:visual/fog_color`
+- `minecraft:visual/sky_color`
+
+</details>
+
+## Datapack Parallel
+As mentioned previously these attribute layers are normally defined in 3 places: `biome` .json, `dimension_type` .json and hardcoded in the game code.
+
+As such if you want to see exactly what is being modified by those (for instance if you want to override or remove a layer) you can consult those 2 json files. As for the code ones a brief non exaustive list will be provided down below.
+
+Here is an example of the exact values that these have in the Dimension`minecraft:overworld` (as you can see under the `attribute` field.
+
+```json
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:audio/background_music": {
+      "creative": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.creative"
+      },
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.game"
+      }
+    },
+    "minecraft:gameplay/bed_rule": {
+      "can_set_spawn": "always",
+      "can_sleep": "when_dark",
+      "error_message": {
+        "translate": "block.minecraft.bed.no_sleep"
+      }
+    },
+    "minecraft:gameplay/nether_portal_spawns_piglin": true,
+    "minecraft:gameplay/respawn_anchor_works": false,
+    "minecraft:visual/cloud_color": "#ccffffff",
+    "minecraft:visual/cloud_height": 192.33,
+    "minecraft:visual/fog_color": "#c0d8ff",
+    "minecraft:visual/sky_color": "#78a7ff"
+  }
+```
+
+And here is what a Biome one looks like, in this case `minecraft:swamp`
+
+```json
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.swamp"
+      }
+    },
+    "minecraft:gameplay/increased_fire_burnout": true,
+    "minecraft:visual/sky_color": "#78a7ff",
+    "minecraft:visual/water_fog_color": "#232317",
+    "minecraft:visual/water_fog_end_distance": {
+      "argument": 0.85,
+      "modifier": "multiply"
+    }
+  }
+```
+This syntax is very similar to what polytone will require you to use when, precisely, targeting these very files.
+
+
