@@ -4,11 +4,16 @@ Environment attributes are a very powerful Vanilla Minecraft concept added in 1.
 
 Polytone makes uses of this system to allow arbitrary client-sided customization of the game `EnvironmentAttribute`s through designated fields in `BiomeModifiers` and `DimensionModifiers`.
 
-This system is quite intricate but understanding it will allow you to unlock a lot of customization option for your resource pack so bare with me.
-Some example are allowing customization of: **fog**, **cloud height**, **sun angle**, 
+This system is very intricate but understanding it will allow you to unlock a lot of customization option for your resource pack so bare with me.
+Some example are allowing customization of:
+- fog
+- sun angle
+- cloud height
+- sunset color 
 
 
-**Before we stard** you should first be aware that there is a dedicated page on official Minecraft WIki [HERE](https://minecraft.wiki/w/Environment_attribute). 
+**BEFORE WE START**
+You should first be aware that there is a dedicated page on official **Minecraft WIki** [HERE](https://minecraft.wiki/w/Environment_attribute). 
 Many of the information here will relay you as the info provided will not be exhaustive and more explanatory in nature.
 
 
