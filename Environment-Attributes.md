@@ -19,8 +19,11 @@ Many of the information here will relay you as the info provided will not be exh
 
 ## Types
 
-As mentioned previously the system core idea is to allow customization of various ingame attributes. These are called `EnvironmentAttribute`s.
+As mentioned previously the system core idea is to allow customization of various ingame attributes. 
+These are called `EnvironmentAttribute`s.
+
 Each attribute can represent a parameter the game uses and can be purely visual, like `visual/moon_angle` or have a gameplay function, like `gameplay/water_evaporates`.
+
 While Polytone technically allows editing both, given the modification is client side (as opposed to what one can do by editing the `Biome` or `Dimension` .jsons definitions directly), it only makes sense to alter the client side ones.
 
 Each attribute also has a `AttributeType`, this is merely the data type of the attribute, for instance `boolean`, `rgb_color`, `background_music`...
