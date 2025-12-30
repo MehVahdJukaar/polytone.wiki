@@ -336,7 +336,7 @@ Moreover some operations only make sense with certain `AttributeType`s
 
 </details>
 
-### Syntax
+### Polytone Syntax
 
 For the most part the syntax will be VERY similar to the one explained above thats visible in Vanilla fiels with the following 3 additions
 - An Attribute Layer can have the value of `REMOVED`. If it does Polytone will remove the attribute layer that could be present.
@@ -362,6 +362,8 @@ Example:
 ```
 
 Note here that since we used the `override` modifier types, the first 2 attribute values are essentially equal.
+
+You might have also noticed that expressions can do all that those `modifier` operations do but as a single line. For instance addition. To gain access to the previous value of the attribute you can use the variable "THIS". I.e.: `THIS + 3` would be equilvanet to an `ADD` modifier operation with argument `3`. (WIP, `THIS` is not implemented yet)
 
 ### In Biome Modifiers
 
