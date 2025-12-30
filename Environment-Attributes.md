@@ -32,13 +32,16 @@ Given this page is very dense of information, to show that this isnt rocket scie
     "minecraft:visual/sky_color": "my_pack:swamp_sky_color",
     "minecraft:visual/sun_angle": "rand() + 0.1"
 }
-
-This modifier will target a particular biome and set its water fog color to a specific value while removing the `water_fog_end_distance` modification that it was otherwise applying (i.e. Swamps).
-The cloud height level will also be multiplied by 2.
-For the sky color we are assigning not just a number (like we could have) but the value gotten from one of our own `Colormaps` (see Colormap section)
-Finally the `sun_angle` we are setting to a random value using a `Math Expression` (See Math Expresison Section)
-
 ```
+
+This modifier will target a particular biome and do the following:
+
+- set its water fog color to a specific value
+- remove the `water_fog_end_distance` attribute modification that it was otherwise applying (i.e. Swamps).
+- multiply the cloud height level by 2.
+- Assign the value gotten from our own colormap `my_pack:swamp_sky_color` to the sky_color at that position (See Colormaps Section)
+- Setting to a random value to `sun_angle` using a `Math Expression` (See Math Expresison Section)
+
 
 
 ## Types
