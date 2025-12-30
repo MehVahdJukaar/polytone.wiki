@@ -151,6 +151,19 @@ The only thing we should know is that each timeline can control various attribut
 <details>
 <summary>Weather Group</summary>
 
+There are 2 groups for Weather. One is `THUNDER` and one is `RAIN`. The game automatically applies only the relevant one when it rains or thunder or none at all if it doesnt rain.
+
+- `minecraft:visual/sunrise_sunset_color`
+- `minecraft:visual/fog_color`
+- `minecraft:visual/star_brightness`
+- `minecraft:gameplay/sky_light_level`
+- `minecraft:visual/cloud_color`
+- `minecraft:visual/sky_light_factor`
+- `minecraft:visual/sky_light_color`
+- `minecraft:visual/sky_color`
+
+</details>
+
 ## Datapack Parallel
 As mentioned previously these attribute layers are normally defined in 3 places: `biome` .json, `dimension_type` .json and hardcoded in the game code.
 
@@ -216,10 +229,124 @@ And here is what a Biome one looks like, in this case `minecraft:swamp`
     }
   }
 ```
+
+Finally here is what the hardcoded Weather Rain group would look like if it was editable in json.
+
+```json
+{
+  "minecraft:visual/sunrise_sunset_color": {
+    "argument": -12632244,
+    "modifier": "multiply"
+  },
+  "minecraft:visual/fog_color": {
+    "argument": "#3f3f4c",
+    "modifier": "multiply"
+  },
+  "minecraft:visual/star_brightness": 0.0,
+  "minecraft:gameplay/sky_light_level": {
+    "argument": {
+      "value": 4.0,
+      "alpha": 0.52734375
+    },
+    "modifier": "alpha_blend"
+  },
+  "minecraft:visual/cloud_color": {
+    "argument": {
+      "brightness": 0.095,
+      "factor": 0.94
+    },
+    "modifier": "blend_to_gray"
+  },
+  "minecraft:visual/sky_light_factor": {
+    "argument": {
+      "value": 0.24,
+      "alpha": 0.52734375
+    },
+    "modifier": "alpha_blend"
+  },
+  "minecraft:visual/sky_light_color": {
+    "argument": "#867a7aff",
+    "modifier": "alpha_blend"
+  },
+  "minecraft:gameplay/bees_stay_in_hive": true,
+  "minecraft:visual/sky_color": {
+    "argument": {
+      "brightness": 0.24,
+      "factor": 0.94
+    },
+    "modifier": "blend_to_gray"
+  }
+}
+
+```
+
 This syntax is very similar to what polytone will require you to use when, precisely, targeting these very files.
 
 
 ## Attribute Modifications
+
+Well you made it!
+
+Here is where we'll actually see how to modify all this stuff described above.
+
+We have 2 places to do so, `BiomeModifiers` and `DimensionModifiers`'s `attributes_modifiers` field.
+
+### Vanilla Syntax
+
+First lets explain how vanilla Attribute Layers syntax works. (More info on MC WIKI linked above)
+Inside an `attributes` or `attributes_modifiers` field you'll see a map whose keys are the `EnvironmentAttribute`s IDs.
+
+Their value can be one of two:
+- A static value (simple SET operation)
+- A `Modifier` object. Each `Modifier` has a `argument` and a `modifier` field (MODIFY operation)
+
+Here is a simple example where we multiply fog color by two and set sun angle to 0.
+
+```
+{
+  "minecraft:visual/fog_color": {
+    "argument": 0.2,
+    "modifier": "multiply"
+  },
+  "minecraft:visual/sun_angle": 0
+}
+```
+There are many `modifier` values that can be used, each representing a different Math operation to merge `argument` and input (previos value).
+Below is a list of all their allowed values. 
+Note that the argument value object type could change based off the operation so refer to the vanilla files for more examples.
+Moreover some operations only make sense with certain `AttributeType`s
+
+<details>
+<summary>Allowed Operation values for modifier field</summary>
+
+- `override`
+- `alpha_blend`
+- `add`
+- `subtract`
+- `multiply`
+- `blend_to_gray`
+- `minimum`
+- `maximum`
+- `and`
+- `nand`
+- `or`
+- `nor`
+- `xor`
+- `xnor`
+
+</details>
+
+### Syntax
+
+For the most part the syntax will be VERY similar to the one explained above thats visible in Vanilla fiels with the following 3 additions
+- An Attribute Layer can have the value of `REMOVED`. If it does Polytone will remove the attribute layer that could be present.
+- Layers that modify `EnvironmentAttribute`s of the `AttributeType` of `float` or `rgb_color` or `argb_color` will be able to use not only a number but also a `Math Expression`, allowing for very rich and contextual customization options.
+- Layers that modify 
+
+### In Biome Modifiers
+
+This is the simplest of the two. the field content will be a simple map of attribute key to its valyes, _just like_ the vanilla examples shown above.
+The only exception is te extended
 
 ## Timelines Modifications
 
