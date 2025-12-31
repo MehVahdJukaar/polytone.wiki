@@ -22,7 +22,7 @@ Many of the information here will relay you as the info provided will not be exh
 Given this page is very dense of information, to show that this isnt rocket science, here's a quick example of how a Biome Modifier `attribute_modifier` field might look like:
 
 ```json
-"attribute_modifiers": {
+"attributes_modifiers": {
     "minecraft:visual/water_fog_color": "#332211",
     "minecraft:visual/water_fog_end_distance": "REMOVE",
     "minecraft:visual/cloud_height": {
