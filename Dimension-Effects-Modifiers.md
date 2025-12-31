@@ -32,9 +32,11 @@ Then you can add the `targets` field to the json containing a list of valid Dime
 
 Here's a list of all the json file attributes and their function
 
-| attribute name | explanation |
+### 1.21.5 and before
+
+| attribute name |  explanation |
 |-------|---------|
-|`fog_colormap`| A Colormap that determines the fog color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
+|`fog_colormap`|  A Colormap that determines the fog color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
 |`sky_colormap`| A Colormap that determines the sky color of the Dimension. Will override ALL biome specific colors in that dimension, even ones changed with Biome Effects|
 |`sunset_colormap`| A Colormap that determines the sunset color of the Dimension|
 |`cloud_level`| Cloud Y level. Can be a number or an expression|
@@ -44,7 +46,7 @@ Here's a list of all the json file attributes and their function
 |`constant_ambient_light`| Makes lightmap brighter. Used in The End|
 |`no_weather_fog_darken`| Makes fog color not get darkened during rain and thunder|
 |`no_weather_sky_darken`| Makes sky color not get darkened during rain and thunder|
-|`targets`| `default` | A list of ids or tag of dimensions to target used for explicit targeting. If empty it will go by the file name. Can also contain an entire _Dimension Type_ Json instead and will match all dimensions that have those poperties. Check the minecraft wiki for more info on dimension types jsons |
+|`targets` | A list of ids or tag of dimensions to target used for explicit targeting. If empty it will go by the file name. Can also contain an entire _Dimension Type_ Json instead and will match all dimensions that have those poperties. Check the minecraft wiki for more info on dimension types jsons |
 
 Here is an example of how the `.json` could look.
 
@@ -67,7 +69,20 @@ Example of a "dimension template" explicit targeting type, will target all dimen
 }
 ```
 
+### 1.21.11 and above
+
+| attribute name |  explanation |
+|-------|---------|
+|`attributes_modifiers `| Attribute Modifiers. Allows to customize most so many game parameters. Read about them on their wiki page|
+|`skybox `| Can be `none`, `end` or `overworld` |
+| `cardinal_light `| How light is applied onto blocks. Can be `default` or `nether` |
+| `ambient_light` | Amount of ambient light in the dimension |
+| `has_skylight` |If it has skylight like the end |
+| `lightmap` | Unused (WIP)|
+|`targets` | A list of ids or tag of dimensions to target used for explicit targeting. If empty it will go by the file name. Can also contain an entire _Dimension Type_ Json instead and will match all dimensions that have those poperties. Check the minecraft wiki for more info on dimension types jsons |
 ## Colormaps
+
+(<=1.21.5)
 
 When adding Sky, Fog or Sunset Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
 
@@ -79,6 +94,8 @@ Its name will have to be `[json_name]_sky.png` and or `[json_name]_fog.png` and 
 When just adding one of the three, adding a single texture called `[json_name].png` will aslo work.
 
 ### Sunset Colormaps
+
+(<=1.21.5)
 
 Being a little diffeernt than the rest, here's a section talking about the Sunset Colormap specifically.
 
@@ -103,3 +120,12 @@ Texture has is 10 pixel wide justbecause its easier to see. you can make any dim
 
 ![sunrise_colors](https://github.com/user-attachments/assets/8a23563e-d5ef-4090-8deb-8ec7e1cd67eb)
 
+
+## Attributes Modifiers
+(1.21.11+)
+
+Environment Attribute modifiers are a very powerful concept explained in detail in the [Environment Attributes](https://github.com/MehVahdJukaar/polytone/wiki/Environment-Attributes) Wiki page.
+
+These will allow you to edit a miriad of game parameters like fog, sun, stars, sky, cloud and much more in a modular and per biome fashion.
+
+To do so you'll have to follow the instructions on the before mentioned page and add it to the `attributes_modifiers` field in your Dimension Modifier json. 
