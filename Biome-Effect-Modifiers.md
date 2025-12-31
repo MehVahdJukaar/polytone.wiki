@@ -71,6 +71,8 @@ For redundancy here is an image showing the revelant section on Misode website a
 
 ## Fog Shape
 
+(1.21.5 or less)
+
 Additionall thise json element can contain 2 more fields that can control the shape of fog in a particular biome.These are:
 
 `fog_fade` and `fog_radius`
@@ -99,6 +101,14 @@ In this example fog end will decrease when weather is rainy
   "fog_radius": "1 - RAIN"
 }
 ```
+
+## Attributes Modifiers
+
+Environment Attribute modifiers are a very powerful concept explained in detail in the [Environment Attributes](https://github.com/MehVahdJukaar/polytone/wiki/Environment-Attributes) Wiki page.
+
+These will allow you to edit a miriad of game parameters like fog, sun, stars, sky, cloud and much more in a modular and per biome fashion.
+
+To do so you'll have to follow the instructions on the before mentioned page and add it to the `attributes_modifiers` field in your Biome Modifier json. 
 
 
 
