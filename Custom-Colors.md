@@ -328,3 +328,7 @@ The content here will actually be an Expression that can use the `TIME` and `POS
   }
 }
 ```
+
+## Environment
+
+Just contains `environment.flash` which sets the lightinig flash color. 1.21.11 only
