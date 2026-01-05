@@ -95,7 +95,7 @@ Note each group can contain between 0 or 1 layer for each`EnvironmentAttribute`.
 | DIMENSION LAYER GROUP    | Dimension Modifiers      | Base dimension attributes        |
 | BIOME LAYER GROUP        | Biome Modifiers          | Biome-changing attributes        |
 | DIMENSION TIMELINE GROUP | —                        | Dimension timeline data          |
-| WEATHER GROUP            | Dimension Modifiers      | Weather attributes               |
+| WEATHER GROUP            | Dimension Modifiers      | Weather attributes. Can either be`rain` or`thunder`               |
 | POST PROCESS GROUP       | Dimension Modifiers      | Empty (added by Polytone)        |
 
 
