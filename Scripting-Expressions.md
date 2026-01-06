@@ -11,6 +11,34 @@ Scripting Expressions are a 1.21.11+ concept (for now) which replace the old Mat
 This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Java scripting library which allows to create expressive scripting-like curly braced styled expressions. These will have a syntax very similar to other curly brackets scripting languages such as JavaScript and allow you to have things such as dynamic method invocations, local variable declarations, if statements and multiple line statements.
 
 
+### Positional Object
+
+This one is not found on its own and is shared between Player Object, Particle Object, Camera Object and more.
+Its simply reported here for brevity not to duplicate its content into each of those sections below.
+The section itself contains a lot of functions that query the world for attributes that are relevant at a particular block position.
+
+| Method                        | Return Type | Description / Notes |
+|-------------------------------|------------|-------------------|
+| block()                        | String     | Registered name of the block at the cached position |
+| blockState()                   | String     | Full string representation of the block state |
+| blockStateValue(input: Object) | String - number      | Value of a specific block state property |
+| biome()                        | String     | Name of the biome at the cached position |
+| biomeIndex()                    | float      | Legacy biome mapper |
+| biomeIndex(biomeMapper: String)| float      | Biome index using a specific mapper |
+| temperature()                   | double     | Climate temperature of the biome |
+| downfall()                      | double     | Climate rainfall of the biome |
+| skyLight()                       | int        | Sky light level at the block position |
+| blockLight()                     | int        | Block light level at the block position |
+| canSeeSky()                      | boolean    | True if the position can see the sky |
+| hasEntitiesWithin()              | boolean    | True if any entities intersect the object's bounds |
+| hasBlockTag(tag: String)         | boolean    | True if the block matches the given tag |
+| hasAirAt()                          | boolean    | True if the position is air |
+| hasFluid()                        | boolean    | True if the positon contains fluid |
+| fluid()                           | String | Name of the fluid at the current position |
+| hasBlockEntity()                  | boolean    | True if the position has a block entity |
+| blockEntity()                     | String     | Name of the block entity, or "null" |
+| environmentAttribute(attributeName: String) | String - number| Value of a named environment attribute |
+
 ### Player Object
 
 Called `player` or shorthand `p`. Here is its complete API.
