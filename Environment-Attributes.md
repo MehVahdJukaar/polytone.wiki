@@ -11,6 +11,9 @@ Some example are allowing customization of:
 - cloud height
 - sunset color 
 
+The strenght of the system is its MODULARITY, allowing different effect to be applied one ontop of the other.
+As a concrete example, imagine you have a certain dimension and a biome. You want the `base` sky color to be defined by the biome, then make it `get more blue` in your particular dimension only and then `make it get darker` when it rains ontop of that. All those effects will stack one after the other and blend automatically.
+
 
 **BEFORE WE START**
 You should first be aware that there is a dedicated page on official **Minecraft WIki** [HERE](https://minecraft.wiki/w/Environment_attribute). 
@@ -378,6 +381,8 @@ We have already covered all there is to know here, an example could be very well
  }
 }
 ```
+
+Similar to dimension modifiers biome modifiers can also optionally have a `post_process` group. The normal attributs would then be stored in the `base` field. This will allow you to have easy biome-varying parameters without needing to use colormaps or complex expressions that will be able to override attributes defined in later grups like `Weather` or `Timelines` (i.e. sunset color)
 
 ### In Dimension Modifiers
 
