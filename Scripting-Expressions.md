@@ -24,8 +24,8 @@ Expression scripting exposes a number of context object, each varying depending 
 Each object can be accessed with the `.` operator to invoke one of its functions.
 Here is an example invoking the `getArmor` function on the `player` context object and returns 1 if the helmet is iron helmet.
 
-```
-"player.getArmor('head') == 'minecraft:iron_helmet' ? 1 : 0"
+```JavaScript
+player.getArmor('head') == 'minecraft:iron_helmet' ? 1 : 0
 ```
 
 Each function can either be called with its name (with or without brachets if it has no arguments) or with its getter.
