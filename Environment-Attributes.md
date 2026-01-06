@@ -12,7 +12,7 @@ Some example are allowing customization of:
 - sunset color 
 
 The strenght of the system is its MODULARITY, allowing different effect to be applied one ontop of the other.
-As a concrete example, imagine you have a certain dimension and a biome. You want the `base` sky color to be defined by the biome, then make it `get more blue` in your particular dimension only and then `make it get darker` when it rains ontop of that. All those effects will stack one after the other and blend automatically.
+As a concrete example, imagine you have a certain dimension and a biome. You want the _base_ sky color to be defined by the biome, then make it _get more blue_ in your particular dimension only and then _make it get darker_ when it rains ontop of that. All those effects will stack one after the other and blend automatically.
 
 
 **BEFORE WE START**
@@ -431,3 +431,5 @@ You can also omit the inner keys and just use the `same` syntax as Biome Modifie
 
 The before mentioned `Timelines` can be found and viewed in the `timeline` data folder. I won't paste one here since they can be very big and are not really relevant to what we are doing.
 Timenline modification has not yet been added as one can also do this stuff through Polytone Math Expressions by adding a Layer to your desired attribute in the `post_process` group in `Dimension Modifiers`
+
+Timelines define many time varying values like `visual/sunrise_sunset_color` or `visual/star_brightness`. If you tried to change these with no avail in biome or dimension base group you now know why. Timeline group is applied later on! Use one of the post process groups.
