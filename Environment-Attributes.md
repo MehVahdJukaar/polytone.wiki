@@ -96,7 +96,8 @@ Note each group can contain between 0 or 1 layer for each`EnvironmentAttribute`.
 | BIOME LAYER GROUP        | Biome Modifiers          | Biome-changing attributes        |
 | DIMENSION TIMELINE GROUP | —                        | Dimension timeline data          |
 | WEATHER GROUP            | Dimension Modifiers      | Weather attributes. Can either be`rain` or`thunder`               |
-| POST PROCESS GROUP       | Dimension Modifiers      | Empty (added by Polytone)        |
+| BIOME POST PROCESS GROUP       | Biome Modifiers      | Empty (added by Polytone)        |
+| DIMENSION POST PROCESS GROUP       | Dimension Modifiers      | Empty (added by Polytone)        |
 
 
 Note that usually the `First` layer of each `AttributeType` will be a `SET` operation (basically setting its base value).
