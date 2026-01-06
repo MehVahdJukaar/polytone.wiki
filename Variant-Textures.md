@@ -13,6 +13,7 @@ To activate it all you need to do is adding the `mode` parameter to yout animate
 |`game_time`|gametime. By default does not loop back|
 |`weather`|Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back|
 |`screen_time`|Time that player has been in a particular screen in ticks. Doesn't loop back|
+|_Expression_ | An generic _Expression_. Take a look at the dedicated wiki page. 1.21.11+|
 
 Here's an example:
 
