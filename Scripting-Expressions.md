@@ -263,3 +263,10 @@ These dont need a context and can be called directly. Also listed are some const
 | alpha(color: double)      | double     | Alpha component of ARGB color (0–1) |
 | color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
 
+
+
+### Disclaimer
+
+All credits to MVEL library which powers this system.
+
+If you need more functions addded to the API contact me.
