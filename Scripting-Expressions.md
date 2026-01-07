@@ -17,27 +17,37 @@ Here is an example that uses the expression system to do something complex:
 ```JavaScript
 {
  "some_expression_in_modifiers": "
-    var healthPercent = player.health() / player.maxHealth();
-    var speed = player.speed();
 
-    var danger = 0;
+    var t = global.getTime();
 
-    if (healthPercent < 0.5) {
-        danger += 3;
+    var r = 0.5;
+    var g = 0.5;
+    var b = 0.5;
+
+    if (player.speed() > 0.3) {
+        r = 1.0;
+    } else if (player.speed > 0.1) {
+        r = 0.7;
     }
 
-    if (speed > 0.2) {
-        danger += 2;
+    if (object.canSeeSky()) { 
+        g = clamp(object.skyLight / 15, 0, 1);
+    } else {
+        g = 0.2;
     }
 
-    var light = object.skyLight();
-    if (object.canSeeSky()) {
-        danger -= light / 15;
+    if (t % 2 < 1) {
+        b = 0.5 + 0.5 * sin(t);     
+    } else {
+        b = 0.3 + 0.3 * cos(global.time()); 
     }
 
-    danger += random.gaussian(0, 0.5);
+    if (p.inWater) {            
+        g += 0.2;                     
+    }
 
-    clamp(danger, 0, 10);
+    color(r, g, b, 1.0);
+}
 "
 }
 ```
