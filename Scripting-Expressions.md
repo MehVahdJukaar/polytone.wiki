@@ -103,6 +103,7 @@ Available on all expressions.
 | seasonNumber()         | float      | Current season number. 0-1 |
 | renderDistance()       | int        | Current render distance from game options |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
+| environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
 
 
 ### Positional Context
@@ -134,7 +135,7 @@ The section itself contains a lot of functions that query the world for attribut
 | fluid()                           | String | Name of the fluid at the current position |
 | hasBlockEntity()                  | boolean    | True if the position has a block entity |
 | blockEntity()                     | String     | Name of the block entity, or "null" |
-| environmentAttribute(attributeName: String) | String - number| Value of a named environment attribute |
+| environmentAttribute(attributeName: String) | String - number| Value of a named environment attribute at the current position |
 
 ### Player Context
 
