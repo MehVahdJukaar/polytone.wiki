@@ -14,7 +14,7 @@ This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Ja
 
 Here is a simple example that uses the expression system to do something complex:
 
-```
+```JavaScript
 {
  "some_expression_in_modifiers": "
     var healthPercent = player.health() / player.maxHealth();
