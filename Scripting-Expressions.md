@@ -91,6 +91,20 @@ Variant Animated Textures Expressions:
 - `global`: Global Context
 - `random`: Random Context
 
+
+### Global Context
+This one can be accessed with `global` or `g`.
+Available on all expressions.
+
+| Method / Field         | Return Type | Description / Notes |
+|------------------------|------------|-------------------|
+| time()                 | double     | Current game time in ticks |
+| season()               | String     | Current season name, if a season mod is present |
+| seasonNumber()         | float      | Current season number. 0-1 |
+| renderDistance()       | int        | Current render distance from game options |
+| rain()                 | double     | Current rain + thunder value. 0-1 |
+
+
 ### Positional Context
 
 This one is shared between Player Object, Particle Object, Camera Object and more. It's also found alone in Colormap Expressions or Block Modifiers under the name `object` or `o`
