@@ -34,24 +34,50 @@ Example for `age`, some of the valid syntaxes are.
 - `p.getAge()`
 - `player.age()`
 
+
+### Contexts Availability
+
+Block Modifiers & Colormap Expressions:
+- `object`: Positional Context
+- `player`: Player Context
+- `camera`: Camera Context
+- `global`: Global Context
+- `random`: Random Context
+
+Particle Expressions:
+- `object`: Particle Context
+- `player`: Player Context
+- `camera`: Camera Context
+- `global`: Global Context
+- `random`: Random Context
+
+Variant Animated Textures Expressions:
+- `player`: Player Context
+- `camera`: Camera Context
+- `global`: Global Context
+- `random`: Random Context
+
 ### Positional Context
 
-This one is not found on its own and is shared between Player Object, Particle Object, Camera Object and more.
+This one is shared between Player Object, Particle Object, Camera Object and more. It's also found alone in Colormap Expressions or Block Modifiers under the name `object` or `o`
 Its simply reported here for brevity not to duplicate its content into each of those sections below.
 The section itself contains a lot of functions that query the world for attributes that are relevant at a particular block position.
 
 | Method                        | Return Type | Description / Notes |
 |-------------------------------|------------|-------------------|
-| block()                        | String     | Registered name of the block at the cached position |
+| x()                          | double     | Object X position |
+| y()                          | double     | Object Y position |
+| z()                          | double     | Object Z position |
+| block()                        | String     | Registered name of the block at the current position |
 | blockState()                   | String     | Full string representation of the block state |
 | blockStateValue(input: Object) | String / number      | Value of a specific block state property |
-| biome()                        | String     | Name of the biome at the cached position |
+| biome()                        | String     | Name of the biome at the current position |
 | biomeIndex()                    | double | Legacy biome mapper |
 | biomeIndex(biomeMapper: String)| double | Biome index using a specific mapper |
 | temperature()                   | double     | Climate temperature of the biome |
 | downfall()                      | double     | Climate rainfall of the biome |
-| skyLight()                       | int        | Sky light level at the block position |
-| blockLight()                     | int        | Block light level at the block position |
+| skyLight()                       | int        | Sky light level at the current position position |
+| blockLight()                     | int        | Block light level at the current position position |
 | canSeeSky()                      | boolean    | True if the position can see the sky |
 | hasEntitiesWithin()              | boolean    | True if any entities intersect the object's bounds |
 | hasBlockTag(tag: String)         | boolean    | True if the block matches the given tag |
@@ -72,9 +98,6 @@ The functions from Positional Context are also included in this but wont be repo
 
 | Function | Return Type | Description / Notes |
 |------------------------|------------|-------------------|
-| x()                    | double     | Player X position |
-| y()                    | double     | Player Y position |
-| z()                    | double     | Player Z position |
 | xd()                   | double     | Player X velocity |
 | yd()                   | double     | Player Y velocity |
 | zd()                   | double     | Player Z velocity |
@@ -95,7 +118,7 @@ The functions from Positional Context are also included in this but wont be repo
 | offHandItem()          | String     | Registered name of offhand item |
 | armor(slot: String)    | String     | Registered name of armor in the given slot (feet, legs, chest, head) |
 
-### Particle Object
+### Particle Context
 
 This one is used in _Particle Modifiers_ or _Custom particles_. You will be able to reference it with they keyworld `object` or `o`.
 The functions from Positional Context are also included in this but wont be reported below.
@@ -103,9 +126,6 @@ Here is its complete API.
 
 | Method / Field        | Return Type | Description / Notes |
 |-----------------------|------------|-------------------|
-| x()                   | double     | Particle X position |
-| y()                   | double     | Particle Y position |
-| z()                   | double     | Particle Z position |
 | xd()                  | double     | Particle X velocity |
 | yd()                  | double     | Particle Y velocity |
 | zd()                  | double     | Particle Z velocity |
@@ -117,4 +137,80 @@ Here is its complete API.
 | size()                | double     | Particle size (default 0.15F if not a quad particle) |
 | age()                 | int        | Current particle age |
 | life()                | int        | Total particle lifetime |
-| hasEntitiesWithin()   | boolean    | True if any entities intersect particle bounding box |
+
+### Camera Context
+
+This one can be accessed with `camera` or `c` in all expressions.
+It includes all the functions from Positional Context.
+
+| Method / Field               | Return Type | Description / Notes |
+|-------------------------------|------------|-------------------|
+| yaw()                        | float      | Camera yaw rotation |
+| pitch()                      | float      | Camera pitch rotation |
+| roll()                       | float      | Camera roll rotation |
+| detatched()                  | boolean    | True if camera is detached |
+
+### Random Context
+
+Contrary to math functions, radom math functions are accessed by a `random` or `r` object. This is done since random invocations could be seeded and deterministic and hence isnt a global property. For instance a random call in a block colormap will always result in the same value at a particular position.
+Accessible in all expressions.
+
+| Method / Field                  | Return Type | Description / Notes |
+|---------------------------------|------------|-------------------|
+| randInt()                        | int        | Returns a random integer |
+| randInt(bound: int)              | int        | Returns a random integer between 0 (inclusive) and bound (exclusive) |
+| randInt(origin: int, bound: int)| int        | Returns a random integer between origin (inclusive) and bound (exclusive) |
+| rand()                            | double     | Returns a random double between 0.0 and 1.0 |
+| rand(bound: double)               | double     | Returns a random double between 0.0 and bound |
+| rand(origin: double, bound: double)| double   | Returns a random double between origin and bound |
+| gaussian()                        | double     | Returns a random number following standard Gaussian distribution |
+| gaussian(mean: double, deviation: double) | double | Returns a random Gaussian with given mean and standard deviation |
+| noise(name: String, x: double, y: double) | double | Returns the value of a registered noiseat (x, y). See the end of the Math Expression section |
+| noise(x: double, y: double)       | double     | Returns the value of the default Perlin simplex noise at (x, y) |
+
+
+### Math Functions
+
+These dont need a context and can be called directly. Also listed are some constant values you can use.
+
+| Method / Field           | Return Type | Description / Notes |
+|---------------------------|------------|-------------------|
+| PI                        | double     | Constant π |
+| TAU                       | double     | Constant 2π |
+| E                         | double     | Constant e |
+| PSI                       | double     | Golden ratio|
+| sin(x: double)            | double     | Sine of x (radians) |
+| cos(x: double)            | double     | Cosine of x (radians) |
+| tan(x: double)            | double     | Tangent of x (radians) |
+| atan2(y: double, x: double)| double   | Arc tangent of y/x |
+| sqrt(x: double)           | double     | Square root of x |
+| abs(x: double)            | double     | Absolute value of x |
+| log(x: double)            | double     | Natural logarithm of x |
+| exp(x: double)            | double     | Exponential e^x |
+| pow(a: double, b: double) | double     | a raised to the power of b |
+| floor(x: double)          | double     | Largest integer ≤ x |
+| ceil(x: double)           | double     | Smallest integer ≥ x |
+| round(x: double)          | double     | Closest integer to x |
+| fract(x: double)          | double     | Fractional part of x |
+| sign(x: double)           | double     | Sign of x (-1, 0, 1) |
+| radians(degrees: double)  | double     | Convert degrees to radians |
+| degrees(radians: double)  | double     | Convert radians to degrees |
+| mod(x: double, y: double) | double     | Positive modulo of x by y |
+| min(a: double, b: double) | double     | Minimum of a and b |
+| max(a: double, b: double) | double     | Maximum of a and b |
+| clamp(val: double, min: double, max: double) | double | Clamp val between min and max |
+| square(x: double)         | double     | x squared |
+| cube(x: double)           | double     | x cubed |
+| lerp(a: double, b: double, t: double) | double | Linear interpolation between a and b |
+| inverseLerp(a: double, b: double, v: double) | double | Normalized position of v between a and b |
+| smoothstep(edge0: double, edge1: double, x: double) | double | Smoothstep interpolation between edges |
+| distSquare(x1: double, y1: double, x2: double, y2: double) | double | Squared distance between two points |
+| distSquare(p1: Vec3i, p2: Vec3i) | double | Squared distance between two Vec3i points |
+| dist(x1: double, y1: double, x2: double, y2: double) | double | Distance between two points |
+| dist(p1: Vec3i, p2: Vec3i) | double | Distance between two Vec3i points |
+| red(color: double)        | double     | Red component of ARGB color (0–1) |
+| green(color: double)      | double     | Green component of ARGB color (0–1) |
+| blue(color: double)       | double     | Blue component of ARGB color (0–1) |
+| alpha(color: double)      | double     | Alpha component of ARGB color (0–1) |
+| color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
+
