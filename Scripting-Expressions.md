@@ -12,7 +12,7 @@ This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Ja
 
 ## Example
 
-Here is a simple example that uses the expression system to do something complex:
+Here is an example that uses the expression system to do something complex:
 
 ```JavaScript
 {
