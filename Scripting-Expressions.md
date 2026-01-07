@@ -99,6 +99,7 @@ Available on all expressions.
 | Method / Field         | Return Type | Description / Notes |
 |------------------------|------------|-------------------|
 | time()                 | double     | Current game time in ticks |
+| dayTime() | double | Current day time in ticks |
 | season()               | String     | Current season name, if a season mod is present |
 | seasonNumber()         | float      | Current season number. 0-1 |
 | renderDistance()       | int        | Current render distance from game options |
