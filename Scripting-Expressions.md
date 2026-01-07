@@ -15,7 +15,36 @@ This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Ja
 Here is a simple example that uses the expression system to do something complex:
 
 ```
+{
+ "some_expression_in_modifiers": "
+    var healthPercent = player.health() / player.maxHealth();
+    var speed = player.speed();
 
+    var danger = 0;
+
+
+    if (healthPercent < 0.5) {
+        danger += 3;
+    }
+
+
+    if (speed > 0.2) {
+        danger += 2;
+    }
+
+
+    var light = object.skyLight();
+    if (object.canSeeSky()) {
+        danger -= light / 15;
+    }
+
+    // Add a bit of randomness
+    danger += random.gaussian(0, 0.5);
+
+    // Clamp final score between 0 and 10
+    clamp(danger, 0, 10);
+"
+}
 ```
 
 ## Context Functions
