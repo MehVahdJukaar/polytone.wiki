@@ -85,11 +85,14 @@ Particle Expressions:
 - `global`: Global Context
 - `random`: Random Context
 
-Variant Animated Textures Expressions:
+Variant Animated Textures & Global Expressions Expressions:
 - `player`: Player Context
 - `camera`: Camera Context
 - `global`: Global Context
 - `random`: Random Context
+
+
+
 
 
 ### Global Context
@@ -268,6 +271,30 @@ These dont need a context and can be called directly. Also listed are some const
 | alpha(color: double)      | double     | Alpha component of ARGB color (0–1) |
 | color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
 
+
+### Global Expressions
+
+This is an advanced concept that allows you to run certain expressions every tick to set certain global variables that you can then reference in your Script Expressions.
+
+To do so you'll have to place json files in the `global_expressions` folder. Syntax is very simple and fields are as in the following example. 
+
+```json
+{
+  "update_interval": 1,
+  "default_value": 0,
+  "expression": "g.time + p.age/2 + g.rain"
+}
+```
+
+Given the name of the json file, a variable with the name `[file namespace]_[file name]` will be assigned every `update_interval` ticks according to your expression. You can then reference it in your other Scripting Expressions. 
+For instance imagine your pack namespace is `my_pack` and the json file is called `some_calculation`, then you can reference it like such:
+
+```
+{
+ "some_example_expression_field": "sin(my_pack_some_calculation + 3) /2.0)"
+
+}
+```
 
 
 ### Disclaimer
