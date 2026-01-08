@@ -162,6 +162,7 @@ The functions from Positional Context are also included in this but wont be repo
 | hurtTime()             | double     | Time since last damage |
 | age()                  | int        | Player tick count (age) |
 | speed()                | double     | Player movement speed |
+| speedSq()                | double     | Player movement speed squared. Faster than calling speed |
 | walkAnimation()        | double     | Walk animation position |
 | walkAnimationSpeed()   | double     | Walk animation speed |
 | mainHandItem()         | String     | Registered name of main hand item |
