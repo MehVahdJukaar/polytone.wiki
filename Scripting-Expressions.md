@@ -78,7 +78,7 @@ Block Modifiers & Colormap Expressions:
 - `global`: Global Context
 - `random`: Random Context
 
-Particle Expressions:
+Particle Modifiers Expressions:
 - `object`: Particle Context
 - `player`: Player Context
 - `camera`: Camera Context
@@ -91,7 +91,12 @@ Variant Animated Textures & Global Expressions Expressions:
 - `global`: Global Context
 - `random`: Random Context
 
-
+Entity Modifiers Expressions:
+- `object`: Entity Context
+- `player`: Entity Context
+- `camera`: Camera Context
+- `global`: Global Context
+- `random`: Random Context
 
 
 
@@ -141,10 +146,10 @@ The section itself contains a lot of functions that query the world for attribut
 | blockEntity()                     | String     | Name of the block entity, or "null" |
 | environmentAttribute(attributeName: String) | String - number| Value of a named environment attribute at the current position |
 
-### Player Context
+### Entity / Player Context
 
-Called `player` or shorthand `p`.
-Can be used in any expressions.
+Called `player` or shorthand `p`; available in every expression type.
+This type is also used for Entity Context, called `object`or `o`, just available in Entity Modifiers Expressions.
 Here is its complete API.
 The functions from Positional Context are also included in this but wont be reported below.
 
