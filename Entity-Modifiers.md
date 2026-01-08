@@ -28,7 +28,7 @@ Syntax of these ones is extremly simple so I wil be showcasing it with an exampl
         "bone": "left_hand",
         "particle": "minecraft:flame",
         "chance": "1",
-        "count": "1"
+        "count": "1",
         "y": "0.5",
         "dy": "0.1"
      }
