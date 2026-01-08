@@ -33,8 +33,6 @@ Syntax of these ones is extremly simple so I wil be showcasing it with an exampl
         "dy": "0.1"
      }
   ]
-  "bone": "left_arm"
-  "particle":
 }
 ```
 
