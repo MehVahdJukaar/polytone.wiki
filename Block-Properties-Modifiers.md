@@ -410,7 +410,7 @@ Additionally to pre made values one can also add customvalues, altering _how muc
 
 ## Render Type
 
-This feature is Fabric only as forge already has no need for it since you can change it very similarly inside your block models json files.
+This feature is (mainly) Fabric only as forge already has no need for it since you can change it very similarly inside your block models json files.
 Render Types can be one of the following `cutout`, `solid`, `translucent`. If you are looking at this you likely want to set it to `cutout` for blocks with non solid textures or overlays.
 
 ```json
