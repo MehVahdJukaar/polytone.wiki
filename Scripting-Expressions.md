@@ -167,6 +167,9 @@ The functions from Positional Context are also included in this but wont be repo
 | mainHandItem()         | String     | Registered name of main hand item |
 | offHandItem()          | String     | Registered name of offhand item |
 | armor(slot: String)    | String     | Registered name of armor in the given slot (feet, legs, chest, head) |
+| height() | double | Bounding box height |
+| width() | double| Bounding box width |
+| eyeHeight() | double | eye height |
 
 ### Particle Context
 
