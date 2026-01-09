@@ -433,3 +433,9 @@ The before mentioned `Timelines` can be found and viewed in the `timeline` data 
 Timenline modification has not yet been added as one can also do this stuff through Polytone Math Expressions by adding a Layer to your desired attribute in the `post_process` group in `Dimension Modifiers`
 
 Timelines define many time varying values like `visual/sunrise_sunset_color` or `visual/star_brightness`. If you tried to change these with no avail in biome or dimension base group you now know why. Timeline group is applied later on! Use one of the post process groups.
+
+## Tips
+
+Generally if you want to just edit single values you are better off adding stuff in the `post_process` layers. This will make sure that no other modification happen after yours, possibly overriding them.
+
+
