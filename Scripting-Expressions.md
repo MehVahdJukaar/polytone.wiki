@@ -110,7 +110,6 @@ Available on all expressions.
 | dayTime() | double | Current day time in ticks |
 | season()               | String     | Current season name, if a season mod is present |
 | seasonNumber()         | float      | Current season number. 0-1 |
-| renderDistance()       | int        | Current render distance from game options |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
 
@@ -207,10 +206,13 @@ It includes all the functions from Positional Context.
 
 | Method / Field               | Return Type | Description / Notes |
 |-------------------------------|------------|-------------------|
-| yaw()                        | float      | Camera yaw rotation |
-| pitch()                      | float      | Camera pitch rotation |
-| roll()                       | float      | Camera roll rotation |
+| yaw()                        | double| Camera yaw rotation |
+| pitch()                      | double| Camera pitch rotation |
+| roll()                       | double| Camera roll rotation |
 | detatched()                  | boolean    | True if camera is detached |
+| viewDistance()       | int        | Current render distance from game options |
+| fov() | double | Fov angle in degrees |
+| lookingToward(x: double, y: double, z: double) | Helper function that checks if a position is infront of the camera and within its FOV|
 
 ### Random Context
 
