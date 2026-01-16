@@ -198,6 +198,7 @@ Here is its complete API.
 | size()                | double     | Particle size (default 0.15F if not a quad particle) |
 | age()                 | int        | Current particle age |
 | life()                | int        | Total particle lifetime |
+| custom() | double | Particle Custom variable. You just have 1 of these |
 
 ADVANCED:
 
@@ -205,7 +206,7 @@ Particle context also allows to SET values directly. This is useful as it allows
 Additionally these can be used in a `ticker` or `initializer` custom particle object without the need to have nested expressions, the ticker itself WILL BE an expression that does everything.
 
 
-```json
+```javascript
 {
   "ticker": "
      if(o.age>4){
