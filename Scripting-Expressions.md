@@ -299,6 +299,7 @@ These dont need a context and can be called directly. Also listed are some const
 | blue(color: double)       | double     | Blue component of ARGB color (0–1) |
 | alpha(color: double)      | double     | Alpha component of ARGB color (0–1) |
 | color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
+| colormap(colormapName: String, x: int, y: int, z: int, tintIndex: int) | int | Samples a custom colormap at the specific position and with the specific tint index provided. last 4 parameters are optional |
 
 
 ### Global Expressions
