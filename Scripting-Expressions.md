@@ -198,11 +198,12 @@ Here is its complete API.
 | size()                | double     | Particle size (default 0.15F if not a quad particle) |
 | age()                 | int        | Current particle age |
 | life()                | int        | Total particle lifetime |
+| color() | int | rgb color|
 | custom() | double | Particle Custom variable. You just have 1 of these |
 
 ADVANCED:
 
-Particle context also allows to SET values directly. This is useful as it allows you to run LESS expressions per particle and hence will have a performance boost. The syntax for this is simple as the variable names are the same as the getters above but can be prefixed by a  `set` keyword. Additionally the `setRemoved` or `removed` functions are available.
+Particle context also allows to SET values directly. This is useful as it allows you to run LESS expressions per particle and hence will have a performance boost. The syntax for this is simple as the variable names are the same as the getters above but can be prefixed by a  `set` keyword. Additionally the `setRemoved` / `removed` and `setColorFrom(colormapName: String)` / `colorFrom(colormapName: String)` functions are available.
 Additionally these can be used in a `ticker` or `initializer`(not supported yet) custom particle object without the need to have nested expressions, the ticker itself WILL BE an expression that does everything.
 
 
@@ -215,6 +216,7 @@ Additionally these can be used in a `ticker` or `initializer`(not supported yet)
      o.roll = 2 + o.roll;
      o.alpha = 0.4;
      o.setBlue(255);
+     o.setColor(colormap
   "
 }
 ```
