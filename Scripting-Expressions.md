@@ -199,6 +199,28 @@ Here is its complete API.
 | age()                 | int        | Current particle age |
 | life()                | int        | Total particle lifetime |
 
+ADVANCED:
+
+Particle context also allows to SET values directly. This is useful as it allows you to run LESS expressions per particle and hence will have a performance boost. The syntax for this is simple as the variable names are the same as the getters above but can be prefixed by a  `set` keyword. Additionally the `setRemoved` or `removed` functions are available.
+Additionally these can be used in a `ticker` or `initializer` custom particle object without the need to have nested expressions, the ticker itself WILL BE an expression that does everything.
+
+
+```json
+{
+  "ticker": "
+     if(o.age>4){
+       o.setRemoved();
+     };
+     o.roll = 2 + o.roll;
+     o.alpha = 0.4;
+  ",
+  "initializer": "
+     o.red = 0;
+     o.setBlue(255);
+  "
+}
+```
+
 ### Camera Context
 
 This one can be accessed with `camera` or `c` in all expressions.
