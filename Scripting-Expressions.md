@@ -203,7 +203,7 @@ Here is its complete API.
 ADVANCED:
 
 Particle context also allows to SET values directly. This is useful as it allows you to run LESS expressions per particle and hence will have a performance boost. The syntax for this is simple as the variable names are the same as the getters above but can be prefixed by a  `set` keyword. Additionally the `setRemoved` or `removed` functions are available.
-Additionally these can be used in a `ticker` or `initializer` custom particle object without the need to have nested expressions, the ticker itself WILL BE an expression that does everything.
+Additionally these can be used in a `ticker` or `initializer`(not supported yet) custom particle object without the need to have nested expressions, the ticker itself WILL BE an expression that does everything.
 
 
 ```javascript
@@ -214,9 +214,6 @@ Additionally these can be used in a `ticker` or `initializer` custom particle ob
      };
      o.roll = 2 + o.roll;
      o.alpha = 0.4;
-  ",
-  "initializer": "
-     o.red = 0;
      o.setBlue(255);
   "
 }
