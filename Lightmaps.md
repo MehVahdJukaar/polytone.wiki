@@ -2,6 +2,8 @@
 
 Lightmaps are a tool to tweak Sky and Block light colors as time varies.
 
+This feature has been removed in 1.21.5 as Mojang moved lightnap calculation to shader code. This means you can already alter it by replacing the shader json. Moreover in 1.21.11 you can use attribute modifiers to indirectly alter lightmap colours at will.
+
 ## Introduction
 
 To understand Lightmaps its important to understand how lighting works in the game.
