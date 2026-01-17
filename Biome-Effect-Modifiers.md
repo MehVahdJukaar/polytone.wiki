@@ -65,7 +65,7 @@ As such you can find more info on the [Official Minecraft Wiki](https://minecraf
 You can also use Misode Datapack Generator to create the content of this file.
 Note that we only care about the `"Effects"` sub section and copy paste it in the json directly (without the key `"effects"`)
 
-https://misode.github.io/worldgen/biome/
+https://misode.github.io/worldgen/biome/ (be sure to select the correct MC version)
 
 For redundancy here is an image showing the revelant section on Misode website as well as the output json you can copy.
 
