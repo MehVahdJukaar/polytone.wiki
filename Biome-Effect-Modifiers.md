@@ -14,6 +14,10 @@ These include:
 * Music
 * Biome Sounds
 
+## Note
+
+Some information on the examples in this page is only relevant for older minecraft versions, thing such as `sky_color`, `fog_color` and more are done in 1.21.11 with the use of the `attribute_modifiers` block. Check out its wiki page.
+
 ## Getting Started
 
 The file will have to be in `assets/[biome namespace]/polytone/biome_modifiers/[biome path].json`.
@@ -110,5 +114,20 @@ These will allow you to edit a miriad of game parameters like fog, sun, stars, s
 
 To do so you'll have to follow the instructions on the before mentioned page and add it to the `attributes_modifiers` field in your Biome Modifier json. 
 
+Here is an example of how to modify the sky color in 1.21.11. More on its wiki page.
+
+```json
+{
+  "attributes_modifiers": {
+    "base": {
+       "minecraft:visual/fog_color": 2324,
+       "minecraft:visual/fog_start_distance": {
+         "argument": 0.2,
+         "modifier": "multiply"
+       }
+    }
+  }
+}
+```
 
 
