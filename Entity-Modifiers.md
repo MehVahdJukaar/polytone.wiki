@@ -68,7 +68,7 @@ Also note that position and direction are relative to the model part. if a model
 
 ### How to view the bone names
 
-Each model is made of bones, each bone can contain one of more cubes. 
+Each model is made of `bones`, each bone can contain one of more cubes. 
 Bones are what you see as folders in blockbench.
 
 To view the vanilla bone names you can use third parties programs or ask around as many are known. Even asking the developers is an option.
@@ -78,7 +78,7 @@ A better way to view the existing bones is through the use of the [Entity Model 
 
 The below instruction works for EMF but you can also use it just to see what names vanilla uses.
 
-When addressing emf models try this:
+When addressing EMF models try this:
 
 - First open the EMF settings screen, `goto > models > all models > {modelname} > export to .jem`, then look at your game log and see if there is any difference between the OptiFine name mappings (which is the part names the .jem file will likely use) and the vanilla names. (e.g. most vanilla mobs use "leg1..." in optifine but the vanilla name is actually different)
 
