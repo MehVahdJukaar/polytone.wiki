@@ -80,10 +80,10 @@ The below instruction works for EMF but you can also use it just to see what nam
 
 When addressing EMF models try this:
 
-- First open the EMF settings screen, `goto > models > all models > {modelname} > export to .jem`, then look at your game log and see if there is any difference between the OptiFine name mappings (which is the part names the .jem file will likely use) and the vanilla names. (e.g. most vanilla mobs use "leg1..." in optifine but the vanilla name is actually different)
+1. First open the EMF settings screen,  goto `> models > all models > {modelname} > export to .jem`, then look at your game log and see if there is any difference between the OptiFine format name mappings (which is the part names the .jem file will likely use) and the vanilla names. (e.g. most vanilla mobs use "leg1..." in OptiFine but the vanilla name is actually different!)
 
-- Once you are sure these parts are correct then there is one more thing to consider, ANY part that is not one of these parts that exist in the vanilla model may potentially have the prefix "EMF_" applied internally (you can verify this by turning on the setting to log model creation info and checking the final part names it prints upon closing the config, fyi they might only print properly if your model has animations) (fyi this may change soon in emf)
+2. Once you are sure these parts are correct then there is one more thing to consider, ANY part that is not one of these parts that exist in the vanilla model may potentially have the prefix "EMF_" applied internally (you can verify this by turning on the setting to log model creation info and checking the final part names it prints upon closing the config, fyi they might only print properly if your model has animations) (fyi this may change soon in emf)
 
-- Less likely to be an issue, if a part has multiple other parts with the same id, it may have any number of "#"'s added to the end of it (this can also be verified via the same steps above)
+3. Less likely to be an issue, if a part has multiple other parts with the same id, it may have any number of "#"'s added to the end of it (this can also be verified via the same steps above)
 
-- Lastly, some/most people name their top level .jem groups the same as the part they attach to (e.g. id="head" in the .jem attaches to part="head") this can be confusing when needing to address its final layout, in this case the model layout in-game would look like this `head.EMF_head.EMF_child_of_head_in_the_jem`
+4. Lastly, some/most people name their top level .jem groups the same as the part they attach to (e.g. id="head" in the .jem attaches to part="head") this can be confusing when needing to address its final layout, in this case the model layout in-game would look like this `head.EMF_head.EMF_child_of_head_in_the_jem`
