@@ -46,9 +46,9 @@ And here is the full syntax
 |------|---------------|-------------|
 | `bone` | `string` | Model bone where particles spawn. Nested bones can be referenced with dot notation (`arm.hand.thumb`). |
 | `particle` | `identifier` | Particle type ID from the particle registry. |
-| `target_texture` | `identifier` (optional) | Only apply this particle to model renderers that are using a specific (base) texture. |
-| `target_etf_variant` | `int` (optional) | ETF variant index to match. |
-| `target_emf_variant` | `int` (optional) | EMF variant index to match. |
+| `target_texture` | `identifier` or Identifier list (optional) | Only apply this particle to model renderers that are using a specific (base) texture. |
+| `target_etf_variant` | `int` or Int list (optional) | ETF variant index to match. |
+| `target_emf_variant` | `int` or Int list (optional) | EMF variant index to match. |
 | `chance` | `expression` (default `1`) | Probability per tick that the emitter triggers. |
 | `count` | `expression` (default `1`) | Number of particles spawned per trigger. |
 | `x`,`y`,`z` | `expression` (default `0`) | Position offset relative to the bone’s local coordinates. |
