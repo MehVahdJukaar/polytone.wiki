@@ -19,7 +19,11 @@ Then you can add the `targets` field to the json containing a list of valid Biom
 
 ## Json Syntax
 
-Syntax of these ones is extremly simple so I wil be showcasing it with an example.
+
+Fow now Entity Modifiers just contain the `emitters` field.
+Each entry in `emitters` defines a particle emitter attached to a model bone. All numeric values are **Entity Scripting Expressions**. Position and velocity are evaluated in the bone’s **local coordinate space**, not world space, so rotated bones affect emission direction. EMF and ETF fields are only relevant when those mods are present.
+
+Here is a practical example
 
 ```json
 {
@@ -35,6 +39,24 @@ Syntax of these ones is extremly simple so I wil be showcasing it with an exampl
   ]
 }
 ```
+
+And here is the full syntax
+
+| Field | Type / Default | Description |
+|------|---------------|-------------|
+| `bone` | `string` | Model bone where particles spawn. Nested bones can be referenced with dot notation (`arm.hand.thumb`). |
+| `particle` | `identifier` | Particle type ID from the particle registry. |
+| `target_texture` | `identifier` (optional) | EMF/ETF texture ID filter for this emitter. |
+| `target_etf_variant` | `int` (optional) | ETF variant index to match. |
+| `target_emf_variant` | `int` (optional) | EMF variant index to match. |
+| `chance` | `expression` (default `1`) | Probability per tick that the emitter triggers. |
+| `count` | `expression` (default `1`) | Number of particles spawned per trigger. |
+| `x`,`y`,`z` | `expression` (default `0`) | Position offset relative to the bone’s local coordinates. |
+| `dx`,`dy`,`dz` | `expression` (default `0`) | Initial particle velocity in bone-local space. |
+| `r`,`g`,`b`,`a` | `expression` (optional) | Color and alpha override. |
+| `roll` | `expression` (optional) | Particle roll angle. |
+| `size` | `expression` (optional) | Particle size multiplier. |
+| `custom` | `expression` (optional) | Particle-specific custom parameter. |
 
 The `bone` field is the bone name in your model that the particles should spawn at. If your model has nested bones you can reference them like this `"left_arm.left_hand.thumb"`.
 
