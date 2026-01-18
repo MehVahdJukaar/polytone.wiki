@@ -70,7 +70,9 @@ Also note that position and direction are relative to the model part. if a model
 
 Each model is made of bones, each bone can contain one of more cubes. 
 Bones are what you see as folders in blockbench.
-To view the existing bones of a model you can use the [Entity Model Features Mod](https://www.curseforge.com/minecraft/mc-mods/entity-model-features/files/7400754).
+To view the existing bones we can use of the [Entity Model Features Mod](https://www.curseforge.com/minecraft/mc-mods/entity-model-features/files/7400754) which allows us to view the vanilla models ingame.
+
+The below instruction works for EMF but you can also use it just to see what names vanilla uses.
 
 When addressing emf models try this:
 
