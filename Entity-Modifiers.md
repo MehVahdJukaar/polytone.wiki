@@ -46,7 +46,7 @@ And here is the full syntax
 |------|---------------|-------------|
 | `bone` | `string` | Model bone where particles spawn. Nested bones can be referenced with dot notation (`arm.hand.thumb`). |
 | `particle` | `identifier` | Particle type ID from the particle registry. |
-| `target_texture` | `identifier` (optional) | EMF/ETF texture ID filter for this emitter. |
+| `target_texture` | `identifier` (optional) | Only apply this particle to model renderers that are using a specific (base) texture. |
 | `target_etf_variant` | `int` (optional) | ETF variant index to match. |
 | `target_emf_variant` | `int` (optional) | EMF variant index to match. |
 | `chance` | `expression` (default `1`) | Probability per tick that the emitter triggers. |
