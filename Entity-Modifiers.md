@@ -25,7 +25,7 @@ Syntax of these ones is extremly simple so I wil be showcasing it with an exampl
 {
   "emitters": [
      {
-        "bone": "left_hand",
+        "bone": "left_arm",
         "particle": "minecraft:flame",
         "chance": "1",
         "count": "1",
