@@ -68,4 +68,6 @@ Also note that position and direction are relative to the model part. if a model
 
 ### How to view the bone names
 
-Each model is made of bones, each bone can contain one of more cubes. To view the existing bones of a model you can use the [Entity Model Features Mod](https://www.curseforge.com/minecraft/mc-mods/entity-model-features/files/7400754).
+Each model is made of bones, each bone can contain one of more cubes. 
+Bones are what you see as folders in blockbench.
+To view the existing bones of a model you can use the [Entity Model Features Mod](https://www.curseforge.com/minecraft/mc-mods/entity-model-features/files/7400754).
