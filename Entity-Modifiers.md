@@ -66,3 +66,6 @@ The `chance` and `count` are optional fileds that can hold an Entity Scripting E
 
 Also note that position and direction are relative to the model part. if a model part **own coordinates**, not the world coordinate. thats's why the zombie arm needs to have `dy` instead of `dz` to shoot foward as the arm itself is rotated!
 
+### How to view the bone names
+
+Each model is made of bones, each bone can contain one of more cubes. To view the existing bones of a model you can use the [Entity Model Features Mod](https://www.curseforge.com/minecraft/mc-mods/entity-model-features/files/7400754).
