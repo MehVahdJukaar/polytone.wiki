@@ -199,6 +199,7 @@ Here you can change the color and offset of the fishing line from a fishing rod
 
 ## Spawn Egg Colors
 
+This feature is 1.20 or less only as it's not needed in new MC version as you know.
 Spawn egg colors can be changed by using the key `egg.spots.[full spawn egg item id]` or `egg.shell.[full spawn egg item id]`. If the entity spawn egg follows standard namig convention you can also omit the `_spawn_egg` part
 
 Here's an example
