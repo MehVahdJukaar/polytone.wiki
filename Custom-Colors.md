@@ -16,6 +16,10 @@ dye.white = 0
 dye.white.firework = 04343
 ```
 
+## Integer vs Hex
+
+All colors here are can also be both as plain integer (decimal color) or as hex strings.
+
 ## Properties vs Json
 
 As you might nave noticed `.properties` and `.json` are 2 of the supported schema, with the Properties file being there for legacy reason as its more familiar to resource pack creator and its simplidify suits itself well for a string to color mapping system such as this one.
@@ -202,12 +206,19 @@ Here you can change the color and offset of the fishing line from a fishing rod
 This feature is 1.21.1 or less only as it's not needed in new MC version as you know.
 Spawn egg colors can be changed by using the key `egg.spots.[full spawn egg item id]` or `egg.shell.[full spawn egg item id]`. If the entity spawn egg follows standard namig convention you can also omit the `_spawn_egg` part
 
-Here's an example
+Here's an example.
 
-```properties
-egg.shell.minecraft:villager_spawn_egg = 23223
-egg.spots.minecraft:cow_spawn_egg = 23fa43
-egg.shell.pig = -1
+
+```json
+{
+ "egg": {
+   "minecraft:villager_spawn_egg":{
+     "shell": 23223,
+     "spots": 23fa43
+    },
+    "pig": "0xffaaffff"
+ }
+}
 ```
 
 ## World Border Colors
