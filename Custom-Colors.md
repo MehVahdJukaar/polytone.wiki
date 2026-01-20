@@ -214,7 +214,7 @@ Here's an example.
  "egg": {
    "minecraft:villager_spawn_egg":{
      "shell": 23223,
-     "spots": 23fa43
+     "spots": "23fa43"
     },
     "pig": "0xffaaffff"
  }
