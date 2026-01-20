@@ -122,7 +122,7 @@ If you ever find yourself wanting to reference an object from another mod in the
 
 This will cause that file to ONLY load if the requrired mod is installed. If you omit that line it will error when loaded without that mod on.
 
-You can also add `polytone_ignored` and it will disable the json entirely.
+You can also add `polytone_ignore` and it will disable the json entirely.
 Both these can also be added to `.properties` files, relevant for the backward compatibility conversion that polytone uses.
 If for example you want to exclude one of such files from the compatibily conversion, you can do as follows:
 
