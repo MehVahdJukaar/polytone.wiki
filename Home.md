@@ -281,6 +281,7 @@ Use the following chart to add the most common things you might want to do with 
 |Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
 |Add a texture that changes when it rains | Variant Textures | Add `"mode": "weather"` to your .mcmeta file.|
 |Change a Block Render Type to Translucent| Block Modifiers| Add a modifier with "render_type": "translucent" |
+|Make seasonal textures | Variant Textures | Add an animated texture which uses an expression that uses the season variable |
 
 ## F.A.Q.
 
