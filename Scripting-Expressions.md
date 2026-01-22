@@ -6,6 +6,9 @@ This system is VERY powerful but at the same time it's an avanced concept.
 Scripting Expressions are a 1.21.11+ concept (for now) which replace the old Math Expressions.
 
 
+Struggling with scripting? Fret not, AI is just right for tasks like this, you can try to copy this wiki and the relevant Modifiers sections (i.e. particle modifiers) into an AI Chatbot and ask it what to write.
+
+
 ## Introduction
 
 This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Java scripting library which allows to create expressive scripting-like curly braced styled expressions. These will have a syntax very similar to other curly brackets scripting languages such as JavaScript and allow you to have things such as dynamic method invocations, local variable declarations, if statements and multiple line statements.
