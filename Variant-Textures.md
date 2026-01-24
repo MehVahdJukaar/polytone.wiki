@@ -1,8 +1,8 @@
 # Variant Textures
 
-## Weather and Day Time Animated Textures
+## Custom Animated Textures
 
-This is a feature that allows having a new type of Animated Texture that depends on Day Time or Weather instead of Game Time.
+This is a feature that allows having a new type of Animated Texture that depends on Day Time, Weather, Season or many other attributes instead of just Game Time.
 You can use this to create smart animations that change at night. Think about a window block that changes at night for example or flowers that change as day pass, simulating seasons.
 
 To activate it all you need to do is adding the `mode` parameter to yout animatex texture `.png.mcmeta` file. 
