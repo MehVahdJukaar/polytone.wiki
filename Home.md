@@ -2,7 +2,7 @@
 
 Thanks for using Polytone. If you enjoy this mod, please remember to **add Polytone to your pack Optional Dependency section** or use the provided banner.
 
-Polytone is a Forge, Fabric and Neoforge client side customization mod that allows you to customize many of the game visuals via Resource Packs.
+Polytone is a Forge, Fabric and Neoforge client side customization mod that allows you to customize many additional game visuals via Resource Packs.
 
 
 **Keep Calm**
