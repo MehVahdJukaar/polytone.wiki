@@ -43,7 +43,11 @@ Expand this section to read about some **IMPORTANT** preliminary concepts that a
 <details>
   <summary>**CLICK ME**!</summary>
 
+### Resource Packs
 
+For the few that don't know what resource packs are it's first MANDATORY that you familiarize with them.
+Polytone builds on top of the existing resource pack system after all.
+Learn about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack)
 
 ### Json Files
 
