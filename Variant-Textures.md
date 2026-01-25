@@ -14,7 +14,7 @@ To activate it all you need to do is adding the `mode` parameter to yout animate
 |`weather`|Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back|
 |`screen_time`|Time that player has been in a particular screen in ticks. Doesn't loop back|
 |`season` | Season if a season mod is installed (FS & SS) |
-|_Expression_ | An generic _Expression_. Take a look at the dedicated wiki page. 1.21.11+|
+|_Expression_ | An generic _Expression_. Take a look at the dedicated wiki page (Scripting exp for 1.21.11 and Math expressions for below)|
 
 Here's an example:
 
