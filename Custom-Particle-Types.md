@@ -124,7 +124,7 @@ This object is a set of _Block Expressions_ (refer to the [scripting section](ht
 |Parameter | Description | Default value |
 |----|----|----|
 |`size`|Particle visual size (Size 1 = 2 Blocks)| random number from 0.1 to 2 (vanilla logic) |
-|`hitbox_size`|Particle hitbox size. Used when particle has physics| 0.1 |
+|`hitbox_size`|Particle hitbox size. Used when particle has physics| "0.1" |
 |`lifetime`|Particle max age in ticks| Random number between 4 and 40 (vanilla logic)|
 |`red`|Particle red channel (from 0 to 1)| "1" |
 |`green`|Particle green channel (from 0 to 1)| "1" |
