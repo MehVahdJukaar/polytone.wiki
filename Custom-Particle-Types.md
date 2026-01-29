@@ -78,7 +78,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `invisible` or `additive_translucent` | `opaque`| 
 |`model`| Allows specifying a 3d model for the particle | null | 
 |`offset`| Particle render offset |`"offset": [0, 0, 0]`| 
-|`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`, `none`, `look_up`,`look_west`, `movement_aligned` or custom (explained below)|`look_at_xyz`|
+|`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`,`none`, `look_up`,`look_west`, `movement_aligned`, `look_at_player`, `look_at_player_y` or custom (explained below)|`look_at_xyz`|
 |`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
 |`colormap`| Defines the colormap set to a particle, must be a polytone colormap, not optifine. Overrides color info defined above.| null |
 |`random_sprite`| When true the particle will pick a random sprite from its sprite set instead of cycling through them as it ages |
