@@ -16,6 +16,7 @@ This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Ja
 ## Example
 
 Here is an example that uses the expression system to do something complex:
+Note that this example has new lines characters JUST for visibility sake. You have to remove them for it to be valid json syntax unfortunately.
 
 ```JavaScript
 {
