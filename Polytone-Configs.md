@@ -4,7 +4,7 @@ Configuration Entries allow you to define adjustable options for Polytone using 
 
 To access the configs simply click the paintbrush **Button **on the **Resource Pack Screen** bottom right corner.
 
-This feature is **1.21.11 only** for now.
+This feature is **1.21.11+ only** for now.
 
 ## JSON Structure
 
