@@ -322,6 +322,8 @@ These are accessible anywhere just like math ones
 | dateMonth() | int | Current system month |
 | dateDay() | int | Current system day |
 | dateHour() | int | Current system hour |
+| dateMinute() | int | Current system minute |
+| dateTime() | int | current system time |
 
 ### Global Expressions
 
