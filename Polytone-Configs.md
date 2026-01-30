@@ -2,6 +2,8 @@
 
 Configuration Entries allow you to define adjustable options for Polytone using JSON files. These options can be numeric sliders or string selections, and they are stored in the `config_entries` folder of your resource pack, for instance in `assets/[namespace]/polytone/config_entries/[config name].json`.
 
+To access the configs simply click the paintbrush **Button **on the **Resource Pack Screen** bottom right corner.
+
 ## JSON Structure
 
 Configuration entries have two primary formats: **NumberConfig** and **StringConfig**.
