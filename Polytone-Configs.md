@@ -6,7 +6,7 @@ Configuration Entries allow you to define adjustable options for Polytone using 
 
 Configuration entries have two primary formats: **NumberConfig** and **StringConfig**.
 
-### 1. NumberConfig
+### Number Config
 
 | attribute name | explanation |
 |----------------|-------------|
@@ -16,13 +16,20 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 | `max` | Optional maximum value (default `1`) |
 | `step` | Optional increment step for sliders (default `0.1`) |
 
-### 2. StringConfig
+### String Config
 
 | attribute name | explanation |
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
 | `default_value` | Default string value |
 | `allowed_values` | List of allowed string options |
+
+### Boolean Config
+
+| attribute name | explanation |
+|----------------|-------------|
+| `value_translation` | Optional translation key for the UI label |
+| `default_value` | Default booelan value |
 
 
 Example:
