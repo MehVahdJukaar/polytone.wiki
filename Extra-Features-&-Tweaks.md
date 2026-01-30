@@ -68,7 +68,7 @@ Note that the `required_configs` and `require_mods` fields are exactly the same 
 Here are examples for both formats; all fields are optional:
 
 
-```
+```json
 {
   "polytone_conditions": {
     "override": true,
@@ -90,9 +90,11 @@ Here are examples for both formats; all fields are optional:
 }
 ```
 
+The `override` field determines if the result of the minecraft version ranges should be overwritten or not.
+
 Or with an expression
 
-```
+```json
 {
   "polytone_conditions": "dateYear() == 2026 && condition('my_pack:my_condition') && !modLoaded('randomium')"
 }
