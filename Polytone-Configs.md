@@ -55,4 +55,4 @@ To use these configs inside your [Scripting Expressions](https://github.com/MehV
 }
 ```
 
-Additionally you can also use these configs DIRECTLY inside the pack overlay system `polytone_condition` extensions explained on the [Tweaks ](https://github.com/MehVahdJukaar/polytone/wiki/Tweaks)page.
+Additionally you can also use these configs DIRECTLY inside the pack overlay system `polytone_condition` extensions explained on the [Tweaks](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks)page.
