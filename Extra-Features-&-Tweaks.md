@@ -94,11 +94,18 @@ The `override` field determines if the result of the minecraft version ranges sh
 
 The `require_config` field references a [Polytone Config](https://github.com/MehVahdJukaar/polytone/wiki/Polytone-Configs) by ID. These are special configs that can be defined and used in the mod config screen.
 
-Or with an expression
+Or with an expression (shown directly inside a pack overlay).
 
 ```json
 {
-  "polytone_conditions": "dateYear() == 2026 && condition('my_pack:my_condition') && !modLoaded('randomium')"
+  "overlays": {
+    "entries": [
+      {
+        "directory": "my_overlay_folder",
+        "polytone_conditions": "dateYear() == 2026 && condition('my_pack:my_condition') && !modLoaded('randomium')"
+      }
+    ]
+  }
 }
 
 
