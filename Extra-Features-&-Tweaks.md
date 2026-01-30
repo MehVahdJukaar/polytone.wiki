@@ -91,6 +91,7 @@ Here are examples for both formats; all fields are optional:
 ```
 
 The `override` field determines if the result of the minecraft version ranges should be overwritten or not.
+
 The `require_config` field references a [Polytone Config](https://github.com/MehVahdJukaar/polytone/wiki/Polytone-Configs) by ID. These are special configs that can be defined and used in the mod config screen.
 
 Or with an expression
