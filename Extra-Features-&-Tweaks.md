@@ -70,7 +70,7 @@ Here are examples for both formats; all fields are optional:
 
 ```json
 {
-  "polytone_conditions": {
+  "polytone_condition": {
     "override": true,
     "require_config": "my_namespace:my_config",
     "require_mods": {
@@ -102,7 +102,7 @@ Or with an expression (shown directly inside a pack overlay).
     "entries": [
       {
         "directory": "my_overlay_folder",
-        "polytone_conditions": "dateYear() == 2026 && condition('my_pack:my_condition') && !modLoaded('randomium')"
+        "polytone_condition": "dateYear() == 2026 && condition('my_pack:my_condition') && !modLoaded('randomium')"
       }
     ]
   }
