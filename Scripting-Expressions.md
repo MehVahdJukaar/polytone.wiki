@@ -307,8 +307,21 @@ These dont need a context and can be called directly. Also listed are some const
 | blue(color: double)       | double     | Blue component of ARGB color (0–1) |
 | alpha(color: double)      | double     | Alpha component of ARGB color (0–1) |
 | color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
+
+
+### Global Functions
+
+These are accessible anywhere just like math ones
+
+| Method / Field                  | Return Type | Description / Notes |
+|---------------------------------|------------|-------------------|
 | colormap(colormapName: String, x: int, y: int, z: int, tintIndex: int) | int | Samples a custom colormap at the specific position and with the specific tint index provided. last 4 parameters are optional |
 | config(configId : string) | string / number| Config value of the custom [Polytone Config](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Configs) |
+| modLoaded(modId : string, ?modVersionrange : string) | boolean | Rerturns if a mod is on. Version range is optional. Can be single version or range |
+| dateYear() | int | Current system year |
+| dateMonth() | int | Current system month |
+| dateDay() | int | Current system day |
+| dateHour() | int | Current system hour |
 
 ### Global Expressions
 
