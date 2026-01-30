@@ -9,6 +9,7 @@ As of now these include
 - BlockState Model offset
 - Separate Transform Model on Fabric
 - Translucency support for gui textures
+- Conditional Pack Overlays
 
 ## Custom HUD Heart Textures
 
@@ -56,6 +57,45 @@ Here's an example blockstate file:
 }
 ```
 
+## Conditional Pack Overlays
+
+Polytone adds a new field `polytone_condition` to your pack overlays. This is similar to the neoforge `neoforge:conditions` field which you can already use to make your overlays not load under certain conditions.
+
+The polytone field is special as it is shared across loaders and also supports intricate logic throuhg the use of expressions. 
+It suports 2 possible syntaxes, as a Json Object or as a Scripting Expression string entry. 
+Note that the `required_configs` and `require_mods` fields are exactly the same you can use in the json files conditions described on the main page. As a reminder that's also a way to selectively disable polytone files, catch here is that these overlay conditions let you disable much more than that.
+
+Here are examples for both formats; all fields are optional:
+
+
+```
+{
+  "polytone_conditions": {
+    "override": true,
+    "require_config": "my_namespace:my_config",
+    "require_mods": {
+      "quark",
+      "supplementaries",
+      {
+        "mod": "amendments",
+        "version": "1.21-1.0.0"
+      },
+      {
+        "mod": "jei",
+        "version": "[1.19-1.0.0, 1.20-2.0.0)"
+      }
+    }
+
+  }
+}
+```
+
+Or with an expression
+
+```
+{
+  "polytone_conditions": "dateYear() == 2026 && condition('my_pack:my_condition') && !modLoaded('randomium')"
+}
 
 
 ## Separate Transforms Model on Fabric
