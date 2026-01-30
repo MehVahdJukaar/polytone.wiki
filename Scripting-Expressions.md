@@ -17,8 +17,8 @@ This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Ja
 
 Here is an example that uses the expression system to do something complex:
 
-**Note** that this wiki page has **new lines characters** JUST for visibility sake. 
-You **have to remove them** for it to be valid json syntax unfortunately.
+**NOTE** that this wiki page has **new lines characters** JUST for visibility sake. 
+You **have to REMOVE them** for it to be valid json syntax unfortunately.
 
 ```JavaScript
 {
@@ -308,7 +308,7 @@ These dont need a context and can be called directly. Also listed are some const
 | alpha(color: double)      | double     | Alpha component of ARGB color (0–1) |
 | color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
 | colormap(colormapName: String, x: int, y: int, z: int, tintIndex: int) | int | Samples a custom colormap at the specific position and with the specific tint index provided. last 4 parameters are optional |
-
+| config(configId : string) | string / number| Config value of the custom [Polytone Config](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Configs) |
 
 ### Global Expressions
 
