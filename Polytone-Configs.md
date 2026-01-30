@@ -1,14 +1,58 @@
 # Polytone Configs
 
-Just like any other entries these are found in the a folder, this time called `polytone_configs`.
+Configuration Entries allow you to define adjustable options for Polytone using JSON files. These options can be numeric sliders or string selections, and they are stored in the `config_entries` folder of your resource pack, for instance in `assets/[namespace]/polytone/config_entries/[config name].json`.
 
-Here each file can be of two types: a string config or a number config. These can have any namespace.
+## JSON Structure
 
-Here is an example for both. Most fields are optional.
+Configuration entries have two primary formats: **NumberConfig** and **StringConfig**.
+
+### 1. NumberConfig
+
+| attribute name | explanation |
+|----------------|-------------|
+| `value_translation` | Optional translation key for the UI label |
+| `default_value` | Default numeric value |
+| `min` | Optional minimum value (default `0`) |
+| `max` | Optional maximum value (default `1`) |
+| `step` | Optional increment step for sliders (default `0.1`) |
+
+### 2. StringConfig
+
+| attribute name | explanation |
+|----------------|-------------|
+| `value_translation` | Optional translation key for the UI label |
+| `default_value` | Default string value |
+| `allowed_values` | List of allowed string options |
+
+
+Example:
 
 ```json
-
-
-
+{
+   "default_value": 0.5,
+   "min": 0.0,
+   "max": 1.0,
+   "step": 0.05
+}
 
 ```
+
+## Translation Keys
+
+To have proper translation working you'll need to add the following lines to your language file
+- `config.[your_namespace].[your_config_name]` for the config title
+- `config.[your_namespace].[your_config_name].tooltip` for the config tooltip
+- additionally whatever key you have added in in `value_translation`. This translation can for instance contain something like `%s blocks` as an example.
+
+
+## Usage
+
+To use these configs inside your [Scripting Expressions](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions), simply use the `config(id)` global function. This can be used as such
+
+```json
+{
+  "some_exp_value": "5 + config('my_namespace:my_config')"
+}
+```
+
+Additionally you can also use these configs DIRECTLY inside the pack overlay system `polytone_condition` extensions explained on the [Tweaks ](https://github.com/MehVahdJukaar/polytone/wiki/Tweaks)page.
