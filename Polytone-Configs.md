@@ -8,7 +8,7 @@ Configs can be used in _Scripting Expressions_, _Polytone Files Conditions_ and 
 
 This feature is **1.21.11+ only** for now.
 
-<img width="680" height="166" alt="image" src="https://github.com/user-attachments/assets/fd51c9b7-9edd-448a-a28b-786a46d2025d" />
+<img width="663" height="144" alt="image" src="https://github.com/user-attachments/assets/ff331b67-1c39-4922-b5d9-50ae3376428c" />
 
 ## Example Usage
 
