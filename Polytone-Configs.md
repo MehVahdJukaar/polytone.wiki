@@ -81,7 +81,7 @@ To have proper translation working you'll need to add the following lines to you
 - additionally whatever key you have added in in `value_translation`. This translation can for instance contain something like `%s blocks` as an example.
 
 
-## Usage
+## General Usage
 
 To use these configs inside your [Scripting Expressions](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions), simply use the `config(id)` global function. This can be used as such
 
@@ -91,4 +91,4 @@ To use these configs inside your [Scripting Expressions](https://github.com/MehV
 }
 ```
 
-Additionally you can also use these configs DIRECTLY inside the pack overlay system `polytone_condition` extensions explained on the [Tweaks](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks)page.
+Additionally you can also use these configs DIRECTLY inside the pack overlay system `polytone_condition` extensions explained on the [Tweaks](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks) page or as shown on the example here uptop.
