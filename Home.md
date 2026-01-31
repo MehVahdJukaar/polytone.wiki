@@ -119,7 +119,11 @@ If you ever find yourself wanting to reference an object from another mod in the
 {
    "require_mods": [
      "create",
-     "quark"
+     "quark",
+     {
+       "mod": "jei",
+       "version": "[1.0.0,2.0.0)"
+     }
    ]
 }
 ```
@@ -143,13 +147,23 @@ or in properties
 polytone_ignore = true 
 ```
 
-You can also specify MC version in your conditions as such.
+You can also specify MC version in your conditions as such. Tho this is redundant as you can do the same with the `required_mods` block
 
 ```json
 {
   "version": "[1.20, 1.21.1)" 
 }
 ```
+
+Finally you can also use [Polytone Configs](https://github.com/MehVahdJukaar/polytone/wiki/Polytone-Configs) here. See the appropriate wiki page for more info. You simply reference your config by ID. Said config will then appear under the resource pack meny _brush_ button (1.21.11+).
+
+```json
+{
+  "require_config": "my_cool_pack:my_boolean_config" 
+}
+```
+
+
 
 ### Priority
 
