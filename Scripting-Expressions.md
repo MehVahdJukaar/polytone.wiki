@@ -323,7 +323,8 @@ These are accessible anywhere just like math ones
 | dateDay() | int | Current system day |
 | dateHour() | int | Current system hour |
 | dateMinute() | int | Current system minute |
-| dateTime() | int | current system time |
+| dateTime() | int | Current system time |
+| modLoader() | string | Current Mod Loader |
 
 ### Global Expressions
 
