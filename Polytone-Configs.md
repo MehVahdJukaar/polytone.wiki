@@ -6,6 +6,31 @@ To access the configs simply click the paintbrush **Button **on the **Resource P
 
 This feature is **1.21.11+ only** for now.
 
+## Example Usage
+
+Here is a quick example of how to _use_ a config in `pack.mcmeta`.
+See the Tweaks section for more info.
+
+```json
+{
+  "pack": {
+    "description": "some pack",
+  },
+  "overlays": {
+   "entries": [
+     {
+       "polytone_condition": {
+          "require_config": "my_pack:my_config"
+       },
+       "directory": "overlay_dir",
+       "formats": [34, 34]
+     }
+    ]
+  }
+}
+
+```
+
 ## JSON Structure
 
 Configuration entries have two primary formats: **NumberConfig** and **StringConfig**.
