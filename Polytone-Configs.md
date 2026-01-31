@@ -4,7 +4,7 @@ Configuration Entries allow you to define adjustable options for Polytone using 
 
 To access the configs simply click the _Paintbrush Button_ on the **Resource Pack Screen** bottom right corner.
 
-Configs can be used in _Scripting Expressions_, `Polytone Files Conditions` and in _Pack Overlays_.
+Configs can be used in _Scripting Expressions_, _Polytone Files Conditions_ and in _Pack Overlays_.
 
 This feature is **1.21.11+ only** for now.
 
