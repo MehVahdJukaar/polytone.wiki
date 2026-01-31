@@ -9,7 +9,7 @@ This feature is **1.21.11+ only** for now.
 ## Example Usage
 
 Here is a quick example of how to _use_ a config in `pack.mcmeta`.
-See the Tweaks section for more info.
+See the [Tweaks](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks) section for more info.
 
 ```json
 {
