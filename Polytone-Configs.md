@@ -53,7 +53,7 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
 | `default_value` | Default string value |
-| `allowed_values` | List of allowed string options |
+| `allowed_values` | List of allowed string options. i.e: `["big", "medium", "small"]` |
 
 ### Boolean Config
 
