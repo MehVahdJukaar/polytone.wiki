@@ -8,6 +8,8 @@ Configs can be used in _Scripting Expressions_, _Polytone Files Conditions_ and 
 
 This feature is **1.21.11+ only** for now.
 
+<img width="680" height="166" alt="image" src="https://github.com/user-attachments/assets/fd51c9b7-9edd-448a-a28b-786a46d2025d" />
+
 ## Example Usage
 
 Here is a quick example of how to _use_ a config in `pack.mcmeta`.
