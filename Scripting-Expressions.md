@@ -324,7 +324,7 @@ These are accessible anywhere just like math ones
 | dateHour() | int | Current system hour |
 | dateMinute() | int | Current system minute |
 | dateTime() | int | Current system time |
-| modLoader() | string | Current Mod Loader |
+| modLoader() | string | Current Mod Loader. Can be `Fabir` or `Neoforge` |
 
 ### Global Expressions
 
