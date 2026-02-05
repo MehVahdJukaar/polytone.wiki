@@ -38,10 +38,10 @@ Each _Modifier_ will be covered in detail in a dedicated wiki page.
 
 ## Preliminary Concepts
 
-Expand this section to read about some **IMPORTANT** preliminary concepts that are needed when using the mod.
+Expand this section to read about some **IMPORTANT** [preliminary concepts](https://github.com/MehVahdJukaar/polytone/wiki#resource-packs) that are needed when using the mod.
 
 <details>
-  <summary>**CLICK ME**!</summary>
+  <summary>CLICK ME!</summary>
 
 ### Resource Packs
 
