@@ -163,6 +163,17 @@ Finally you can also use [Polytone Configs](https://github.com/MehVahdJukaar/pol
 }
 ```
 
+**NOTE on 1.21.11+**:
+
+In versions greater than 1.21.11 condition fields should be put in the `polytone_condition` field inside each json instead of being loose.
+The `polytone_condition` also supports an expression like such:
+
+```json
+{
+  "polytone_condition": "dateYear() == 2026 && modLoader() == 'neoforge'" 
+}
+```
+
 
 
 ### Priority
