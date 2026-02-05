@@ -166,7 +166,7 @@ Finally you can also use [Polytone Configs](https://github.com/MehVahdJukaar/pol
 **NOTE on 1.21.11+**:
 
 In versions greater than 1.21.11 condition fields should be put in the `polytone_condition` field inside each json instead of being loose.
-The `polytone_condition` also supports an expression like such:
+The `polytone_condition` also supports a [Scripting Eexpression](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions) like such:
 
 ```json
 {
