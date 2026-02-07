@@ -64,13 +64,19 @@ Here's an example of how a basic modifier could look
   ],
   "additions": [
     {
-      "items": "minecraft:diamond",
-      {
+      "items":[
+       "minecraft:diamond",
+       {
         "id":"minecraft:diamond_hoe",
         "components":{
           "minecraft:custom_name":"\"bro\""
         }
-      }
+       }
+      ]
+    },
+    {
+      "items": "Minecraft:dirt"
+      
     }
   ],
   "after_tabs": [
