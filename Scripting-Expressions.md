@@ -184,6 +184,7 @@ The functions from Positional Context are also included in this but wont be repo
 | height() | double | Bounding box height |
 | width() | double| Bounding box width |
 | eyeHeight() | double | eye height |
+| owner() | Entity Context / null | Another entity context of the entity that owns this entity, used for pets and projectiles. Can be null so you must check for that |
 
 ### Particle Context
 
