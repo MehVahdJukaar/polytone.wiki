@@ -19,11 +19,17 @@ Here is a TLDR example:
 
 Item:
 ```json
-"some_item_field": "minecraft:dirt"```
+{
+ "some_item_field": "minecraft:dirt"
+}
+```
 
 ItemStack:
 ```json
-"some_itemstack_field": {"id":"miecraft:dirt", "count": 1, "components": {} }```
+{
+ "some_itemstack_field": {"id":"miecraft:dirt", "count": 1, "components": {} }
+}
+```
 
 
 ## Getting Started
