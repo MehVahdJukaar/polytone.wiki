@@ -16,6 +16,7 @@ An _Item Stack_ is a game object that contains an item + its count + its NBT / C
 This concept is explained on the Official Minecraft wiki and is used in many places such as in Loot Tables or Recipes. 
 
 Here is a TLDR example:
+
 Item:
 `json
 "some_item_field": "minecraft:dirt"`
