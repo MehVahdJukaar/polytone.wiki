@@ -14,10 +14,12 @@ This feature allows you to edit the content of a creative tab. This inclues:
 
 An _Item Stack_ is a game object that contains an item + its count + its NBT / Components. Tab modifiers can add these to creative tabs.
 This concept is explained on the Official Minecraft wiki and is used in many places such as in Loot Tables or Recipes. 
+
 Here is a TLDR example:
 Item:
 `json
 "some_item_field": "minecraft:dirt"`
+
 ItemStack:
 `json
 "some_itemstack_field": {"id":"miecraft:dirt", "count": 1, "components": {} }`
