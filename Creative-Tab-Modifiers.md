@@ -37,7 +37,7 @@ Here are all the parameters that you can include in your modifier. All fields ar
 
 | field | explanation|
 |---|----|
-|`icon`| An ItemStack. Will modify the tab icon |
+|`icon`| An Item or ItemStack. Will modify the tab icon |
 |`can_scroll`| If tab can scroll or not|
 |`show_title`| If tab has a title or not|
 |`name`| A Component. Tab name|
