@@ -419,6 +419,8 @@ Render Types can be one of the following `cutout`, `solid`, `translucent`. If yo
 }
 ```
 
+## Can Occlude
+This is a simple `true` | `false` boolean that determines if the block can affect ambient occlusion of nearby blocks.
 
 ## Map Color
 
