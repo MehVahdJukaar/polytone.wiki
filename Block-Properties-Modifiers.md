@@ -420,7 +420,7 @@ Render Types can be one of the following `cutout`, `solid`, `translucent`. If yo
 ```
 
 ## Can Occlude
-This is a simple `true` | `false` boolean that determines if the block can affect ambient occlusion of nearby blocks.
+This is a simple `true` | `false` boolean that determines if the block can hide nearby block faces. Experimental, might alter behavior of some blocks in single player. Use with care.
 
 ## Map Color
 
