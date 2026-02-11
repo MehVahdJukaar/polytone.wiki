@@ -77,7 +77,7 @@ Example:
    "max": 1.0,
    "step": 0.05,
    "presets": {
-     "performance:" 0,
+     "performance": 0,
      "pretty": 0.9
    }
 }
