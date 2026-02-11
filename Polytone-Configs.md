@@ -45,6 +45,7 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
 | `default_value` | Default numeric value |
+| `presets` | Optional set of string to number values representing the value presets |
 | `min` | Optional minimum value (default `0`) |
 | `max` | Optional maximum value (default `1`) |
 | `step` | Optional increment step for sliders (default `0.1`) |
@@ -54,6 +55,7 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 | attribute name | explanation |
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
+| `presets` | Optional set of string to string values representing the value presets |
 | `default_value` | Default string value |
 | `allowed_values` | List of allowed string options. i.e: `["big", "medium", "small"]` |
 
@@ -62,6 +64,7 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 | attribute name | explanation |
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
+| `presets` | Optional set of string to string values representing the value presets |
 | `default_value` | Default booelan value |
 
 
@@ -72,7 +75,11 @@ Example:
    "default_value": 0.5,
    "min": 0.0,
    "max": 1.0,
-   "step": 0.05
+   "step": 0.05,
+   "presets": {
+     "performance:" 0,
+     "pretty": 0.9
+   }
 }
 
 ```
