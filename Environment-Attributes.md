@@ -23,7 +23,7 @@ Many of the information here will relay you as the info provided will not be exh
 
 ## Example, TLDR:
 
-Given this page is very dense of information, to show that this isnt rocket science, here's a quick example of how a Biome Modifier `attribute_modifier` field might look like:
+Given this page is very information dense, to show that this isn't rocket science, here's a quick example of how a Biome Modifier `attribute_modifier` field might look like:
 
 ```json
 "attributes_modifiers": {
