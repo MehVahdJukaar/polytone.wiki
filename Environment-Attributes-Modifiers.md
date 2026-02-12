@@ -49,7 +49,7 @@ This modifier will target a particular biome and do the following:
 
 
 
-## Types
+## Environment Attribute Types
 
 As mentioned previously the system core idea is to allow customization of various ingame attributes. 
 These are called `EnvironmentAttribute`s.
