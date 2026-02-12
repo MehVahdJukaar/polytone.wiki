@@ -1,6 +1,6 @@
 # Environment Attributes
 
-Environment attributes are a very powerful Vanilla Minecraft concept added in 1.21.11 which allow to customize many of the game parameters (called `EnvironmentAttribute`) through a standardized an unified and modular system that automatically supports both Spacial and Temporal Lerp of its attributes.
+Environment attributes are a very powerful Vanilla Minecraft concept added in 1.21.11 which allow to customize many of the game parameters (called `EnvironmentAttribute`) through a standardized, unified and modular system that automatically supports both Spacial and Temporal Lerp of its attributes.
 
 Polytone makes uses of this system to allow arbitrary client-sided customization of the game `EnvironmentAttribute`s through designated fields in `BiomeModifiers` and `DimensionModifiers`.
 
@@ -10,6 +10,7 @@ Some example are allowing customization of:
 - sun angle
 - cloud height
 - sunset color 
+- much much more
 
 The strenght of the system is its MODULARITY, allowing different effect to be applied one ontop of the other.
 As a concrete example, imagine you have a certain dimension and a biome. You want the _base_ sky color to be defined by the biome, then make it _get more blue_ in your particular dimension only and then _make it get darker_ when it rains ontop of that. All those effects will stack one after the other and blend automatically.
