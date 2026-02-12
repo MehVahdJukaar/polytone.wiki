@@ -45,6 +45,7 @@ This modifier will target a particular biome and do the following:
 - multiply the cloud height level by 2.
 - Assign the value gotten from our own colormap `my_pack:swamp_sky_color` to the sky_color at that position (See Colormaps Section)
 - Setting to a random value to `sun_angle` using a `Math Expression` (See Math Expresison Section)
+- all modifications are applied to the `base` layer as a Layer has not been specified. More on this below
 
 
 
