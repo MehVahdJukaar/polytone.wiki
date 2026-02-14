@@ -325,6 +325,7 @@ These are accessible anywhere just like math ones
 | dateHour() | int | Current system hour |
 | dateMinute() | int | Current system minute |
 | dateTime() | int | Current system time |
+| dateDayOfTheYear() | int | Current system day of year |
 | modLoader() | string | Current Mod Loader. Can be `Fabric` or `Neoforge` |
 
 ### Global Expressions
