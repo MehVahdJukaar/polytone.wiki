@@ -28,6 +28,10 @@ Having trouble following this wiki? Check out the mod example pack [HERE](https:
 
 Direct Download [HERE](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip)
 
+Note that example pack just contains examples on a few concept. The wki is more rich in information. Still it should give you an idea of how stuff can be setup.
+
+Finally, when in doubt, I suggest taking a look at the Existing Packs section on the curseforge page to see how other people have been doing stuff.
+
 ## How it works
 
 The mod works by having _Modifier_ objects defined in .json files.
