@@ -25,6 +25,7 @@ Here are all the parameters that you can include in your modifier. Only `texture
 
 |parameter | type| explanation|
 |--|--|--|
+|`texture` | Resource Location or Regex string(1.21.11+) | Texture ID to target |
 |`x_inc`| integer | How much the sprite should be moved on x axis |
 |`y_inc`| integer | How much the sprite should be moved on y axis |
 |`width_inc`|integer| How much the sprite width should be increased|
