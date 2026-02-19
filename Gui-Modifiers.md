@@ -210,7 +210,7 @@ Sprites are useful for appending further textures in inventories, they use "x", 
 'depth' (1.21.8 +) depth positon in gui render stack. See the `Depth Target` section
 `width` and `height` determine the size of your sprite, it is recommended to use the actual size of your texture to get accurate pixel sizes.  
 
-The `texture` path is the same as in vanilla, pointing to a .png in your `assets/textures/gui/sprites` folder. 
+The `texture` path is the same as in vanilla, so it's a relative path pointing to a .png in your `assets/textures/gui/sprites` folder. 
 
 **NOTE**: It MUST be in that folder or one of its subfolder.
 
