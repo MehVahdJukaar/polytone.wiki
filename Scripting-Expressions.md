@@ -24,11 +24,11 @@ You **have to REMOVE them** for it to be valid json syntax unfortunately.
 {
  "some_expression_in_modifiers": "
 
-    var t = global.getTime();
+    t = global.getTime();
 
-    var r = 0.5;
-    var g = 0.5;
-    var b = 0.5;
+    r = 0.5;
+    g = 0.5;
+    b = 0.5;
 
     if (player.speed() > 0.3) {
         r = 1.0;
