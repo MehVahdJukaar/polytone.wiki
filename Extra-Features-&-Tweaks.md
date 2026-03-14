@@ -59,6 +59,8 @@ Here's an example blockstate file:
 
 ## Conditional Pack Overlays
 
+**1.21.11+**
+
 Polytone adds a new field `polytone_condition` to your pack overlays. This is similar to the neoforge `neoforge:conditions` field which you can already use to make your overlays not load under certain conditions.
 
 The polytone field is special as it is shared across loaders and also supports intricate logic throuhg the use of expressions. 
