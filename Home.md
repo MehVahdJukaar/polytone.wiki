@@ -40,7 +40,7 @@ There can be more than one of these per game oblect.
 
 Each _Modifier_ will be covered in detail in a dedicated wiki page.
 
-## Preliminary Concepts
+## Preliminary Concepts (Click the spoiler!)
 
 Expand this section to read about some **IMPORTANT** [preliminary concepts](https://github.com/MehVahdJukaar/polytone/wiki#resource-packs) that are needed when using the mod.
 
