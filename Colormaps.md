@@ -12,6 +12,10 @@ If you are using (some versions of) Sodium, due to [this issue](https://github.c
 
 Consider using Embeddium (fabric) instead.
 
+### Reminder
+
+REMEMBER TO ADD TINT INDEX TO YOUR MODELS!
+
 ## Usage
 
 Colormaps are composed of 1 or 2 objects depending on their type: a `.png` texture and a `.json` configuration file.
