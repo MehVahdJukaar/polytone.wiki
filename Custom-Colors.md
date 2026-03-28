@@ -343,4 +343,18 @@ The content here will actually be an Expression that can use the `TIME` and `POS
 
 ## Environment
 
-Just contains `environment.flash` which sets the lightinig flash color. 1.21.11 only
+This is 1.21.11+ only.
+
+This is a misc category that contains some colors and other parameters. Here is an example:
+
+```json
+{
+  "environment": {
+     "sky_flash": "0xff00ffff",
+     "void_darkness_offset": 40,
+     "horizon_height": 70
+  }
+}
+
+```
+These control respectively the sky flash color, the void darkness effect offset from min y and the level horizon height.
