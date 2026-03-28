@@ -341,6 +341,26 @@ The content here will actually be an Expression that can use the `TIME` and `POS
 }
 ```
 
+## Special Grass Color
+
+This section is 1.21.11 and is discouraged. Try to use Colormaps in Block Modifiers when you can.
+What this does is much simpler and closer to vanilla logic. For more control use colormaps together with Block Modifiers.
+The 3 colors here define alter the hardcoded vanilla special grass colors (which can be disabled with Block Modifiers) and that just affect dark oak and swamp coloring.
+
+```json
+{
+ "special_grass_color":{
+   "swamp_dark": -1,
+   "swamp_light": -1,
+   "dark_forest": "0xff00ffff"
+ }
+
+}
+
+```
+
+
+
 ## Environment
 
 This is 1.21.11+ only.
