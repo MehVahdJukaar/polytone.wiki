@@ -21,10 +21,12 @@ The polytone file is super simple and can look like this
 
 ```json
 {
-  "post_chain": "minecraft:creeper"
+  "post_chain": "minecraft:creeper",
+  "activation_condition": "g.dimensionType() == "minecraft:overworld"
 }
 ```
 this will simply apply the existing creeper post chain to the game.
+Activation Condition field is optional.
 
 Multiple post chains can be applied by different packs so be sure to make use of polytone configs and polytone priority fields that are explained on the main page to make sure the order in which they render is what you want.
 
