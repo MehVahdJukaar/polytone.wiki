@@ -1,0 +1,48 @@
+# Custom Post Shaders
+
+
+<img width="1956" height="1033" alt="image" src="https://github.com/user-attachments/assets/3d695650-a699-4578-afb2-73d6d5619e2f" />
+
+Example image of a custom screen space godray shader added in the [Sample Pack](https://github.com/MehVahdJukaar/polytone/tree/1.21.11) as an example.
+
+
+This feature lets you add custom post shaders to the game. 
+
+To do so you'll need 3 files:
+- polytone post shader file in `[pack namespace]/polytone/post_shaders`
+- post chain vanilla file in `[pack namespace]/post_effect`
+- additional shadaer files in `[pack namespace]/shaders/post`
+
+
+The polytone file is super simple and can look like this
+
+```json
+{
+  "post_chain": "minecraft:creeper
+}
+```
+this will simply apply the existing creeper post chain to the game.
+
+Refer to the mc wiki for info on how to construct those 2.
+
+
+
+
+# Extra Shader Uniforms
+
+Polytone adds new uniforms to your post shaders.
+These work on ANY post shaders and can be aded as follows by adding the following block to your shader file.
+
+Once added you can then use those parameters. They are very useful to construct extra effects using matrices that are usually only available in core shaders.
+
+```glsl
+
+layout (std140) uniform PolyGlobals {
+    mat4 PolyProjMat;
+    mat4 PolyModelViewMat;
+    float PolySunAngle;
+};
+
+
+
+```
