@@ -26,6 +26,8 @@ The polytone file is super simple and can look like this
 ```
 this will simply apply the existing creeper post chain to the game.
 
+Multiple post chains can be applied by different packs so be sure to make use of polytone configs and polytone priority fields that are explained on the main page to make sure the order in which they render is what you want.
+
 Refer to the mc wiki for info on how to construct those 2.
 
 
