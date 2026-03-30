@@ -21,7 +21,7 @@ The polytone file is super simple and can look like this
 
 ```json
 {
-  "post_chain": "minecraft:creeper
+  "post_chain": "minecraft:creeper"
 }
 ```
 this will simply apply the existing creeper post chain to the game.
