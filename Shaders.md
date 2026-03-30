@@ -1,5 +1,6 @@
 # Custom Post Shaders
 
+This feature is 1.21.11+
 
 <img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/3d695650-a699-4578-afb2-73d6d5619e2f" />
 
