@@ -115,7 +115,9 @@ Available on all expressions.
 | time()                 | double     | Current game time in ticks |
 | dayTime() | double | Current day time in ticks |
 | season()               | String     | Current season name, if a season mod is present |
-| seasonNumber()         | float      | Current season number. 0-1 |
+| seasonNumber()         | double      | Current season number. 0-1 |
+| skyType() | | int | Sky type of current dimension. 1 for overworld, 2 for end, 0 for none|
+| dimensionType() | String | Name of current dimension |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
 
