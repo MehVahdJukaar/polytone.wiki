@@ -33,7 +33,7 @@ Refer to the mc wiki for info on how to construct those 2.
 Polytone adds new uniforms to your post shaders.
 These work on ANY post shaders and can be aded as follows by adding the following block to your shader file.
 
-Once added you can then use those parameters. They are very useful to construct extra effects using matrices that are usually only available in core shaders.
+Once added you can then use those parameters. They are very useful to construct extra effects using matrices that are usually only available in core shaders. For example you can use the World projection matrix, `PolyProjMat`
 
 ```glsl
 
