@@ -156,7 +156,7 @@ This is Experimental
 
 **NOTE**: this section is only usable for BY_REFERENCE colormaps. This means you'll first need to define some colormaps in the colormap folder and them group them in a compound block in your polytone file (like block modifiers), Unlike indexed ones described above which can also be inlined diectly.
 
-Biome Compound colormaps are used to assing a _Different Colormap_ to each `biome`, separately. This differs from using a sampler as the physical colormap image per biome will be different. This system is also what the mod constructs internally when you specify a colormap in biome modifiers (WIP).
+Biome Compound colormaps are used to assing a _Different Colormap_ to each `biome`, separately. This differs from using a sampler as the physical colormap image per biome will be different. 
 
 Here's an example colormap snipped. Note as mentioned above this will go into a dimension modifier field that accepts a colormap.
 ```json
