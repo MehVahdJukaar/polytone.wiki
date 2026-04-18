@@ -136,7 +136,7 @@ Then you will have to place the relevant textures in that same folder using the 
 Note however that inlining is NOT RECCOMENDED if you are using the SAME COLORMAP MULTIPLE TIMES.
 This is because the game will create MULTIPLE Colormap instances which needlessly wastes resources. Expecially relevant if those maps have Biome Blend on.
 
-### Compound Colormaps by Biome
+### Compound Colormaps by Tint Index
 
 **NOTE**: this section is only usable for INLINED(deprecated) and BY_REFERENCE colormaps in BLOCK MODIFIERS or ITEM MODIFIERS
 
@@ -150,11 +150,11 @@ Here's an example that assings the first colormap to tint index 1 and the second
 }
 ```
 
-### Compound Colormaps by Tint Index
+### Compound Colormaps by Biome
 
 This is Experimental
 
-**NOTE**: this section is only usable for BY_REFERENCE colormaps in BLOCK MODIFIERS or DIMENSION MODIFIERS. This means you'll first need to define some colormaps in the colormap folder and them group them in a compound block in you dimension modifiers/block modifiers, Unlike indexed ones described above which can also be inlined diectly.
+**NOTE**: this section is only usable for BY_REFERENCE colormaps. This means you'll first need to define some colormaps in the colormap folder and them group them in a compound block in your polytone file (like block modifiers), Unlike indexed ones described above which can also be inlined diectly.
 
 Biome Compound colormaps are used to assing a _Different Colormap_ to each `biome`, separately. This differs from using a sampler as the physical colormap image per biome will be different. This system is also what the mod constructs internally when you specify a colormap in biome modifiers (WIP).
 
