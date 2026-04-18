@@ -136,7 +136,7 @@ Then you will have to place the relevant textures in that same folder using the 
 Note however that inlining is NOT RECCOMENDED if you are using the SAME COLORMAP MULTIPLE TIMES.
 This is because the game will create MULTIPLE Colormap instances which needlessly wastes resources. Expecially relevant if those maps have Biome Blend on.
 
-### Compound Colormaps by Tint Index
+### Compound Colormaps by Biome
 
 **NOTE**: this section is only usable for INLINED(deprecated) and BY_REFERENCE colormaps in BLOCK MODIFIERS or ITEM MODIFIERS
 
