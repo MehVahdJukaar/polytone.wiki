@@ -87,6 +87,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`tick_interval`| Integer value. Every how many ticks the particle tick logic should run. Advanced one, leave alone | 1 |
 |`kill_on_contact`|Boolean value. Wether particle will despawn when colliding with anything. Collision will only occur when it has physics| `false` |
 |`kill_when_still`|Boolean value. Wether particle will despawn when not moving. Will only occur when it has physics| `true` |
+|`kill_when_not_in_view` |Boolean value. Wether particle will despawn when not in view| `true` |
 |`liquid_affinity`| Where this particle can exist in liquids or not. Can be `non_liquids`, `liquids` or `any`|`any`|
 |`initializer`| Particle initial parameters. See below for explanation | null |
 |`ticker`| Particle ticker. How the particle parameters change with time| null |
