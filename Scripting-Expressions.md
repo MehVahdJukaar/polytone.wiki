@@ -153,10 +153,10 @@ The section itself contains a lot of functions that query the world for attribut
 | blockEntity()                     | String     | Name of the block entity, or "null" |
 | environmentAttribute(attributeName: String) | String - number| Value of a named environment attribute at the current position |
 
-### Entity / Player Context
+### Entity Context
 
-Called `player` or shorthand `p`; available in every expression type.
-This type is also used for Entity Context, called `object`or `o`, just available in Entity Modifiers Expressions.
+
+This type is used for Entity Context, called `object`or `o`, just available in Entity Modifiers Expressions.
 Here is its complete API.
 The functions from Positional Context are also included in this but wont be reported below.
 
@@ -187,6 +187,19 @@ The functions from Positional Context are also included in this but wont be repo
 | width() | double| Bounding box width |
 | eyeHeight() | double | eye height |
 | owner() | Entity Context / null | Another entity context of the entity that owns this entity, used for pets and projectiles. Can be null so you must check for that |
+
+
+### Player Context
+Called `player` or shorthand `p`; available in every expression type.
+
+It can use EVERYTHING described in Entity Context PLUS these:
+
+
+| Function | Return Type | Description / Notes |
+|------------------------|------------|-------------------|
+| itemUsedTicks()                   | int     | Item use ticks |
+| itemUsed() | string | Item used |
+
 
 ### Particle Context
 
