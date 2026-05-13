@@ -106,7 +106,7 @@ If you instead wish to _Copy_ an existing particle behavior (with different spri
 ```
 
 
-If you want to use the 'custom' rotation mode here is its syntax. All params are optional. (1.21+).
+If you want to use the 'custom' rotation mode here is its syntax. All params are optional. (1.21+). This will set the rotation of the quad to the 3 specific angles you specify.
 
 ```json
 {
@@ -116,6 +116,17 @@ If you want to use the 'custom' rotation mode here is its syntax. All params are
   }
 }
 ```
+Alternatively you can specify a forward fector that the particle will align to, while also facing the camera on the remaining degree of freedom like this (1.21.11+)
+```json
+{
+  "rotation_mode": {
+    "x_forward": "1.5",
+    "z_forward": "o.age * 2"
+  }
+}
+```
+
+
 Information below will now only be relevant to the _Full Custom_ type
 
 ## Initializer
