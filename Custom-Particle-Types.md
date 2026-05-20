@@ -95,6 +95,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`tick_rate`| After how many ticks the tick logic runs. Generally just used for optimization purposes | 1 |
 |`exclusion_radius`| Radius in which this particle won't spawn if another particle of the same type is aleady present | 0 |
 |`force_spawn`| makes this particle ignore the player proximity check when spawning| false |
+|`can_unstick`| makes particles not freeze permanently after landing on a surface| false |
 |`particle_emitters`| A list of Particle Particle Emitters to run each tick | empty|
 
 If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler syntax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`. Please note that particles with copied behaviour cannot be modified by most other parameters.
