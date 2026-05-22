@@ -59,7 +59,7 @@ layout (std140) uniform PolyGlobals {
 
 ## Expression-Driven Uniforms
 
-You can define custom per-effect float uniforms driven by Polytone expressions directly in your polytone post shader file. This gives you full control over shader parameters at runtime — no need to hardcode values.
+You can define custom per-effect float uniforms driven by Polytone expressions directly in your polytone post shader file. This gives you full control over shader parameters at runtime thanks to the use of scripting expressions (see their page).
 
 Add an `expression_uniforms` map to your polytone post shader JSON:
 
