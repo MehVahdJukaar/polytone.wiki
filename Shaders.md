@@ -66,7 +66,6 @@ Add an `expression_uniforms` map to your polytone post shader JSON:
 ```json
 {
   "post_chain": "my_namespace:my_effect",
-  "activation_condition": "g.dimensionType() == \"minecraft:overworld\"",
   "expression_uniforms": {
     "MyIntensity": "sin(g.time * 0.05) * 0.5 + 0.5",
     "PlayerHealth": "p.health / p.maxHealth",
