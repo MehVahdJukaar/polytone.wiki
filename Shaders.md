@@ -85,3 +85,7 @@ layout (std140) uniform MyIntensity {
 You can then use `value` anywhere in that shader pass. The expression is re-evaluated every frame, so the uniform updates continuously.
 
 Expressions have access to all the standard Polytone variables: `g` (global), `p` (player), `c` (camera), `random`, math functions, and any global expressions you have defined.
+
+### Pro tip
+
+Uniform expressions are calculated EVERY render tick. this makes them very expensive. Unless you need them to update in real time, consider using Global Expressions instead with possibly a low update rate. Then reference those values here in your uniforms.
