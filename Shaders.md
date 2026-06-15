@@ -12,20 +12,21 @@ Example image of a custom screen space godray shader added in the [Sample Pack](
 You can also try [this](https://legacy.curseforge.com/minecraft/texture-packs/sunbathing-godrays) texture pack I made here.
 
 
-This feature lets you add custom post shaders to the game. 
+This feature lets you add custom post shaders to the game.
 
 To do so you'll need 3 files:
-- polytone post shader file in `[pack namespace]/polytone/post_shaders`
+- polytone post chain file in `[pack namespace]/polytone/post_chains`
 - post chain vanilla file in `[pack namespace]/post_effect`
 - additional shadaer files in `[pack namespace]/shaders/post`
 
+NOTE: this folder used to be called `post_shaders`. It was renamed to `post_chains`, so be sure to update older packs.
 
 The polytone file is super simple and can look like this
 
 ```json
 {
   "post_chain": "minecraft:creeper",
-  "activation_condition": "g.dimensionType() == "minecraft:overworld"
+  "activation_condition": "g.dimensionType() == 'minecraft:overworld'"
 }
 ```
 this will simply apply the existing creeper post chain to the game.
@@ -51,11 +52,20 @@ layout (std140) uniform PolyGlobals {
     mat4 PolyProjMat;
     mat4 PolyModelViewMat;
     float PolySunAngle;
+    float PolyDayTime;
 };
 
 
 
 ```
+
+The available fields are:
+- `PolyProjMat` - the world projection matrix
+- `PolyModelViewMat` - the world model-view (camera) matrix
+- `PolySunAngle` - the sun angle, offset so that 0 points at the horizon
+- `PolyDayTime` - the current world day time (0-24000)
+
+These are bound as a single std140 UBO, so they must be declared in this exact order. You may declare only the leading fields you actually use (e.g. just `PolyProjMat`), but never reorder or skip a field in the middle.
 
 
 
@@ -84,10 +94,44 @@ layout (std140) uniform MyIntensity {
 };
 ```
 
-You can then use `value` anywhere in that shader pass. The expression is re-evaluated every frame, so the uniform updates continuously.
+You can then use `value` anywhere in that shader. The expression is re-evaluated every frame, so the uniform updates continuously.
+
+When declared on a post chain file, these uniforms are bound to every pass in the chain, and only while the chain is active (so a disabled `activation_condition` also stops the binds).
 
 Expressions have access to all the standard Polytone variables: `g` (global), `p` (player), `c` (camera), `random`, math functions, and any global expressions you have defined.
 
 ### Pro tip
 
 Uniform expressions are calculated EVERY render tick. this makes them very expensive. Unless you need them to update in real time, consider using Global Expressions instead with possibly a low update rate. Then reference those values here in your uniforms.
+
+
+# Expression Uniforms on Any Shader
+
+The `expression_uniforms` shown above only target post chains. You can also inject the same kind of expression-driven uniforms into ANY shader (core shaders, rendertypes, etc.), not just post passes.
+
+To do so add a file under `[pack namespace]/polytone/shader_effects/`. The file PATH determines which shader it targets, following the standard Polytone path convention. For example:
+
+```
+assets/minecraft/polytone/shader_effects/core/rendertype_solid.json
+```
+
+targets the shader `minecraft:core/rendertype_solid`.
+
+The file body is just the uniform map itself (no `expression_uniforms` wrapper, no `post_chain` field):
+
+```json
+{
+  "MyIntensity": "sin(g.time * 0.05) * 0.5 + 0.5",
+  "DayProgress": "g.dayTime / 24000.0"
+}
+```
+
+Each key is a UBO block name, declared in the target shader exactly as before:
+
+```glsl
+layout (std140) uniform MyIntensity {
+    float value;
+};
+```
+
+The uniforms are bound whenever a pipeline using that shader (matched by either its fragment or vertex shader id) renders. The same Pro tip applies: these evaluate every frame, so prefer Global Expressions for values that don't need per-frame updates.
