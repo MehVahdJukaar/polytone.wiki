@@ -38,7 +38,7 @@ Here's an example blockstate file:
 
 Polytone adds a custom blockstate model type, `polytone:expression`, that chooses which model to render per block position based on Polytone scripting expressions. This lets a single block display different models depending on biome, temperature, position, blockstate properties and so on.
 
-Use it as a variant `model` entry in a blockstate file. On NeoForge the type field is `type`; on Fabric use `fabric:type`.
+Use it as a variant `model` entry in a blockstate file. On NeoForge the type field is `type`; on Fabric use `fabric:type`. Please add both to support both loaders.
 
 The first `case` whose `when` expression evaluates to a non-zero (truthy) value wins. If none match, the `fallback` is used. Each `model` is a normal vanilla model reference, so it can be a single model or a weighted random list: you get context routing on the outside and vanilla per-position random variety on the inside.
 
