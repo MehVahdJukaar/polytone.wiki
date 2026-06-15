@@ -2,8 +2,6 @@
 
 This section contains extra customization features for block models, blockstates and item models which expand on existing vanilla concepts.
 
-For other misc tweaks (HUD hearts, leash texture, conditional overlays) see the [Extra Features & Tweaks](Improvements) page.
-
 As of now these include
 
 - Improved BlockState and Block Models
