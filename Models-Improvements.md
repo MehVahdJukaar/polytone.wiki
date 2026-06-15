@@ -34,7 +34,7 @@ Here's an example blockstate file:
 }
 ```
 
-## Expression-Driven Block Models
+## Expression-Driven Block Models (1.21.1+)
 
 Polytone adds a custom blockstate model type, `polytone:expression`, that chooses which model to render per block position based on Polytone scripting expressions. This lets a single block display different models depending on biome, temperature, position, blockstate properties and so on.
 
