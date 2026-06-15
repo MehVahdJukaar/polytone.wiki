@@ -2,7 +2,7 @@
 
 This feature is 1.21.1+
 
-NOTE: while this will work on 1.21.1, care should be taken to have shaders there in the correct 1.21.1 format, for intsnce they should be in the minecraft folder.
+NOTE: while this will work on 1.21.1, care should be taken to have shaders there in the correct 1.21.1 format, for instance they should be in the minecraft folder.
 
 This feature is a work in progress, more will come in the future.
 
