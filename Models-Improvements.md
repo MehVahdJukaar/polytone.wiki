@@ -49,7 +49,8 @@ An optional `selector` expression is evaluated once per position and its value i
   "variants": {
     "": {
       "type": "polytone:expression",
-      "selector": "TEMPERATURE",
+      "fabric:type": "polytone:expression",
+      "selector": "b.temperature()",
       "cases": [
         { "when": "v > 0.8", "model": { "model": "minecraft:block/red_sand" } },
         { "when": "v > 0.3", "model": [ { "model": "minecraft:block/sand" }, { "model": "minecraft:block/suspicious_sand" } ] }
@@ -59,6 +60,26 @@ An optional `selector` expression is evaluated once per position and its value i
   }
 }
 ```
+
+Example 2 with no selector
+
+```json
+{
+  "variants": {
+    "": {
+      "type": "polytone:expression",
+      "fabric:type": "polytone:expression",
+      "cases": [
+        { "when": "b.gemperature() > 0.8", "model": { "model": "minecraft:block/red_sand" } },
+        { "when": "b.biome == ìminecraft:forest'", "model": [ { "model": "minecraft:block/sand" }, { "model": "minecraft:block/suspicious_sand" } ] }
+      ],
+      "fallback": { "model": "minecraft:block/sand" }
+    }
+  }
+}
+```
+
+
 
 Expressions here have access to the standard block-context variables (biome, position, blockstate properties, etc.), same as colormaps. See the scripting expressions page for the full list.
 
