@@ -71,7 +71,7 @@ Example 2 with no selector
       "fabric:type": "polytone:expression",
       "cases": [
         { "when": "b.gemperature() > 0.8", "model": { "model": "minecraft:block/red_sand" } },
-        { "when": "b.biome == ìminecraft:forest'", "model": [ { "model": "minecraft:block/sand" }, { "model": "minecraft:block/suspicious_sand" } ] }
+        { "when": "b.biome == minecraft:forest'", "model": [ { "model": "minecraft:block/sand" }, { "model": "minecraft:block/suspicious_sand" } ] }
       ],
       "fallback": { "model": "minecraft:block/sand" }
     }
