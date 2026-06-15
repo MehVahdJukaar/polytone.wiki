@@ -1,4 +1,4 @@
-# Custom Post Shaders
+# Custom Post Shaders & Custom Shader Uniforms
 
 This feature is 1.21.1+
 
