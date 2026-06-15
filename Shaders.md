@@ -109,10 +109,10 @@ Uniform expressions are calculated EVERY render tick. this makes them very expen
 
 The `expression_uniforms` shown above only target post chains. You can also inject the same kind of expression-driven uniforms into ANY shader (core shaders, rendertypes, etc.), not just post passes.
 
-To do so add a file under `[pack namespace]/polytone/shader_effects/`. The file PATH determines which shader it targets, following the standard Polytone path convention. For example:
+To do so add a file under `[pack namespace]/polytone/shader_modifiers/`. The file PATH determines which shader it targets, following the standard Polytone path convention. For example:
 
 ```
-assets/minecraft/polytone/shader_effects/core/rendertype_solid.json
+assets/minecraft/polytone/shader_modifiers/core/rendertype_solid.json
 ```
 
 targets the shader `minecraft:core/rendertype_solid`.
