@@ -1,6 +1,6 @@
 # Entity Modifiers
 
-This is a new 1.21.11 feature (for now) that allows you to make **Entity Models** emit **Particles**
+This is a new 1.21.11+ feature (for now) that allows you to make **Entity Models** emit **Particles**
 
 <img width="618" height="361" alt="image" src="https://github.com/user-attachments/assets/0d6abef0-3868-4045-8934-75369119bde3" />
 
