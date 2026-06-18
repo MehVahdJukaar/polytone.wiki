@@ -40,6 +40,8 @@ Remember thar you can turn on or off interpolation depending on your needs.
 
 ## Block Model Biome Variant Textures
 
+**This feautre has been abandoned. Use Expression Driven Blockstates instead in the Models seciton. (1.21.11+)**
+
 Biome Variant Texture features allows users to define specific textures for a specific `Block Model` to have Variants based off the biome.
 
 ### Disclaimer
