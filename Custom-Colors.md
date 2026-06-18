@@ -382,7 +382,7 @@ These are global and not per dimension as thats how vanilla game has them setup.
 Default values are [204, 204, 255], 32 and 63 respectively.
 
 
-## Render Types
+## Render Types (1.21.11+)
 
 experimental section that swaps render type on some entities
 
