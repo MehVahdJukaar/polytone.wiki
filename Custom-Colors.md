@@ -380,3 +380,19 @@ This is a misc category that contains some colors and other parameters. Here is 
 These control respectively the sky flash color, the void darkness effect offset from min y and the level horizon height.
 These are global and not per dimension as thats how vanilla game has them setup. Moreover the last 2 don't affect superflat.
 Default values are [204, 204, 255], 32 and 63 respectively.
+
+
+## Render Types
+
+experimental section that swaps render type on some entities
+
+
+  ```json                                                                                                
+  {                                                                                                      
+    "render_type": {                                                                                     
+      "painting": "translucent"                                                                          
+    }                                                                                                    
+  }    
+```
+
+Valid values are translucent, cutout and solid
