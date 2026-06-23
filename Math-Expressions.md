@@ -1,6 +1,6 @@
 # Expressions
 
-This section has been replaced by [Scripting Expressions](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions) in 1.21.11+. While this feature has not been removed yet it's deprecated so refer to that page. That system is MUCH more powerful.
+This section has been replaced by [Scripting Expressions](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions) in 1.21.1+. While this feature has not been removed yet it's deprecated so refer to that page. That system is MUCH more powerful.
 
 Many aspects of polytone can support _Math Expression 'Scripting_'.
 This allows you to add simple math expressions in your jsons to define more intricate behaviors.
