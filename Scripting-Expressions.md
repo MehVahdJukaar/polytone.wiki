@@ -3,7 +3,7 @@
 Many of the mod systems can be customized with Expression values, allowing for arbitrary dynamic queries of game parameters.
 This system is VERY powerful but at the same time it's an avanced concept.
 
-Scripting Expressions are a 1.21.11+ concept (for now) which replace the old Math Expressions.
+Scripting Expressions are a 1.21.1+ concept which replace the old Math Expressions.
 
 
 Struggling with scripting? Fret not, AI is just right for tasks like this, you can try to copy this wiki and the relevant Modifiers sections (i.e. particle modifiers) into an AI Chatbot and ask it what to write.
