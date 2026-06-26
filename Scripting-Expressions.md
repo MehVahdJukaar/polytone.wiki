@@ -258,6 +258,8 @@ It includes all the functions from Positional Context.
 | detatched()                  | boolean    | True if camera is detached |
 | viewDistance()       | int        | Current render distance from game options |
 | fov() | double | Fov angle in degrees |
+| firstPerson() | bool | Helper. Similar to checking above or below |
+| type() | string | one of the 3 camera types: "first_person", "third_person_back" , "third_person_front"|
 | lookingToward(x: double, y: double, z: double) | Helper function that checks if a position is infront of the camera and within its FOV|
 
 ### Random Context
