@@ -1,4 +1,4 @@
-# Custom Particle Type
+# Custom Particle Types
 
 This feature allows you to create entirely NEW and unique particle or OVERRIDE existing ones.
 

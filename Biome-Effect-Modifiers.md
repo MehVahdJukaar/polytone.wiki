@@ -110,7 +110,7 @@ In this example fog end will decrease when weather is rainy
 
 (1.21.11+ only)
 
-Environment Attribute modifiers are a very powerful concept explained in detail in the [Environment Attributes](https://github.com/MehVahdJukaar/polytone/wiki/Environment-Attributes) Wiki page.
+Environment Attribute modifiers are a very powerful concept explained in detail in the [Environment Attributes](Environment-Attributes) Wiki page.
 
 These will allow you to edit a miriad of game parameters like fog, sun, stars, sky, cloud and much more in a modular and per biome fashion.
 

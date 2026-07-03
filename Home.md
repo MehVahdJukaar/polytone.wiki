@@ -40,18 +40,25 @@ There can be more than one of these per game oblect.
 
 Each _Modifier_ will be covered in detail in a dedicated wiki page.
 
-## Preliminary Concepts (Click the spoiler!)
+## Core Concepts
 
-Expand this section to read about some **IMPORTANT** [preliminary concepts](https://github.com/MehVahdJukaar/polytone/wiki#resource-packs) that are needed when using the mod.
+Before diving into any single feature, read **[Shared Concepts](Shared-Concepts)**. Almost every
+Polytone file is built from the same pieces, and that page covers them once so the feature pages
+don't have to repeat them:
+
+- [Identifiers](Shared-Concepts#resource-locations-identifiers): how you name things
+- [Targeting](Shared-Concepts#targeting): how a file picks the block/biome/item it affects
+- [Conditions](Shared-Concepts#conditions): loading only with certain mods, configs or versions
+- [Priority](Shared-Concepts#priority): who wins when two files overlap
+- [Modularity](Shared-Concepts#modularity-inline-vs-extract): writing a snippet inline vs. reusing it
+- [Debugging a pack](Shared-Concepts#debugging-a-pack): a checklist for when nothing shows up
+
+> [!IMPORTANT]
+> Targeting, conditions and priority are used on **every** feature page. If a feature page tells you
+> to "target" something, this is what it means.
 
 <details>
-  <summary>CLICK ME!</summary>
-
-### Resource Packs
-
-For the few that don't know what resource packs are it's first MANDATORY that you familiarize with them.
-Polytone builds on top of the existing resource pack system after all.
-Learn about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack)
+  <summary>Working with JSON and resource packs (click me)</summary>
 
 ### Json Files
 
@@ -68,186 +75,6 @@ Some of these are:
 Json syntax is not something exclusive to MC and its is recommened you get comfortable with it (you can look it up online).
 
 For example, some important concepts to have clear are how lists are defined (enclosed by `[]` brackets) or how objects are defined (anything inclused by `{}` brackets)
-
-### Modularity
-
-The mod works by creating .json files that define speicfic behaviors. These can be nested in specific ways as explained in each section. In many of these cases a second option is also available that allows to EXTRACT commonly used Json "pieces" into their own separate folder. 
-
-
-For example you can assing AND create a colormap in a _Block Property Modifier_ directly or extract it into the separate `colormaps` folder to be reused in other places. This applies to many objects that the mod defines. Here's an example:
-
-_Block Property Modifier_ with inlined colormap
-```json
-{
-  "colormap":{
-     "[colormap definition]"
-  }
-}
-```
-
-_Colormap_ extracted and defined into its own colormap folder. Note that their content are the same.
-```json
-{
-   "[colormap definition]"
-}
-```
-And here is that same block modifier using that colormap
-```json
-{
-  "colormap": "my_namespace:my_colormap"
-}
-```
-
-
-### Resource Locations / Identifiers
-For anybody not familiar, this is a very important concept used everywhere (mods, packs, datapacks) so lets get over some definition. A `resource location` (or `Identifier` in newer MC versions) is a string composed by Namespace (mod of origin) and Path (name) like as follows:
-
-```java
-"minecraft:stone"
-```
-Its Namespace is `minecraft` while its Path is `stone`.
-
-All resource locations without an explicit Namespace (i.e. `"stone"`) will be automatically assigned `minecraft` namespace.
-
-To be a valid Resource Location your string must ONLY contain `[a-z,0-9,-/_]` characters so no capitals!
-
-Any file in a resource pack can and very often will have a resource locaton assigned. Often these are folder based so a TextureManager might assing the texture `supplementaries\assets\textures\blocks\globe.png` the resource location `supplementaries:blocks\globe`.
-
-This means that file paths themselves MUST also be a valid resource location all the times so be careful of capitals and spaces.
-
-### Conditions
-
-If you ever find yourself wanting to reference an object from another mod in these `.json` files you will NEED to add the `require_mods` field, accepting either a list of a string, like so:
-
-```json
-{
-   "require_mods": [
-     "create",
-     "quark",
-     {
-       "mod": "jei",
-       "version": "[1.0.0,2.0.0)"
-     }
-   ]
-}
-```
-
-This will cause that file to ONLY load if the requrired mod is installed. If you omit that line it will error when loaded without that mod on.
-
-You can also add `polytone_ignore` and it will disable the json entirely.
-Both these can also be added to `.properties` files, relevant for the backward compatibility conversion that polytone uses.
-If for example you want to exclude one of such files from the compatibily conversion, you can do as follows:
-
-```json
-{
-  "polytone_ignore": true 
-}
-```
-
-or in properties
-
-
-```properties
-polytone_ignore = true 
-```
-
-You can also specify MC version in your conditions as such. Tho this is redundant as you can do the same with the `required_mods` block
-
-```json
-{
-  "version": "[1.20, 1.21.1)" 
-}
-```
-
-Finally you can also use [Polytone Configs](https://github.com/MehVahdJukaar/polytone/wiki/Polytone-Configs) here. See the appropriate wiki page for more info. You simply reference your config by ID. Said config will then appear under the resource pack meny _brush_ button (1.21.11+).
-
-```json
-{
-  "require_config": "my_cool_pack:my_boolean_config" 
-}
-```
-
-**NOTE on 1.21.11+**:
-
-In versions greater than 1.21.11 condition fields should be put in the `polytone_condition` field inside each json instead of being loose.
-The `polytone_condition` also supports a [Scripting Eexpression](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions) like such:
-
-```json
-{
-  "polytone_condition": "dateYear() == 2026 && modLoader() == 'neoforge'" 
-}
-```
-
-
-
-### Priority
-
-Similar to conditions, all files also have a priority key. Jsons will simply be ordered with their natural order followig their priority. Use this to for example make a biome modifier affect all modded biomes while still allowin higher priority ones to override it. Base priority is 0 if not specified.
-```json
-{
-  "priority": -2
-}
-```
-
-
-### Targeting
-
-As stated previously, most of Polytone Jsons are Modifiers which will be attached to specific game objects (blocks, biomes, items and so on).
-As such they will all have a targeting mechanism. This can be of two type:
-- Explicit targeting, defined as a list of IDs in each Modifier `targets` field. Can also be a single ID instead.
-- Implcit targeting, will atomatically target the game object with ID and Namespace same as the Json file itself (json name and its namespace folder)
-
-For Explicit targeting you can also make use Regular Expressions to, for example, target all entries at once or all entries of the same namespace at once.
-
-Here's an example of _Explicit Targeting_:
-
-Targets filed can hold a single entry or a list. Each entry can hold an ID, a Tag, a Regular Expression or an optioanl entry
-
-Targets `minecraft:stone` and `minecraft:dirt` objects
-
-```json
-"targets": [
-  "minecraft:stone",
-  "minecraft:dirt"
-]
-```
-
-Targets all objects from `create` namespace
-
-```json
-"targets": "create:.*"
-
-```
-
-Targets ALL objects
-
-```json
-"targets": ".*"
-```
-
-Target a Tag
-
-```json
-"targets": "#minecraft:flowers"
-```
-
-Targets some optional components (technically not that useful since conditions exist)
-```json
-"targets":[
- {
-  "id": "create:brass_ingot",
-  "required": "false"
- }
-]
-```
-
-
-Here's an example of _Implicit Targeting_:
-
-
-_Biome Modifier_ Json location
-`assets/byg/polytone/biome_modifiers/redwood_forest.json.`
-will target -> `byg:redwood_forest` biome
 
 ### Neoforge/Forge models
 
@@ -274,20 +101,13 @@ If you dont want to do that here's a quick reminer here:
 ```
 - Add an `/assets` folder there. Every resource will always be in this very folder.
 - Every time you add a file or create a folder remember that their file name can only contain [a-z,0-9,/-] characters. This means no capitals!
-- When in game, actually load the pack with the resource packs screen. You can change the pack content while ingame and reload the packs by pressing `F3+T`
+- When in game, actually load the pack with the resource packs screen. You can change the pack content while ingame and reload the packs by pressing <kbd>F3</kbd>+<kbd>T</kbd>
 
-## Debug Process
-Is stuff not wroking? Here's a bulletpoint list of thigns to check in order.
-- Are all your mods updated? If not update them! Updates might have fixed bugs or conflicts.
-- Do you have some other mods installed? Try without them first. Especially relevant for graphical mods.
-- Is your pack even loaded and does it have high priority? Check resource pack screen and put it up top and remove other packs while testing. 
-- Is the folder structure correct? Open op a json file you are working with, remove some brackets or add some commas or other nonsense at the very start such that the format is invalid. Does the pack get rejected/ you get loading errors? Good news, that means the file was being read. Is the pack loading fine? Then it means you are using the wrong file name/folder structure. Check out the relevant wiki section again.
-- Is your file targeting the right targets (blocks/biomes...)? Try altering the targeting to another entry and see if that works.
-- Is a particular line of my json file being read? If you suspect that it isnt you can repeat step 4 but altering that particular line.
-- Are your changes only partially applied? This could mean some different files/packs are overriding eachother. Test the pack in isolation, ideally with JUST the single feature you are working on. Pay special attention to files belonging to the legacy compat with optifine format and if you can avoid relying on that entirely in favour of polytone native, or use "polytone ignore" if you have to.
-- Are you on a beta or alpha version? Try the latest stable release instead. Early versions might have some features missing or even broken
-- Still struggling? Try starting again from the **Polytone Sample Pack** mentioned above
-- All else fail? Join the [discord](https://discord.gg/uUcMm2BS) and ask a question on **Resource Pack Corner** channel
+## Something not working?
+
+See the [Debugging a pack](Shared-Concepts#debugging-a-pack) checklist on the Shared Concepts page.
+It walks you through checking whether a file is even being read, whether it's aimed at the right
+target, and whether another pack is overriding it.
 
 ## Cheat Sheet
 
@@ -350,5 +170,3 @@ If you really want to use it you can but its recommended you also add a `biome_i
 **Q**: I want to tweak Sky boxes.
 
 **A**: If you want to do anything more than statically tweaking biome sky color, you should use a dedicated mod like `Celestial`
-
-

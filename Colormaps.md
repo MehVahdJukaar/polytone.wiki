@@ -7,6 +7,7 @@ Colormaps are a special object added by the mod. By themselves they do nothing b
 * Sky/Fog -> Dimension Modifiers
 * Item -> Item Modifiers
 
+
 ### Note
 If you are using (some versions of) Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), some Colormaps will be completely off until they fix.
 

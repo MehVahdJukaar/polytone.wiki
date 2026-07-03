@@ -1,4 +1,4 @@
-# Sprites Modifiers
+# Screen Sprite Modifiers
 
 1.20.4+ only.
 

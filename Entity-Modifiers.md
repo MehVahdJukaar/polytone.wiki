@@ -7,9 +7,9 @@ This is a new 1.21.11+ feature (for now) that allows you to make **Entity Models
 
 The file will have to be in `assets/[entity namespace]/polytone/entity_modifiers/[entity name].json`.
 
-Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/biome_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
+Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/entity_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
 
-Then you can add the `targets` field to the json containing a list of valid Biome ids as follows:
+Then you can add the `targets` field to the json containing a list of valid Entity ids as follows:
 
 ```json
 {
