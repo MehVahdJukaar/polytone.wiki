@@ -53,8 +53,6 @@ layout (std140) uniform PolyGlobals {
     float PolyDayTime;
 };
 
-
-
 ```
 
 The available fields are:

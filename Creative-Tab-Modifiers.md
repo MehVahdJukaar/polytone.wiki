@@ -81,7 +81,7 @@ Here is an example of how a basic modifier could look:
     },
     {
       "items": "Minecraft:dirt"
-      
+
     }
   ],
   "after_tabs": [
@@ -117,7 +117,7 @@ Here is a list of all the types you can use:
 | `id_match` | `namespace`, `path`. Two Regular Expression strings. Only one is required | Returns true if the item id's namespace and path both match those regular expressions |
 | `true` | None | Matches all items |
 
-Here is an example defining a predicate that targets all items that do NOT contain "block" in their
+Here is an example defining a predicate that targets all items that do **not** contain "block" in their
 name:
 
 ```json
@@ -204,7 +204,7 @@ Polytone lets you register custom Creative Tabs via resource pack.
 > It's recommended to also add a `name` field to their modifier to give them a proper display name.
 
 > [!WARNING]
-> One known side effect is that tabs will NOT get un-registered once you disable a pack that adds
+> One known side effect is that tabs will **not** get un-registered once you disable a pack that adds
 > them, and they WILL require a game reboot.
 >
 > Moreover, if you have access to mods like KubeJS it is recommended to register your Creative Tabs

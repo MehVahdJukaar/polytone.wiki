@@ -189,7 +189,7 @@ You'll also be able to specify a `volume` and `pitch`, though these two are opti
       "fall_sound": "block.bamboo.step",
       "pitch": 1,
       "volume": 1
-   } 
+   }
 }
 ```
 
@@ -297,7 +297,7 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
      {
        "particle": "minecraft:flame",
        "chance": "0.2",
-       "x": "cos(TIME)+0.5", 
+       "x": "cos(TIME)+0.5",
        "z": "cos(TIME)+0.5",
        "y": "1",
        "dx": "0",
@@ -475,7 +475,7 @@ Here's a random colormap with a random sampler. See [Colormaps](Colormaps) for m
 
 ### Implicit colormap
 
-If you JUST wish to add a colormap to a block you can omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_modifiers`.
+If you **just** wish to add a colormap to a block you can omit the `.json` configuration file entirely and simply place a colormap `.png` with the right name in `/block_modifiers`.
 Refer to the [Colormaps](Colormaps) page for more.
 
 For example if you just want to assign a simple colormap to the `supplementaries:checker_block` block, you would simply add a texture at `assets/supplementaries/polytone/block_modifiers/checker_block.png`

@@ -18,7 +18,7 @@ dye.white.firework = 04343
 
 Every color here can be given either as a plain integer (decimal color) or as a hex string.
 
-## Properties vs Json
+## Properties vs JSON
 
 As you might have noticed, `.properties` and `.json` are the two supported schemas. The properties file is there for legacy reasons: it's familiar to resource pack creators, and its simplicity suits a string-to-color mapping system like this one well.
 
@@ -35,7 +35,7 @@ dye.yellow.text = 8
 map.grass = 777
 ```
 
-Json syntax:
+JSON syntax:
 ```json
 {
   "dye": {
@@ -150,13 +150,11 @@ Each DyeColor has 3 color values associated to it. More precisely
 
 Using `color.properties` you can change each of these values with the syntax `dye.[dye name].[color type]`. This also works with colors added by mods, of course.
 
-
 |Color Type| Example |
 |----------|---------|
 |Diffuse   | dye.red.diffuse (or just dye.red)|
 |Fireworks |dye.orange.firework|
 |Text |dye.light_blue.text|
-
 
 ## Particle Colors
 
@@ -168,7 +166,6 @@ This feature only changes to a static color. For more control, use the [Particle
 
 Here is an example:
 
-
 ```properties
 particle.minecraft:portal = 23223
 particle.poof = 0
@@ -176,7 +173,7 @@ particle.poof = 0
 
 ## Redstone
 
-Special color that a redstone block applies to the redstone particle. You could do this with particle modifiers too, but it would be trickier since redstone does NOT have a dedicated particle. Colors here let you replace the color array used there directly. Specify colors from 0 to 15 to work properly.
+Special color that a redstone block applies to the redstone particle. You could do this with particle modifiers too, but it would be trickier since redstone does **not** have a dedicated particle. Colors here let you replace the color array used there directly. Specify colors from 0 to 15 to work properly.
 
 ```properties
 redstone.0 = ff00ff
@@ -184,7 +181,6 @@ redstone.1 = bb00ff
 ...
 redstone.15 = 220000ff
 ```
-
 
 ## Fishing Line
 
@@ -212,7 +208,6 @@ Spawn egg colors can be changed with the key `egg.spots.[full spawn egg item id]
 
 Here is an example:
 
-
 ```json
 {
  "egg": {
@@ -230,7 +225,7 @@ Here is an example:
 Used to change the world border colors. Here listed are them with their default values
 
 ```json
-{ 
+{
   "world_border":{
     "growing": "4259712",
     "shrinking": "16724016",
@@ -238,7 +233,6 @@ Used to change the world border colors. Here listed are them with their default 
   }
 }
 ```
-
 
 ## Potion Effect Colors
 
@@ -250,7 +244,7 @@ To change a Mob Effect color (the ones you get from potions and similar) you can
 Adding the `particle` key lets you change the particle of the effect (1.21.4+). You can also change the Water Bottle and Empty Potion colors using the special keywords `water` and `empty`.
 
 > [!WARNING]
-> For legacy reasons the key `potion.` also works, but it is **deprecated** and only there to assure backward compatibility with Optifine packs. Potions and Mob Effects are two different things in the game; the correct name is Mob Effect.
+> For legacy reasons the key `potion.` also works, but it is **deprecated** and only there to assure backward compatibility with OptiFine packs. Potions and Mob Effects are two different things in the game; the correct name is Mob Effect.
 
 Here is an example:
 
@@ -298,7 +292,7 @@ text.gold = ffff00
 Title screen splash color
 
 ```json
-{ 
+{
   "text":{
     "splash": "0x00ff22"
   }
@@ -310,7 +304,7 @@ Title screen splash color
 Changes the xp number on your xp bar. Uses `text.xpbar` like so
 
 ```json
-{ 
+{
   "text":{
     "xpbar": "0x00ff22"
   }
@@ -320,7 +314,7 @@ Changes the xp number on your xp bar. Uses `text.xpbar` like so
 or like so:
 
 ```json
-{ 
+{
   "text":{
     "xpbar": {
        "foreground": "0x00ff22",
@@ -336,9 +330,8 @@ Changes the color of xp orb entities.
 You can either define a `color` or its `red`, `green` and `blue` components.
 The content here is actually an Expression that can use the `TIME` and `POS_X`, `POS_Y`, `POS_Z` variables. Check out the [Scripting Expressions](Scripting-Expressions) section.
 
-
 ```json
-{ 
+{
   "xporb":{
     "red": "1",
     "green": "0.2",
@@ -367,8 +360,6 @@ What this does is much simpler and closer to vanilla logic. The three colors her
 
 ```
 
-
-
 ## Environment
 
 > [!NOTE]
@@ -389,7 +380,6 @@ This is a misc category that contains some colors and other parameters. Here is 
 These control respectively the sky flash color, the void darkness effect offset from min y and the level horizon height.
 These are global and not per dimension as thats how vanilla game has them setup. Moreover the last 2 don't affect superflat.
 Default values are [204, 204, 255], 32 and 63 respectively.
-
 
 ## Render Types
 

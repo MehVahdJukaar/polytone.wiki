@@ -14,7 +14,6 @@ To start you'll have to create two identically named files:
 - A particle texture list json (vanilla concept)
 - A custom particle type json (Polytone concept)
 
-
 ### Particle Texture List
 
 This step is only mandatory for new custom particles.
@@ -34,7 +33,7 @@ The json content is a list of sprites as follows. The sprites play in order like
 }
 ```
 
-### Particle Type Json
+### Particle Type JSON
 
 The second file will have to be placed in `assets/[your namespace]/polytone/custom_particles/[particle name].json`.
 
@@ -76,12 +75,12 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 
 |Parameter | Description | Default value |
 |--|--|--|
-|`render_type`| Particle render type. Can be `opaque`, `translucent`, `invisible` or `additive_translucent` | `opaque`| 
-|`model`| Allows specifying a 3d model for the particle | null | 
-|`offset`| Particle render offset |`"offset": [0, 0, 0]`| 
+|`render_type`| Particle render type. Can be `opaque`, `translucent`, `invisible` or `additive_translucent` | `opaque`|
+|`model`| Allows specifying a 3d model for the particle | null |
+|`offset`| Particle render offset |`"offset": [0, 0, 0]`|
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`,`none`, `look_up`,`look_west`, `movement_aligned`, `look_at_player`, `look_at_player_y` or custom (explained below)|`look_at_xyz`|
 |`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
-|`colormap`| Defines the colormap set to a particle, must be a Polytone colormap, not optifine. Overrides color info defined above.| null |
+|`colormap`| Defines the colormap set to a particle, must be a Polytone colormap, not OptiFine. Overrides color info defined above.| null |
 |`random_sprite`| When true the particle will pick a random sprite from its sprite set instead of cycling through them as it ages |
 |`has_physics`|Boolean value. Wether particle has physics or not. **If true particle will despawn when not moving**| `true` |
 |`limit`| Integer value. Particle group limit, how many particles the game can spawn at most. In vanilla, just spore blossom has this, set to 1000 | none |
@@ -106,7 +105,6 @@ If you instead wish to _Copy_ an existing particle behavior (with different spri
 }
 ```
 
-
 If you want to use the 'custom' rotation mode here is its syntax. All params are optional. (1.21+). This will set the rotation of the quad to the 3 specific angles you specify.
 
 ```json
@@ -126,7 +124,6 @@ Alternatively you can specify a forward fector that the particle will align to, 
   }
 }
 ```
-
 
 Information below will now only be relevant to the _Full Custom_ type
 
@@ -201,7 +198,7 @@ In this example we'll make a particle that accelerates on the x axis and loses r
 ## Particle Emission
 
 With this feature you can make a particle spawn other particles, just like an explosion emitter particle would.
-This feature is VERY similar to Block Modifiers' Particle Emitters, so refer to that section first.
+This feature is **very** similar to Block Modifiers' Particle Emitters, so refer to that section first.
 The main difference is that these use _Particle Expressions_ instead of _Block Expressions_ (refer to the [Scripting Expressions](Scripting-Expressions) page).
 
 You'll be able to do so by adding the `particle_emitters` field as follows:
@@ -212,7 +209,7 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
      {
        "particle": "minecraft:flame",
        "chance": "0.2",
-       "x": "cos(AGE)+0.5", 
+       "x": "cos(AGE)+0.5",
        "z": "cos(AGE)+0.5",
        "y": "1"
        "dy": "DX"

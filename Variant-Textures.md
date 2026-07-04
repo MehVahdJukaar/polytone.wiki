@@ -42,7 +42,7 @@ but won't represent time in ticks anymore.
 Instead the entire animation duration will be stretched and scaled to fit exactly 1 Minecraft day
 worth of ticks, or 24000 ticks, or whatever is specified in `time_cycle_duration`.
 
-In case you have any mod that changes day time and does NOT change its value in SharedConstants (as
+In case you have any mod that changes day time and does **not** change its value in SharedConstants (as
 it should), you can add the `time_cycle_duration` parameter here. This is used for both `day_time`
 mode, to represent max day duration, and `game_time` mode, to represent max days duration before the
 animation loops back.

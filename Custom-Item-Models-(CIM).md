@@ -63,7 +63,7 @@ Here we assign 2 models to an item: one when it is renamed to "awesome_staff" an
 > Try to avoid the last 3 fields (`entity_nbt`, `item_nbt_components`, `expression`) when possible, as those must be checked every render tick for all your models for a specific item. Using just `components` is much faster, especially when one item has many models.
 
 > [!NOTE]
-> You can NOT use the auto-generated `generated` model type here. Only references to actual model files.
+> You can **not** use the auto-generated `generated` model type here. Only references to actual model files.
 
 ## In Custom Item Models Folder
 
@@ -112,7 +112,7 @@ As explained above, the `generated` model can be used as a shorthand to avoid ma
 
 ## NBT match example
 
-This field is used to PARTIALLY match one of the CustomData component types (components that hold NBT). This must ONLY be used when partial matching is needed. If an exact match is needed you should use the `components` block normally.
+This field is used to **partially** match one of the CustomData component types (components that hold NBT). This must **only** be used when partial matching is needed. If an exact match is needed you should use the `components` block normally.
 
 The components that this applies to in vanilla are `custom_data`, `entity_data`, `block_entity_data`, and `bucket_entity_data`. Mods might add more.
 

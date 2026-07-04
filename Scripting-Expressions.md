@@ -1,14 +1,13 @@
 # Scripting Expressions
 
 Many of the mod systems can be customized with Expression values, allowing for arbitrary dynamic queries of game parameters.
-This system is VERY powerful, but at the same time it is an advanced concept.
+This system is **very** powerful, but at the same time it is an advanced concept.
 
 > [!NOTE]
 > Scripting Expressions are a 1.21.1+ concept, and they replace the old [Math Expressions](Math-Expressions).
 
 > [!TIP]
 > Struggling with scripting? AI is just right for tasks like this. You can try copying this wiki and the relevant modifier sections (for example particle modifiers) into an AI chatbot and ask it what to write.
-
 
 ## Introduction
 
@@ -38,20 +37,20 @@ Here is an example that uses the expression system to do something complex:
         r = 0.7;
     }
 
-    if (object.canSeeSky()) { 
+    if (object.canSeeSky()) {
         g = clamp(object.skyLight / 15, 0, 1);
     } else {
         g = 0.2;
     }
 
     if (t % 2 < 1) {
-        b = 0.5 + 0.5 * sin(t);     
+        b = 0.5 + 0.5 * sin(t);
     } else {
-        b = 0.3 + 0.3 * cos(global.time()); 
+        b = 0.3 + 0.3 * cos(global.time());
     }
 
-    if (p.inWater) {            
-        g += 0.2;                     
+    if (p.inWater) {
+        g += 0.2;
     }
 
     color(r, g, b, 1.0);
@@ -75,7 +74,6 @@ Example for `age`, some of the valid syntaxes are.
 - `player.age`
 - `p.getAge()`
 - `player.age()`
-
 
 ### Contexts Availability
 
@@ -106,8 +104,6 @@ Entity Modifiers Expressions:
 - `global`: Global Context
 - `random`: Random Context
 
-
-
 ### Global Context
 This one can be accessed with `global` or `g`.
 Available on all expressions.
@@ -122,7 +118,6 @@ Available on all expressions.
 | dimensionType() | String | Name of current dimension |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
-
 
 ### Positional Context
 
@@ -157,11 +152,9 @@ The section itself contains a lot of functions that query the world for attribut
 
 ### Entity Context
 
-
 This type is used for Entity Context, called `object`or `o`, just available in Entity Modifiers Expressions.
 Here is its complete API.
 The functions from Positional Context are also included in this but wont be reported below.
-
 
 | Function | Return Type | Description / Notes |
 |------------------------|------------|-------------------|
@@ -190,18 +183,15 @@ The functions from Positional Context are also included in this but wont be repo
 | eyeHeight() | double | eye height |
 | owner() | Entity Context / null | Another entity context of the entity that owns this entity, used for pets and projectiles. Can be null so you must check for that |
 
-
 ### Player Context
 Called `player` or shorthand `p`; available in every expression type.
 
 It can use EVERYTHING described in Entity Context PLUS these:
 
-
 | Function | Return Type | Description / Notes |
 |------------------------|------------|-------------------|
 | itemUsedTicks()                   | int     | Item use ticks |
 | itemUsed() | string | Item used |
-
 
 ### Particle Context
 
@@ -236,8 +226,7 @@ These can also be used in a `ticker` or `initializer` (not supported yet) custom
 without the need to have nested expressions; the ticker itself WILL BE an expression that does
 everything.
 
-This MIGHT or MIGHT NOT improve performance.
-
+This might or might **not** improve performance.
 
 ```javascript
 {
@@ -288,7 +277,6 @@ Accessible in all expressions.
 | noise(name: String, x: double, y: double) | double | Returns the value of a registered noise at (x, y). See the Custom Noises section on [Math Expressions](Math-Expressions#custom-noises) |
 | noise(x: double, y: double)       | double     | Returns the value of the default Perlin simplex noise at (x, y) |
 
-
 ### Math Functions
 
 These dont need a context and can be called directly. Also listed are some constant values you can use.
@@ -334,7 +322,6 @@ These dont need a context and can be called directly. Also listed are some const
 | alpha(color: double)      | double     | Alpha component of ARGB color (0 to 1) |
 | color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
 
-
 ### Global Functions
 
 These are accessible anywhere just like math ones
@@ -351,13 +338,13 @@ These are accessible anywhere just like math ones
 | dateMinute() | int | Current system minute |
 | dateTime() | int | Current system time |
 | dateDayOfTheYear() | int | Current system day of year |
-| modLoader() | string | Current Mod Loader. Can be `Fabric` or `Neoforge` |
+| modLoader() | string | Current Mod Loader. Can be `Fabric` or `NeoForge` |
 
 ### Global Expressions
 
 This is an advanced concept that allows you to run certain expressions every tick to set certain global variables that you can then reference in your Script Expressions.
 
-To do so you'll have to place json files in the `global_expressions` folder. Syntax is very simple and fields are as in the following example. 
+To do so you'll have to place json files in the `global_expressions` folder. Syntax is very simple and fields are as in the following example.
 
 ```json
 {
@@ -367,7 +354,7 @@ To do so you'll have to place json files in the `global_expressions` folder. Syn
 }
 ```
 
-Given the name of the json file, a variable with the name `[file namespace]_[file name]` will be assigned every `update_interval` ticks according to your expression. You can then reference it in your other Scripting Expressions. 
+Given the name of the json file, a variable with the name `[file namespace]_[file name]` will be assigned every `update_interval` ticks according to your expression. You can then reference it in your other Scripting Expressions.
 For instance imagine your pack namespace is `my_pack` and the json file is called `some_calculation`, then you can reference it like such:
 
 ```
@@ -376,7 +363,6 @@ For instance imagine your pack namespace is `my_pack` and the json file is calle
 
 }
 ```
-
 
 > [!NOTE]
 > All credits to the [MVEL](https://github.com/mvel/mvel) library, which powers this system.

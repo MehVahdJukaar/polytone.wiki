@@ -42,7 +42,7 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 
 ### Number Config
 
-| attribute name | explanation |
+| Field | Description |
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
 | `default_value` | Default numeric value |
@@ -53,7 +53,7 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 
 ### String Config
 
-| attribute name | explanation |
+| Field | Description |
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
 | `presets` | Optional set of string to string values representing the value presets |
@@ -62,12 +62,11 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 
 ### Boolean Config
 
-| attribute name | explanation |
+| Field | Description |
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
 | `presets` | Optional set of string to string values representing the value presets |
 | `default_value` | Default boolean value |
-
 
 Example:
 
@@ -91,7 +90,6 @@ To have proper translation working you'll need to add the following lines to you
 - `config.[your_namespace].[your_config_name]` for the config title
 - `config.[your_namespace].[your_config_name].tooltip` for the config tooltip
 - additionally whatever key you have added in in `value_translation`. This translation can for instance contain something like `%s blocks` as an example.
-
 
 ## General Usage
 

@@ -22,11 +22,9 @@ and
 
 You can also add ones for blinking hearts or hardcoded ones such as `container_withered_full_blinking` or `container_withered_hardcode_half_blinking`
 
-
 ## Custom Leash Texture
 
 You can now change the texture used by the leash. Simply put any texture in `assets/minecraft/textures/entity/lead.png`. The texture can be any size but the default one is 1x24 pixels.
-
 
 ## Conditional Pack Overlays
 
@@ -36,13 +34,12 @@ You can now change the texture used by the leash. Simply put any texture in `ass
 Polytone adds a new field `polytone_condition` to your pack overlays. This is similar to the NeoForge `neoforge:conditions` field which you can already use to make your overlays not load under certain conditions.
 
 The Polytone field is special as it is shared across loaders and also supports intricate logic through the use of expressions.
-It supports 2 possible syntaxes, as a Json Object or as a [Scripting Expression](Scripting-Expressions) string entry.
+It supports 2 possible syntaxes, as a JSON Object or as a [Scripting Expression](Scripting-Expressions) string entry.
 
 > [!NOTE]
 > The `required_configs` and `require_mods` fields are exactly the same ones you can use in the json file conditions described on the main page. As a reminder, that's also a way to selectively disable Polytone files; the catch here is that these overlay conditions let you disable much more than that.
 
 Here are examples for both formats; all fields are optional:
-
 
 ```json
 {

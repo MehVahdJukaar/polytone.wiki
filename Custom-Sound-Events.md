@@ -8,7 +8,7 @@ Sound Types represent a new Sound that the game can play and are associated to o
 
 > [!NOTE]
 > Normally sound events are a server and client concept, with Polytone you can add them to the client too.
-> 
+>
 > If you have need them on server side or they canse issues and you access to mods like KubeJS, it is recommended to register your Sound Types there instead.
 
 ## Registering Sound Events
@@ -25,7 +25,7 @@ sound.zinc.hit
 This will register those 3 sound events under YOUR PACK namespace. This means that to reference them you'll need to call them with their fully qualified id `[your namespace]:[name]`.
 Say for example that your pack is called `my_pack`, then the events registry names will be something like `my_pack:sound.lead.place`.
 
-## Setting up Sounds.Json
+## Setting up `sounds.json`
 
 Once you have done this the only remaining thing is to tell the game which Sound Files to use when a Sound Event plays.
 To do so you'll need to edit the `sounds.json` file in your resource pack at the location `assets/[your namespace]/sounds.json`
@@ -47,5 +47,5 @@ This is a vanilla concept and as such you can reference the [Official Minecraft 
 
 ```
 
-Note that the content of the `"sounds"` object is a list contaning the path of the actual `.ogg` files that will be played. 
+Note that the content of the `"sounds"` object is a list contaning the path of the actual `.ogg` files that will be played.
 Also remember to add a translation string in your lang file.

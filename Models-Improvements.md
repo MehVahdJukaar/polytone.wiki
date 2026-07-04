@@ -19,7 +19,6 @@ The names of the fields are `xoffset`, `yoffset` and `zoffset`.
 
 Here's an example blockstate file:
 
-
 ```json
 {
   "variants": {
@@ -82,10 +81,7 @@ Example 2 with no selector
 }
 ```
 
-
-
 Expressions here have access to the standard block-context variables (biome, position, blockstate properties, etc.), same as colormaps. See the [Scripting Expressions](Scripting-Expressions) page for the full list.
-
 
 ## Separate Transforms Model on Fabric
 
@@ -223,7 +219,7 @@ And lastly you will need the 'separate_transforms' model, this model has to be n
 You have multiple options in your 'separate_transforms' for which model is displayed when and how.
 ***
 
-``` 
+```
 "loader": "forge:separate_transforms"
 ```
 This line needs to be added to the top of each 'separate_transforms' file to have them working.

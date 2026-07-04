@@ -19,26 +19,26 @@ You can name them whatever you want, since those ids aren't used, but you'll nee
 Here is an example of a simple gui modifier. A more in depth explanation follows:
 
 ```json
-{  
-  "target_type": "menu_id",  
-  "target": "generic_9x3",  
-  "slot_modifiers": [  
-    {  
-      "slots": "27->62",  
-      "x_offset": 0,  
-      "y_offset": 7  
-    }  
-  ],  
-  "sprites": [  
-    {  
-      "x": -8,  
-      "y": -8,  
-      "z": -500,  
-      "width": 16,  
-      "height": 16,  
+{
+  "target_type": "menu_id",
+  "target": "generic_9x3",
+  "slot_modifiers": [
+    {
+      "slots": "27->62",
+      "x_offset": 0,
+      "y_offset": 7
+    }
+  ],
+  "sprites": [
+    {
+      "x": -8,
+      "y": -8,
+      "z": -500,
+      "width": 16,
+      "height": 16,
       "texture": "minecraft:icon/accessibility"
-    }  
-  ]  
+    }
+  ]
 }
 ```
 
@@ -90,25 +90,25 @@ Below is an example for each.
 
 The `target` field defines which GUI is being targeted. When `menu_class` is the target type, you will need the obfuscated class path like shown below:
 ```json
-    "target_type": "menu_class",  
+    "target_type": "menu_class",
     "target": "net.minecraft.class_1723"
 ```
 
 If the `target_type` is set to `menu_id`, you will need to use one of the predefined GUI names as the `target`. The full list can be found [further down](#vanilla-menu-registry-id-target-list).
 ```json
-    "target_type": "menu_id",  
+    "target_type": "menu_id",
     "target": "generic_9x6"
 ```
 
 When using `screen_title` as your `target_type` you can either use translation strings or the screen name shown ingame as the `target`.
 ```json
-    "target_type": "screen_title",  
+    "target_type": "screen_title",
     "target": "container.enderchest"
 ```
 
 The `target_type` `screen_class` refers to specific screen classes and needs the screen class name as the `target`.
 ```json
-    "target_type": "screen_class",  
+    "target_type": "screen_class",
     "target": "net.minecraft.client.gui.screen.inventory.SignEditScreen"
 ```
 
@@ -137,45 +137,45 @@ Each slot has a unique number assigned to it. For figuring out which slot has wh
 
 They can be defined either as an integer,
 ```json
-    "slot_modifiers": [  
-      {  
-        "slots": 0,  
-        "x_offset": -20,  
-        "y_offset": 22  
+    "slot_modifiers": [
+      {
+        "slots": 0,
+        "x_offset": -20,
+        "y_offset": 22
       }
     ]
 ```
 
 as an array of integers,
 ```json
-      "slot_modifiers": [  
-        {  
-          "slots": [1,2,3,4],  
-          "x_offset": 27,  
-           "y_offset": -11  
+      "slot_modifiers": [
+        {
+          "slots": [1,2,3,4],
+          "x_offset": 27,
+           "y_offset": -11
         }
       ]
 ```
 or as a string formatted as "[from slot]->[to slot]".
 ```json
-    "slot_modifiers": [  
+    "slot_modifiers": [
         {
-          "slots": "5->8",  
-          "x_offset": 36,  
-          "y_offset": -1,  
-          "color": "#696969",  
-          "color2": "#tf67hj"  
+          "slots": "5->8",
+          "x_offset": 36,
+          "y_offset": -1,
+          "color": "#696969",
+          "color2": "#tf67hj"
         }
       ]
 ```
 Slots can also be moved and targeted with `target_x` and `target_y`. The integer is the coordinates of the top left pixel of the slot measured from screen center. Target X and Y might also be used to move slots without IDs, for example slots added by other mods (if their slots are anchored to the center of the screen, that is).
 ```json
-    "slot_modifiers": [  
+    "slot_modifiers": [
         {
-          "target_x": 134,  
-          "target_y": 68,  
-          "x_offset": 78,  
-          "y_offset": 15,  
+          "target_x": 134,
+          "target_y": 68,
+          "x_offset": 78,
+          "y_offset": 15,
         }
       ]
 ```
@@ -185,11 +185,11 @@ Their hover color can be changed using `color`, `color2` and the #hexcode as a s
 
 The `special_offsets` currently only includes `player` (the survival inventory player model), which can be modified in the same way as slots (excluding color).
 ```json
-    "special_offsets": {  
-      "player": {  
-        "x_offset": 35,  
+    "special_offsets": {
+      "player": {
+        "x_offset": 35,
         "y_offset": 0
-       }  
+       }
     }
 ```
 
@@ -198,15 +198,15 @@ Special offset values are `x_offset`, `y_offset`, `z_offset` and `scale`. Not al
 ### Sprites
 Sprites are useful for appending further textures in inventories. They use `x`, `y` and `z` to determine the position on screen.
 ```json
-    "sprites": [  
-      {  
-        "x": -102,  
-        "y": -95,  
-        "z": -200,  
-        "width": 204,  
-        "height": 190,  
-         "texture": "minecraft:icon/accessibility" 
-      }  
+    "sprites": [
+      {
+        "x": -102,
+        "y": -95,
+        "z": -200,
+        "width": 204,
+        "height": 190,
+         "texture": "minecraft:icon/accessibility"
+      }
     ]
 ```
 `z` (1.21.5 and below) determines the layer on which the texture is placed, ranging from -200 to 200. Use -200 if items should appear on top of the custom sprite.
@@ -218,36 +218,36 @@ Sprites are useful for appending further textures in inventories. They use `x`, 
 The `texture` path is the same as in vanilla, so it's a relative path pointing to a .png in your `assets/textures/gui/sprites` folder.
 
 > [!IMPORTANT]
-> It MUST be in that folder or one of its subfolders.
+> It **must** be in that folder or one of its subfolders.
 
 ### Widget Modifiers
 Widget modifiers let you customize buttons such as the 'sign' button in the book and quill screen. They are split into target parameters and modifiers: the former are used to find the button that you want to modify, and the latter to modify the button.
 
 These are used to target the button's upper left corner. The coordinates are measured in pixels, originating from the center of the screen.
 ```json
-    "widget_modifiers": [  
+    "widget_modifiers": [
       {
-        "target_x": 2,  
-        "target_y": 2,  
-        "target_message": "done",  
-        "target_width": 4,  
-        "target_class_name": "Button",   
-      }  
+        "target_x": 2,
+        "target_y": 2,
+        "target_message": "done",
+        "target_width": 4,
+        "target_class_name": "Button",
+      }
     ]
 ```
-`target_message` is used to select the specific Button with this label.  
-`target_width` is used to specify the size of the targeted button.  
+`target_message` is used to select the specific Button with this label.
+`target_width` is used to specify the size of the targeted button.
 `target_class_name` specifies the targeted button via class names.
 
-`x_offset` and `y_offset` are used to offset the targeted button like slots.  
+`x_offset` and `y_offset` are used to offset the targeted button like slots.
 `width_increment` modifies the width of the targeted button.
 ```json
-    [  
-      {  
-        "x_offset": 5,  
-        "y_offset": 4  
+    [
+      {
+        "x_offset": 5,
+        "y_offset": 4
         "width_increment": 4
-      }   
+      }
     ]
 ```
 
@@ -263,15 +263,15 @@ Very similar to sprites. They have the following fields:
 ### Title Offset
 `title_x_offset` and `title_y_offset` move the title text of the GUI/screen.
 ```json
-      "title_x_offset": -14,  
-      "title_y_offset": 20  
+      "title_x_offset": -14,
+      "title_y_offset": 20
 ```
 
 ### Label Offset
 `label_x_offset` and `label_y_offset` move the label text of the GUI/screen.
 ```json
-      "label_x_offset": -14,  
-      "label_y_offset": 20  
+      "label_x_offset": -14,
+      "label_y_offset": 20
 ```
 
 ### Depth Target

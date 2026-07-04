@@ -96,7 +96,7 @@ Any file can declare when it should load.
 | `require_mods` | Load only if the listed mod(s) are present. A string, a list, or `{ "mod": ..., "version": ... }` for a version range. |
 | `require_config` | Load only if a [Polytone Config](Polytone-Configs) (referenced by id) is enabled. |
 | `version` | Load only on a matching MC version range. Usually redundant with a `require_mods` version range. |
-| `polytone_ignore` | `true` disables the file entirely. Also honored in legacy `.properties` files, to skip the Optifine-compat conversion. |
+| `polytone_ignore` | `true` disables the file entirely. Also honored in legacy `.properties` files, to skip the OptiFine-compat conversion. |
 
 ```json
 {
@@ -156,7 +156,7 @@ else overriding it?
 5. **Is one specific line the problem?** Repeat step 2's break-it trick on that single line to prove
    it's being parsed.
 6. **Only partly working?** Another file or pack is likely overriding it. Test with **just** that
-   one feature present. Watch for leftover Optifine-format files; prefer Polytone-native, or set
+   one feature present. Watch for leftover OptiFine-format files; prefer Polytone-native, or set
    `polytone_ignore` on the legacy file.
 
 <details>

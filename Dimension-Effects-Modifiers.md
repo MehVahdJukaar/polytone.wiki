@@ -81,7 +81,8 @@ Example of a "dimension template" explicit targeting type, will target all dimen
 
 ## Colormaps
 
-(<=1.21.5)
+> [!NOTE]
+> Applies to 1.21.5 and below.
 
 When adding Sky, Fog or Sunset Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
 
@@ -93,7 +94,8 @@ Its name will have to be `[json_name]_sky.png` and/or `[json_name]_fog.png` and/
 
 ### Sunset Colormaps
 
-(<=1.21.5)
+> [!NOTE]
+> Applies to 1.21.5 and below.
 
 Being a little different than the rest, here's a section talking about the Sunset Colormap specifically.
 
@@ -116,7 +118,8 @@ Here's a high resolution texture which closely matches what the game uses intern
 
 ## Attributes Modifiers
 
-(1.21.11+)
+> [!NOTE]
+> 1.21.11+.
 
 Environment Attribute modifiers are a very powerful concept explained in detail in the [Environment Attributes](Environment-Attributes) Wiki page.
 

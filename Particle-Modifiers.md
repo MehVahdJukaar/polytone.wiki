@@ -66,7 +66,7 @@ See **[Targeting](Shared-Concepts#targeting)** for the full rules.
 
 ## Filtering
 
-Some particle types contain extra information when they are created. In vanilla these are ONLY the
+Some particle types contain extra information when they are created. In vanilla these are **only** the
 terrain and item break particles, which, alongside the before mentioned parameters, are also passed
 a BlockState or ItemStack of the block/item they belong to.
 

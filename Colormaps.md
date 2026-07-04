@@ -48,7 +48,6 @@ Here's another example of an **Inlined** colormap in a _Fluid Modifier_ file. A 
 
 Finally here is a colormap with idential logic to the above but defined as a **Standalone** one in `colormaps` folder. It can be them used _By Reference_ in any of our modifiers, very similar to the builtin example above, just having a different ID.
 
-
 ```json
 {
   "x_axis": "POS_Y/256",
@@ -56,17 +55,15 @@ Finally here is a colormap with idential logic to the above but defined as a **S
 }
 ```
 
-## The Colormaps Folder 
+## The Colormaps Folder
 
 Standalone Colormaps will be defined in their own `/colormaps` folder. Then they will be able to be Referenced and used elswhere.
 
 To function, Colormaps need a `.png` and/or a `.json` file in `/colormaps`.
 
-
 As stated previously, you can also inline colormaps by adding their `.png` to either the `/block_modifiers`, `/dimension_modifiers` or `/fluid_modifiers` folders to have them automatically attached to either entries. This mainly servers as a shorthand.
 
 We'll first go over how to add one in `/colormaps`.
-
 
 ### Png Texture
 
@@ -76,15 +73,14 @@ If you are only using 1 tint index you can omit the tint index information.
 
 As an example, let's say you have a block model that uses `"tintindex = 1"` for one of its faces. The texture file will be called something like `my_colormap_1.png`. Note the last underscore matching the tint index.
 
-### Json Configuration
+### JSON Configuration
 
 The json configuration file is used to precisely define the sampler behavior of the colormap.
 You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color (refer to the Minecraft Wiki for more info).
 
 It must be placed in the same folder as the `.png` file, so in: `assets/[your namespace]/polytone/colormaps/[name].json`
 
-
-Each Json needs to have the following attributes:
+Each JSON needs to have the following attributes:
 
 | Attribute Name | Default Value | Explanation |
 |---|----|----|
@@ -109,7 +105,7 @@ Here's an example Colormap `.json` for Tint Index 0 and 1. Note that you can use
 }
 ```
 
-Once you have added your Colormap file the only thing you need to do is Reference it in all your _Block Modifiers_, _Fluid Modifiers_ _Item Modifiers_ or _Particle Modifers_ Json files like so:
+Once you have added your Colormap file the only thing you need to do is Reference it in all your _Block Modifiers_, _Fluid Modifiers_ _Item Modifiers_ or _Particle Modifers_ JSON files like so:
 
 ```json
 {
@@ -130,10 +126,8 @@ There are two ways of doing this:
 Then you will have to place the relevant textures in that same folder using the same name as the .json. For Modifiers that support multiple colormaps this name will be postfixed by some name (i.e. `_fog` and `_sky` for _Biome Modifiers_)
 - If you dont have a _Modifier_ .json you can omit creating one. You can then just paste the colormap texture in the Modifier folder, calling with the same name as the _Target_ of that `Modifier`. For example `dirt` to target Dirt block in a _Block Modifier_.
 
-
-
 > [!WARNING]
-> Inlining is not recommended if you are using the SAME colormap multiple times. The game will create multiple Colormap instances, which needlessly wastes resources. This is especially relevant if those maps have Biome Blend on.
+> Inlining is not recommended if you are using the **same** colormap multiple times. The game will create multiple Colormap instances, which needlessly wastes resources. This is especially relevant if those maps have Biome Blend on.
 
 ### In Block Properties
 
@@ -154,8 +148,6 @@ Note that when done this way the Colormap `.png` must be placed in the `./block_
 ```
 In this specific example we are creating a colormap for Wheat Block using a 7x1 texture. The sampler will look up the `AGE` BlockState Property (the only property that block has, hence why index 0) and sample one of the 15 columns accordingly.
 
-
-
 Note that if you intend to only have a tint applied to ALL tint indexes you can omit the `"[tint index]":{}` part and straight out define a colormap like you would in Fluid Properties here below.
 
 ### In Fluid Properties
@@ -173,23 +165,21 @@ These work exactly the same as block properties except you wont have to define a
 
 ## Built-In Colormaps
 
-Below follows a list of all the already defined colormaps (types) you can use incase you dont want to define your own. 
+Below follows a list of all the already defined colormaps (types) you can use incase you dont want to define your own.
 Note that the first 3 types already have a texture associated as those are the 3 vanilla existing colormaps so you won't need to add a texture when using those.
-
 
 | Default Colormap Types | Requires Custom Texture | Description             |
 | ----------------|--------------|--------------------------|
 | `grass_color` | false | Vanilla grass biome color resolver (grasscolor.png) |
 | `foliage_color`| false |Vanilla foliage biome color resolver (foliagecolor.png)|
 | `water_color`| false |Vanilla biome water color resolver (watercolor.png)|
-| `biome_sample`| true |Samples with similar logic as `grass_color`, having `TEMPERATURE` on one axis and `HUMIDIFY` on the other. Unlike grass color its NOT triangular|
+| `biome_sample`| true |Samples with similar logic as `grass_color`, having `TEMPERATURE` on one axis and `HUMIDIFY` on the other. Unlike grass color its **not** triangular|
 | `triangular_biome_sample`| true| Samples with same exact logic as `grass_color` (temperature/ humidity on each axis, with triangular shape)|
 | `fixed` | true |Just gets a single pixel at 0,0 |
-| `grid` | true | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for Optifine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
+| `grid` | true | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for OptiFine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
 |`damage`| true | Used for Items only. Samples a texture picking a x value that depends on the damage of the item, 0 at no damage and 1 at max damage|
 
-
-Example of using a pre defined (or custom) colormap by reference in _Block Properties Modifier_ Json
+Example of using a pre defined (or custom) colormap by reference in _Block Properties Modifier_ JSON
 
 ```json
 {
@@ -207,7 +197,7 @@ Example of using a pre defined (or custom) colormap by reference in _Block Prope
 |`biome_id` | returns the current biome Registry Index divided by 255 or the value given by `biome_id_mapper`. Ideally only use when paired with `biome_id_mapper` |
 |`item_damage`| returns a number from 0 to 1 depending on the itemstack damage |
 
-Example of using a pre defined sampler (on the y axis). Showing here a _Colormap_ Json instead.
+Example of using a pre defined sampler (on the y axis). Showing here a _Colormap_ JSON instead.
 As you can see the second one is an expression while the first one is equivalent of having written just "TEMPERATURE" and will use the pre defined temperature sampler.
 
 ```json
@@ -222,7 +212,7 @@ At that point however you should consider using for your model a different color
 
 ### Biome Id (Grid) Colormap
 
-When using the `biome_id` sampler or the pre defined `grid` colormap type it is recommended that you also include a `biome_id_mapper` to manually define the numerical "ID" of each biome. 
+When using the `biome_id` sampler or the pre defined `grid` colormap type it is recommended that you also include a `biome_id_mapper` to manually define the numerical "ID" of each biome.
 
 See in modern versions registry entries such as biomes dont have a static numerical ID associated with them and instead they have a resource location (i.e. `minecraft:forest`). Moreover in a modded enrivonment the registry order of them could vary depending on the installed mods and thus is not static.
 
@@ -242,11 +232,11 @@ Note that we use "biome_id" as sampler as that is the only one that will use the
   "biome_id_mapper": {
     "minecraft:forest": 0.01,
     "swamp": 0.9
-  }  
+  }
 }
 ```
 
-Note that all biomes that are NOT included will map to `0`.
+Note that all biomes that are **not** included will map to `0`.
 
 If you wish to work with pixel coordinates instead, you can add the `texture_size` string to it. This will divide all your values by that amount, essentially letting you workwith pixel coordinates instead of relative ones.
 Obviousluy texture size will have to match your colormap dimension.
@@ -259,7 +249,7 @@ Obviousluy texture size will have to match your colormap dimension.
     "plains": 15,
 
     "texture_size": 16
-  }  
+  }
 }
 ```
 
@@ -284,7 +274,6 @@ For a quick summary you'll be able to define custom 2d perlin noise samplers fun
   "y_axis": "0"
 }
 ```
-
 
 ## Compound Colormap
 

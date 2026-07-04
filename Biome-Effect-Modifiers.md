@@ -59,7 +59,8 @@ For redundancy, here is an image showing the relevant section on the Misode webs
 
 ## Fog Shape
 
-(1.21.5 or less)
+> [!NOTE]
+> These fields are for 1.21.5 and below.
 
 Additionally this json element can contain 2 more fields that control the shape of fog in a particular biome. These are `fog_fade` and `fog_radius`:
 
@@ -89,7 +90,8 @@ Alternatively, if you want more control for things such as making fog Weather or
 
 ## Attributes Modifiers
 
-(1.21.11+ only)
+> [!NOTE]
+> 1.21.11+ only.
 
 Environment Attribute modifiers are a very powerful concept explained in detail in the [Environment Attributes](Environment-Attributes) Wiki page.
 

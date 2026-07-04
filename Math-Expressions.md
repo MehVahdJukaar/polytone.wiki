@@ -46,7 +46,6 @@ the name of the argument.
 
 All functions follow their standard definition; basically, they are what you would expect.
 
-
 | Global Variables |
 |---|
 |pi |
@@ -90,7 +89,6 @@ All functions follow their standard definition; basically, they are what you wou
 |alpha(packedColInt)|
 |color(floatAlpha, floatRed, floatGreen, floatBlue)|
 
-
 |Operators| Explanation|
 |-----|----|
 |a == b| equals|
@@ -103,7 +101,7 @@ All functions follow their standard definition; basically, they are what you wou
 |a >= b| greter of or equal|
 |a <= b| less than or equal|
 |a ^ b| power|
-|a / b| division| 
+|a / b| division|
 |a % b| modulo|
 
 These are variables that can be used in any expression
@@ -129,9 +127,7 @@ These are variables that can be used in any expression
 |RENDER_DISTANCE|
 |SEASON|
 
-
 Here will be a list of function and variables specific to certain scopes:
-
 
 ## Colormaps
 |Functions| Explanation |
@@ -174,8 +170,6 @@ Here will be a list of function and variables specific to certain scopes:
 |DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
 |RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
 
-
-
 ## Block Expressions (Block Particle Emitters, Block Sound Emitters, Custom Particle Initializer)
 |Functions| Explanation |
 |---|---|
@@ -214,7 +208,7 @@ Here's an example definition
 }
 ```
 
-To then use these noises in your expressions you'll be able to reference them following this naming scheme: `noise_[noise namespace]_[noise name]` or just `noise_[noise name]` if they have been defined under the `minecraft` namespace. 
+To then use these noises in your expressions you'll be able to reference them following this naming scheme: `noise_[noise namespace]_[noise name]` or just `noise_[noise name]` if they have been defined under the `minecraft` namespace.
 
 Here's an example using a noise with path `mypack:mynoise`
 

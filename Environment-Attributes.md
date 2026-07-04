@@ -3,7 +3,7 @@
 > [!NOTE]
 > This feature is 1.21.11+.
 
-Environment attributes are a powerful Vanilla Minecraft concept added in 1.21.11. They let you customize many of the game's parameters (each one called an `EnvironmentAttribute`) through a standardized, unified and modular system that automatically supports both spatial and temporal lerp of its attributes.
+Environment attributes are a powerful Vanilla Minecraft concept added in 1.21.11. They let you customize many of the game's parameters (each called an `EnvironmentAttribute`) through a unified, modular system that automatically lerps them across space and time.
 
 Polytone makes use of this system to allow arbitrary client-sided customization of the game's `EnvironmentAttribute`s through designated fields in `BiomeModifiers` and `DimensionModifiers`.
 
@@ -55,9 +55,9 @@ This modifier will target a particular biome and do the following:
 
 As mentioned previously, the core idea of the system is to allow customization of various ingame attributes. These are called `EnvironmentAttribute`s.
 
-Each attribute can represent a parameter the game uses, and can be purely visual, like `visual/moon_angle`, or have a gameplay function, like `gameplay/water_evaporates`.
+Each attribute can represent a parameter the game uses, and can be **purely visual**, like `visual/moon_angle`, or have a **gameplay function**, like `gameplay/water_evaporates`.
 
-While Polytone technically allows editing both, given the modification is client side (as opposed to what one can do by editing the `Biome` or `Dimension` .json definitions directly), it only makes sense to alter the client side ones.
+While Polytone technically allows editing both, given the modification is **client side** (as opposed to what one can do by editing the `Biome` or `Dimension` .json definitions directly), it only makes sense to alter the client side ones.
 
 Each attribute also has an `AttributeType`. This is merely the data type of the attribute, for instance `boolean`, `rgb_color`, `background_music`...
 
@@ -74,7 +74,7 @@ Each layer can do one of 2 things:
 - **Set** the value of the `EnvironmentAttribute`
 - **Modify** the previously assigned value of the `EnvironmentAttribute`
 
-In its most simple form you can think of a layer as an arithmetic operation on the attribute value.
+In its most simple form you can think of a layer as an **arithmetic operation** on the attribute value.
 
 Let's make this clear with a fictitious example where, for simplicity, we'll take the attribute `visual/cloud_height` that we'll call `X` for brevity.
 
@@ -95,7 +95,7 @@ You might be wondering _what are layers for?_, since we could have achieved the 
 
 ### Vanilla Layer Ordering
 
-Since we'll move to modifying vanilla layers soon, we first need to understand what these look like. In particular, given the application order of the layers matters, it's important to understand it.
+Since we'll move to modifying vanilla layers soon, we first need to understand what these look like. In particular, since the **application order** of the layers **matters**, it's important to understand it.
 
 The game layers are many but can be simplified into the following _groups_, listed in application order. Note each group can contain between 0 or 1 layer for each `EnvironmentAttribute`.
 
@@ -156,7 +156,7 @@ These vary from biome to biome. Example: `minecraft:forest`. Only client ones ar
 <details>
 <summary>Dimension Timeline Group</summary>
 
-This one is special, and here we need to open a parenthesis. Timelines are basically like an animation, a set of keyframes. These are defined inside a `dimension_type` json. It's not important to know how they work, since Polytone does NOT allow editing them (yet), as we have other ways to achieve similar things like Expressions. The only thing we should know is that each timeline can control various attributes, for instance the `sun_angle` or `sunset_color`, following intricate time-driven patterns.
+This one is special, and here we need to open a parenthesis. Timelines are basically like an animation, a set of keyframes. These are defined inside a `dimension_type` json. It's not important to know how they work, since Polytone does **not** allow editing them (yet), as we have other ways to achieve similar things like Expressions. The only thing we should know is that each timeline can control various attributes, for instance the `sun_angle` or `sunset_color`, following intricate time-driven patterns.
 
 - `minecraft:audio/firefly_bush_sounds`
 - `minecraft:visual/cloud_color`
@@ -354,7 +354,7 @@ There are many `modifier` values that can be used, each representing a different
 
 ### Polytone Syntax
 
-For the most part the syntax will be VERY similar to the one explained above that's visible in vanilla files, with the following 3 additions:
+For the most part the syntax will be **very** similar to the one explained above that's visible in vanilla files, with the following 3 additions:
 
 - An Attribute Layer can have the value of `REMOVE`. If it does, Polytone will remove the attribute layer that could be present.
 - Layers that modify an `EnvironmentAttribute` of the `AttributeType` of `float`, `rgb_color` or `argb_color` will be able to use not only a number but also a [Math Expression](Math-Expressions) as `argument`, allowing for very rich and contextual customization options.
