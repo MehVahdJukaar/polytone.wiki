@@ -396,6 +396,8 @@ Default values are [204, 204, 255], 32 and 63 respectively.
 > [!CAUTION]
 > Experimental, 1.21.11+ only. This swaps the render type on some entities.
 
+As of now just painting entities are supported.
+
 ```json
 {
   "render_type": {
