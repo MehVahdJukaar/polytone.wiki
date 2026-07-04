@@ -1,15 +1,11 @@
 # Welcome to the Polytone Wiki!
 
-Thanks for using Polytone. If you enjoy this mod, please remember to **add Polytone to your pack Optional Dependency section** or use the provided banner.
+Thanks for using Polytone. If you enjoy this mod, please remember to **add Polytone to your pack's Optional Dependency section** or use the provided banner.
 
-Polytone is a Forge, Fabric and Neoforge client side customization mod that allows you to customize many additional game visuals via Resource Packs.
+Polytone is a **Forge, Fabric and NeoForge** client-side customization mod that lets you customize many additional game visuals through **Resource Packs**.
 
-
-**Keep Calm**
-The mod can seem complex but this wiki is VERY in depth and will walk you through every aspect of it.
-
-If you have any questions feel free to contact ME [HERE](https://discord.com/invite/qdKRTDf8Cv)
-
+> [!TIP]
+> The mod can seem complex, but this wiki is in-depth and walks you through every aspect of it. If you have any questions, feel free to contact me on [Discord](https://discord.com/invite/qdKRTDf8Cv).
 
 > [!IMPORTANT]
 > **All the wiki pages are on the SIDEBAR to the right.** Don't forget to also click
@@ -17,28 +13,24 @@ If you have any questions feel free to contact ME [HERE](https://discord.com/inv
 
 ## Introduction
 
-Polytone is a Mod that allows you to tweak many visual aspects of the game.
+Polytone lets you tweak many visual aspects of the game. It does this by **expanding** the game's **Resource Pack** system.
 
-To do so it **expands** the game **Resource Pack** system.
-
-The mod not only offers backwards compatibility with old concepts originating from McPatcher such as Colormaps, Lightmaps and Custom Colors but also adds a bunch of its owns like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers, File conditions and more!
+The mod not only offers backwards compatibility with old concepts originating from McPatcher (such as **Colormaps**, **Lightmaps** and **Custom Colors**), but also adds a bunch of its own, like Biome Variant Textures, Biome Properties, Block Sounds, Gui Modifiers, Particle Modifiers, file conditions and more.
 
 ## Example Pack
-Having trouble following this wiki? Check out the mod example pack [HERE](https://github.com/MehVahdJukaar/polytone/tree/1.21/polytone_sample_pack).
 
-Direct Download [HERE](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip)
+Having trouble following this wiki? Check out the mod's example pack [here](https://github.com/MehVahdJukaar/polytone/tree/1.21/polytone_sample_pack), or download it [directly](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
 
-Note that example pack just contains examples on a few concept. The wki is more rich in information. Still it should give you an idea of how stuff can be setup.
+The example pack only contains examples of a few concepts; the wiki is far richer in information, but it should give you an idea of how things can be set up.
 
-Finally, when in doubt, I suggest taking a look at the Existing Packs section on the curseforge page to see how other people have been doing stuff.
+> [!TIP]
+> When in doubt, take a look at the **Existing Packs** section on the CurseForge page to see how other people have done things.
 
 ## How it works
 
-The mod works by having _Modifier_ objects defined in .json files.
-Each _Modifier_ will act on/be applied to an existing game obect such as Block, Item, Particle, Biome, Dimension and so on.
-There can be more than one of these per game oblect.
+The mod works by having _Modifier_ objects defined in `.json` files. Each _Modifier_ acts on, or is applied to, an existing game object such as a Block, Item, Particle, Biome, Dimension and so on. There can be more than one per game object.
 
-Each _Modifier_ will be covered in detail in a dedicated wiki page.
+Each _Modifier_ is covered in detail on its own dedicated wiki page.
 
 ## Core Concepts
 
@@ -60,113 +52,136 @@ don't have to repeat them:
 <details>
   <summary>Working with JSON and resource packs (click me)</summary>
 
-### Json Files
+### JSON Files
 
-The mod makes extensive use of Json files. These is what the game already uses for the entire data and resource system, for example when adding models or recipes. 
+The mod makes extensive use of JSON files. This is what the game already uses for its entire data and resource system, for example when adding models or recipes.
 
-If you are however not accustomed to datapacks or resource packs be sure you are using a **TEXT EDITOR** with **JSON SYNTAX HIGHLIGHT**.
+If you are not accustomed to datapacks or resource packs, be sure you are using a **text editor with JSON syntax highlighting**. Some options are:
 
-Some of these are:
-- Atom
-- VsCode
-- Notepad++ with Json syntax plugin
+- VSCode
+- Notepad++ (with a JSON syntax plugin)
 - Sublime Text
+- Atom
 
-Json syntax is not something exclusive to MC and its is recommened you get comfortable with it (you can look it up online).
+JSON syntax is not something exclusive to Minecraft, and it's recommended you get comfortable with it (you can look it up online). For example, two important concepts to have clear are how lists are defined (enclosed by `[]` brackets) and how objects are defined (anything enclosed by `{}` brackets).
 
-For example, some important concepts to have clear are how lists are defined (enclosed by `[]` brackets) or how objects are defined (anything inclused by `{}` brackets)
+### NeoForge / Forge models
 
-### Neoforge/Forge models
-
-If you are using forge or neoforge remember that IT itself has a bunch of customization of its own so check out this page first.
-https://docs.neoforged.net/docs/resources/client/models/
+If you are using Forge or NeoForge, remember that the loader itself has a bunch of model customization of its own, so check out [their docs](https://docs.neoforged.net/docs/resources/client/models/) first.
 
 </details>
 
+## Resource Packs
 
-### Resource Packs
+Polytone is Resource Pack based. If you don't know what a resource pack is, or have never made one, it's highly recommended you try making a simple one first. You can read all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
 
-Polytone is Resource Pack based. If you dont know what a resource pack is or never made one you it's highly reccommended you try making a simple one first. You can read about all about them on the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
+If you don't want to do that, here's a quick reminder:
 
-If you dont want to do that here's a quick reminer here:
-- Make a folder in your `/resourcepacks` folder in your game directory
-- Add a `pack.mcmeta` so its recognized as a pack. Use the following content:
+- Make a folder in the `resourcepacks` folder of your game directory.
+- Add a `pack.mcmeta` file so it's recognized as a pack:
+
 ```json
 {
   "pack": {
-    "pack_format": 24,
+    "pack_format": 34,
     "description": "My new resource pack"
   }
 }
 ```
-- Add an `/assets` folder there. Every resource will always be in this very folder.
-- Every time you add a file or create a folder remember that their file name can only contain [a-z,0-9,/-] characters. This means no capitals!
-- When in game, actually load the pack with the resource packs screen. You can change the pack content while ingame and reload the packs by pressing <kbd>F3</kbd>+<kbd>T</kbd>
+
+> [!NOTE]
+> `pack_format` must match your Minecraft version. The value above is just an example; look up the correct number for your version on the [Minecraft Wiki](https://minecraft.wiki/w/Pack_format).
+
+- Add an `assets` folder there. Every resource will live inside it.
+- Every file and folder name may only contain `a-z 0-9 / _ -` characters. **No capitals!**
+- In game, load the pack from the resource packs screen. You can change pack content while in-game and reload with <kbd>F3</kbd>+<kbd>T</kbd>.
 
 ## Something not working?
 
-See the [Debugging a pack](Shared-Concepts#debugging-a-pack) checklist on the Shared Concepts page.
-It walks you through checking whether a file is even being read, whether it's aimed at the right
-target, and whether another pack is overriding it.
+See the [Debugging a pack](Shared-Concepts#debugging-a-pack) checklist on the Shared Concepts page. It walks you through checking whether a file is even being read, whether it's aimed at the right target, and whether another pack is overriding it.
 
 ## Cheat Sheet
 
-TL/DR? Just two steps:
-Not familiar with resource packs? See the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack).
-Then download and start editing the Polytone [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
+Not familiar with resource packs? Start with the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack), then download and start editing the Polytone [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
 
+Use the following chart for the most common things you might want to do with Polytone.
 
-Use the following chart to add the most common things you might want to do with Polytone to your resource pack.
-
-|I Want To Change...| Which Pages| TLDR on What To Do|
-|---|---|----|
-|Water Color|Colormaps, Fluid Properties Modifiers & Biome Effects| Want to change single biome Color? Go to Biome Effects Modifiers. Want to use colormap? Add a file named water.png in `polytone/fluid_modifiers`. More info in Fluid Properties Modifiers page|
-|A Block's Colormap|Colormaps, Block Properties Modifiers| Add a colormap png in `polytone/block_modifiers` named like your block|
-|A GUI's Visuals|Gui Modifiers| Follow the instructions on the page (Sprites and Slot Modifiers section)|
-|Lightmaps|Lightmaps|Add a texture in `polytone/lightmaps/overworld.png`|
-|Block Sounds| Block Properties Modifiers, Custom Sound Events| Use a block property json to specify a new Sound Type|
-|Particle Color|Custom Colors, Particle Modifiers|Add a single line in color.properties for static colors or use Particle Modifiers for more control|
-|Fog Color / Sky Color|Biome Effects Modifiers, Dimension Effects Modifiers| Use biome modifiers to change a biome fog color or Dimension Effects to have a colormap that controls them|
-|Dye/Map Colors|Custom Colors|Add a line in there such as `dye.black = ff00ff00`
-|Make Hotbar bigger|Overlay Modifiers| Follow the example there.|
-|Add a new texture to a named item| Custom Item Models | Add a texture and json file in `custom_item_models` folder
-|Remove Items from a Creative Tab| Creative Tab Modifiers | Follow the first example there.|
-|Add some tooltip lines to an item| Item Modifiers | Follow the example there. |
-|Add a texture that changes when it rains | Variant Textures | Add `"mode": "weather"` to your .mcmeta file.|
-|Change a Block Render Type to Translucent| Block Modifiers| Add a modifier with "render_type": "translucent" |
-|Make seasonal textures | Variant Textures | Add an animated texture which uses an expression that uses the season variable |
-|Turn off certain parts of my pack with a config button | Config Entries | Add a config entries json file and use it your pack.mcmeta |
+| I Want To Change... | Which Pages | TLDR |
+|---|---|---|
+| Water Color | [Colormaps](Colormaps), [Fluid Properties Modifiers](Fluid-Properties-Modifiers), [Biome Effect Modifiers](Biome-Effect-Modifiers) | Changing a single biome's color? Use Biome Effect Modifiers. Want a colormap? Add a `water.png` in `polytone/fluid_modifiers`. |
+| A Block's Colormap | [Colormaps](Colormaps), [Block Properties Modifiers](Block-Properties-Modifiers) | Add a colormap `.png` in `polytone/block_modifiers` named like your block. |
+| A GUI's Visuals | [Gui Modifiers](Gui-Modifiers) | Follow the instructions on the page (Slot Modifiers and Sprites sections). |
+| Lightmaps | [Lightmaps](Lightmaps) | Add a texture at `polytone/lightmaps/overworld.png`. |
+| Block Sounds | [Block Properties Modifiers](Block-Properties-Modifiers), [Custom Sound Events](Custom-Sound-Events) | Use a block property JSON to specify a new Sound Type. |
+| Particle Color | [Custom Colors](Custom-Colors), [Particle Modifiers](Particle-Modifiers) | Add a single line in `colors.json` for static colors, or use Particle Modifiers for more control. |
+| Fog Color / Sky Color | [Biome Effect Modifiers](Biome-Effect-Modifiers), [Dimension Effects Modifiers](Dimension-Effects-Modifiers) | Use biome modifiers to change a biome's fog color, or Dimension Effects for a colormap that controls them. |
+| Dye / Map Colors | [Custom Colors](Custom-Colors) | Add a line such as `dye.black = ff00ff00`. |
+| Make Hotbar bigger | [Screen Sprite Modifiers](Screen-Sprite-Modifiers) | Follow the example there. |
+| Add a new texture to a named item | [Custom Item Models](Custom-Item-Models-(CIM)) | Add a texture and JSON file in the `custom_item_models` folder. |
+| Remove Items from a Creative Tab | [Creative Tab Modifiers](Creative-Tab-Modifiers) | Follow the first example there. |
+| Add tooltip lines to an item | [Item Modifiers](Item-Modifiers) | Follow the example there. |
+| A texture that changes when it rains | [Variant Textures](Variant-Textures) | Add `"mode": "weather"` to your `.mcmeta` file. |
+| A Block Render Type to Translucent | [Block Properties Modifiers](Block-Properties-Modifiers) | Add a modifier with `"render_type": "translucent"`. |
+| Make seasonal textures | [Variant Textures](Variant-Textures) | Add an animated texture that uses an expression with the season variable. |
+| Turn off parts of my pack with a config button | [Polytone Configs](Polytone-Configs) | Add a config entries JSON file and use it in your `pack.mcmeta`. |
+| Brighten a dark dimension | [Dimension Effects Modifiers](Dimension-Effects-Modifiers) | Set `ambient_light` on the dimension. |
+| Emit particles from a block | [Block Properties Modifiers](Block-Properties-Modifiers) | Add a particle emitter in the block modifier. |
+| Emit particles from an entity | [Entity Modifiers](Entity-Modifiers) | 1.21.11+. Attach an emitter to a model bone. |
+| Create a brand-new particle | [Custom Particle Types](Custom-Particle-Types) | Define a particle list JSON plus a `custom_particles` JSON. |
+| Change an item's rarity or name color | [Item Modifiers](Item-Modifiers) | Set `rarity` (and tooltips) in an item modifier. |
+| Put a cosmetic (worn) model on an item | [Item Modifiers](Item-Modifiers) | Use the `worn_model` field. |
+| A different model in the GUI vs. in hand | [Models Improvements](Models-Improvements) | Use a separate-transforms model. |
+| A model that changes by biome or position | [Models Improvements](Models-Improvements) | 1.21.1+. Use an expression-driven block model. |
+| A custom post-processing shader | [Shaders](Shaders) | Add a post chain in `polytone/post_chains`. |
+| Fine sky, sun, cloud or star control | [Environment Attributes](Environment-Attributes), [Dimension Effects Modifiers](Dimension-Effects-Modifiers) | 1.21.11+. Set them through `attributes_modifiers`. |
+| Move or hide a HUD element | [Screen Sprite Modifiers](Screen-Sprite-Modifiers), [Gui Modifiers](Gui-Modifiers) | Target the sprite and adjust its position or size. |
 
 ## F.A.Q.
 
-**Q**: Does this support old Optifine packs?
+**Q: Does this work on servers and in multiplayer?**
 
-**A**: Yes, mostly. Concepts like Lightmaps, Block colors will work just the same.
+Yes. Polytone is entirely **client-side**, so it works on any server (vanilla or modded) and only needs to be installed on your own client. The server does not need it.
 
+**Q: Do I still need OptiFine?**
 
-**Q**: Does this work with Sodium?
+No. Polytone is an alternative to OptiFine's resource-pack features (and reads many of its formats). You don't need OptiFine installed, and mixing the two can actually cause conflicts.
 
-**A**: Yes but use its latest version! Incase isseus arises tho report to Sodium (and here)
+**Q: My modded block, biome or item isn't working. Why?**
 
+A file that references content from another mod **must** declare `require_mods`, otherwise it errors when that mod isn't present. See [Conditions](Shared-Concepts#conditions).
 
+**Q: Can I change all biomes (or all blocks) at once?**
 
-**Q**: Does this have performance impact?
+Yes, use a regex in the `targets` field, like `".*"` for everything or `"create:.*"` for a single mod. See [Targeting](Shared-Concepts#targeting).
 
-**A**: No, the mod is designed to directly change the color value the game ises, no lookup used! This means theres no downsides in using it. Experimental systems like Biome Variant Textures however do not follow this hence why they are experimental.
+**Q: Can one pack support multiple Minecraft versions?**
 
+Yes, using load conditions and pack overlays. See [Conditions](Shared-Concepts#conditions) and [Extra Features & Tweaks](Extra-Features-&-Tweaks).
 
+**Q: How do I reload my pack without restarting the game?**
 
-**Q**: Does this support Optifine grid biome colormap?
+Press <kbd>F3</kbd>+<kbd>T</kbd> in game. You can edit pack files and reload live.
 
-**A**: Yes*. That system had terrible compatibility as numerical IDs are not only no loner a thing since 1.12 but also dont work at all in the modded scenarios where one could exceed the number or have them in a non predictable manner when biomes are added. Use Biome Effects instead!
-If you really want to use it you can but its recommended you also add a `biome_id_mapper` to your colormap to specify the id mapping.
+**Q: Does this support old OptiFine packs?**
 
+Yes, mostly. Concepts like Lightmaps and block colors work just the same.
 
-**Q**: I get a Resource Reload Failed when using my texture pack. What do I do?
+**Q: Does this work with Sodium?**
 
-**A**: This means you did something wrong with the configuration jsons. Check your `latest.log`, in your `/log/` folder it will say exactly what.
+Yes, but use its latest version. In case issues arise, report them to Sodium (and here).
 
+**Q: Does this have a performance impact?**
 
-**Q**: I want to tweak Sky boxes.
+No. The mod is designed to directly change the color value the game uses, with no lookup, so there are no downsides to using it. Experimental systems like Biome Variant Textures however do not follow this, which is why they are experimental.
 
-**A**: If you want to do anything more than statically tweaking biome sky color, you should use a dedicated mod like `Celestial`
+**Q: Does this support the OptiFine grid biome colormap?**
+
+Yes*. That system had terrible compatibility, since numerical IDs stopped being a thing back in 1.12, and they don't work at all in modded scenarios where you could exceed the count or have them assigned unpredictably as biomes are added. Use [Biome Effect Modifiers](Biome-Effect-Modifiers) instead! If you really want to use it, it's recommended you also add a `biome_id_mapper` to your colormap to specify the id mapping.
+
+**Q: I get a "Resource Reload Failed" when using my texture pack. What do I do?**
+
+This means something is wrong in your configuration JSONs. Check your `latest.log` (and Polytone's own `polytone.log`) in your `logs` folder; it will say exactly what.
+
+**Q: I want to tweak sky boxes.**
+
+If you want to do anything more than statically tweaking biome sky color, you should use a dedicated mod like `Celestial`.
