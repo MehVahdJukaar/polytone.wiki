@@ -97,6 +97,7 @@ Any file can declare when it should load.
 | `require_config` | Load only if a [Polytone Config](Polytone-Configs) (referenced by id) is enabled. |
 | `version` | Load only on a matching MC version range. Usually redundant with a `require_mods` version range. |
 | `polytone_ignore` | `true` disables the file entirely. Also honored in legacy `.properties` files, to skip the Optifine-compat conversion. |
+| `polytone_condition` | *(newer versions, 1.21.1+)* A single field that either wraps all the fields above, or holds a [Scripting Expression](Scripting-Expressions) returning a boolean. |
 
 ```json
 {
@@ -109,8 +110,8 @@ Any file can declare when it should load.
 ```
 
 > [!TIP]
-> **Newer versions (1.21.1+)** also accept a single `polytone_condition` field. It can wrap the
-> fields above, or hold a [Scripting Expression](Scripting-Expressions) that returns a boolean:
+> `polytone_condition` with an expression lets you gate on things the plain fields can't, e.g.
+> the date, loader, or any [Scripting Expression](Scripting-Expressions) value:
 > ```json
 > { "polytone_condition": "dateYear() == 2026 && modLoader() == 'neoforge'" }
 > ```
