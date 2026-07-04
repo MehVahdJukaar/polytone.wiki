@@ -12,7 +12,7 @@ Using a _Block Modifiers_ file, you can change many features of a specific block
 
 The file goes in `assets/[namespace]/polytone/block_modifiers/[path].json`.
 
-For example, to modify `create:deployer`, create `assets/create/polytone/block_modifiers/deployer.json`.
+For example, to modify `supplementaries:ash_bricks`, create `assets/supplementaries/polytone/block_modifiers/ash_bricks.json`.
 
 Here is an example (uses implicit targeting, json at `assets/minecraft/polytone/block_modifiers/dirt.json`):
 
