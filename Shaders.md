@@ -40,7 +40,7 @@ Refer to the MC wiki for info on how to construct the other two files.
 
 ## Extra Shader Uniforms
 
-Polytone adds new uniforms to your post shaders. These work on ANY post shader and can be added by adding the following block to your shader file.
+Polytone adds new uniforms to your post shaders. These work on **any** post shader and can be added by adding the following block to your shader file.
 
 Once added you can then use those parameters. They are very useful to construct extra effects using matrices that are usually only available in core shaders. For example you can use the world projection matrix, `PolyProjMat`:
 
@@ -95,11 +95,28 @@ When declared on a post chain file, these uniforms are bound to every pass in th
 Expressions have access to all the standard Polytone variables: `g` (global), `p` (player), `c` (camera), `random`, math functions, and any global expressions you have defined.
 
 > [!TIP]
-> Uniform expressions are calculated EVERY render tick. This makes them very expensive. Unless you need them to update in real time, consider using Global Expressions instead with possibly a low update rate, then reference those values here in your uniforms.
+> Uniform expressions are calculated **every** render tick. This makes them very expensive. Unless you need them to update in real time, consider using Global Expressions instead with possibly a low update rate, then reference those values here in your uniforms.
+
+## Custom Texture Samplers
+
+Alongside uniforms, you can bind arbitrary textures to your post shader passes with a `samplers` map (`sampler name` -> `texture id`):
+
+```json
+{
+  "post_chain": "my_namespace:my_effect",
+  "samplers": {
+    "MySampler": "my_namespace:textures/effect/noise.png"
+  }
+}
+```
+
+The sampler is bound to every pass in the chain that declares it. The name **must** match a `sampler2D` declared in that pass pipeline's bind-group layout and actually used by the shader: Polytone only binds samplers the program declares, so an unused or undeclared name is silently skipped.
+
+Textures are sampled with **linear filtering** and **repeat (tiling) wrap**.
 
 ## Expression Uniforms on Any Shader
 
-The `expression_uniforms` shown above only target post chains. You can also inject the same kind of expression-driven uniforms into ANY shader (core shaders, rendertypes, etc.), not just post passes.
+The `expression_uniforms` shown above only target post chains. You can also inject the same kind of expression-driven uniforms into **any** shader (core shaders, rendertypes, etc.), not just post passes.
 
 To do so add a file under `[your namespace]/polytone/shader_modifiers/`. The file PATH determines which shader it targets, following the standard Polytone path convention. For example:
 
