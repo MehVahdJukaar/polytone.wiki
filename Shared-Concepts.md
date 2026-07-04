@@ -145,16 +145,25 @@ else overriding it?
 
 3. **Is it aimed at the right thing?** Temporarily retarget it to something obvious (a block you're
    standing on) to confirm the effect works at all, then narrow back down.
-4. **Is one specific line the problem?** Repeat step 2's break-it trick on that single line to prove
+4. **Does the modifier apply at all?** Before blaming one field, change something you *know* is
+   supported and obvious, then work back to the field you actually want.
+   - **Block modifier:** alter the block's **sound** (or another simple property). If that takes
+     effect, the modifier *is* applying and your real problem is the specific field, maybe it's
+     misspelled or not supported on your Polytone / MC version.
+   - **Particle emitter:** first emit a **vanilla particle** (a clearly visible one like `flame`)
+     instead of your own custom type, which might simply be rendering invisible. Once the emitter
+     works, swap your particle back in.
+5. **Is one specific line the problem?** Repeat step 2's break-it trick on that single line to prove
    it's being parsed.
-5. **Only partly working?** Another file or pack is likely overriding it. Test with **just** that
+6. **Only partly working?** Another file or pack is likely overriding it. Test with **just** that
    one feature present. Watch for leftover Optifine-format files; prefer Polytone-native, or set
    `polytone_ignore` on the legacy file.
 
 <details>
 <summary>Still stuck?</summary>
 
-- **Read `latest.log`** in your `/logs/` folder. A failed reload names the exact file and line.
+- **Check the logs** in your `logs/` folder. Polytone writes its own `polytone.log`, and a failed
+  reload also names the exact offending file and line in `latest.log`.
 - **Update every mod**, and test **without** other graphical mods, which are the usual conflict.
 - **On a beta/alpha build?** Try the latest stable; early builds can have missing or broken
   features.

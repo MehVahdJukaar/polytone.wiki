@@ -11,9 +11,9 @@ The mod can seem complex but this wiki is VERY in depth and will walk you throug
 If you have any questions feel free to contact ME [HERE](https://discord.com/invite/qdKRTDf8Cv)
 
 
-## You can find all the WIKI pages on the SIDEBAR on the right --->
-
-Dont forget to also click on **_show more pages_** at the bottom
+> [!TIP]
+> **All the wiki pages are on the SIDEBAR to the right.** Don't forget to also click
+> **_show more pages_** at the bottom of it.
 
 ## Introduction
 
