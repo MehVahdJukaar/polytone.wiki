@@ -109,7 +109,7 @@ Any file can declare when it should load.
 ```
 
 > [!TIP]
-> **Newer versions (1.21.11+)** also accept a single `polytone_condition` field. It can wrap the
+> **Newer versions (1.21.1+)** also accept a single `polytone_condition` field. It can wrap the
 > fields above, or hold a [Scripting Expression](Scripting-Expressions) that returns a boolean:
 > ```json
 > { "polytone_condition": "dateYear() == 2026 && modLoader() == 'neoforge'" }
