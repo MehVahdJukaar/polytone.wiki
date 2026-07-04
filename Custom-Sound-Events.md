@@ -6,7 +6,7 @@ This will be handy if you intend to use them in your _SoundTypes_ via [Block Pro
 
 Sound Types represent a new Sound that the game can play and are associated to one or more `.ogg` file.
 
-> [!CAUTION]
+> [!NOTE]
 > Normally sound events are a server and client concept, with Polytone you can add them to the client too.
 > 
 > If you have need them on server side or they canse issues and you access to mods like KubeJS, it is recommended to register your Sound Types there instead.
