@@ -1,34 +1,31 @@
 # Particle Modifiers
 
-Particle Modifiers are a simple way to customize any particle in the game
+Particle Modifiers are a simple way to customize any particle in the game.
 
-While changing the behavior of a partice during its lifetime is not possible, these allow to change some simple properties of them on creation such as:
-* Color
-* Size
-* Speed
-* Lifetime
+While changing the behavior of a particle during its lifetime is not possible, these allow you to
+change some simple properties of them on creation, such as:
 
-Note that if you JUST want to change the Color of a particle to a simple static one, you should use [Custom Colors](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Colors) as it's simpler to use.
+- Color
+- Size
+- Speed
+- Lifetime
 
-## Json Format
+> [!NOTE]
+> If you just want to change the color of a particle to a simple static one, use
+> [Custom Colors](Custom-Colors) instead, as it's simpler to use.
 
-To create one simply create a `.json` file in `assets/[particle id namespace]/polytone/particle_modifiers/[particle id name].json` will also work.
+## Getting Started
 
-### Explicit targeting
+The file goes in `assets/[namespace]/polytone/particle_modifiers/[path].json`.
 
-Alternatively, if you want to manually specify your targets particles, you can place this json in `assets/[your pack namespace]/polytone/particle_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
-Useful if you want yo modify more than 1 target for the same json.
+For example, to modify `minecraft:smoke`, create
+`assets/minecraft/polytone/particle_modifiers/smoke.json`.
 
-Then you can add the `targets` field containing a list of valid particle ids to the json as follows:
+## JSON Format
 
-```json
-{
-   "targets": ["minecraft:poof", "minecraft:smoke"]
-}
-```
-
-
-Inside this file you'll be able to place a list of _Math Expression_ (see [Scripting Page](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), one for each of the values you would like to modify. Here's an example
+Inside this file you place a list of expressions (see
+[Scripting Expressions](Scripting-Expressions)), one for each of the values you would like to
+modify. Here is an example:
 
 ```json
 {
@@ -36,43 +33,61 @@ Inside this file you'll be able to place a list of _Math Expression_ (see [Scrip
    "green": "0.2",
    "size": "SIZE * 2",
    "speed": "sin(rand()*2*pi)",
-   "lifetime": "20 + rand()*20"
+   "life": "20 + rand()*20"
 }
 ```
 
+Here are all the particle properties you can modify:
 
-Here are all the particle properties you can use to modify:
+| Field | Type | Description |
+|---|---|---|
+| `colormap` | Colormap | Particle color (via colormap, same as block or fluid modifiers). |
+| `color` | expression | Particle color (packed color integer). |
+| `red` | expression | Particle color red channel (0 to 1 float). |
+| `green` | expression | Particle color green channel (0 to 1 float). |
+| `blue` | expression | Particle color blue channel (0 to 1 float). |
+| `alpha` | expression | Particle color alpha channel (0 to 1 float). |
+| `size` | expression | Particle size. |
+| `life` | expression | Particle lifetime in ticks. |
+| `speed` | expression | Particle initial speed magnitude. |
 
+## Targeting
 
-|Field Name|Function|
-|----|----|
-|`colormap`| Particle Color (via colormap, same as block or fluid modifiers)|
-|`color`|Particle Color (packed color integer)|
-|`red`|Particle Color Red Channel (0 to 1 float)|
-|`green`|Particle Color Green Channel (0 to 1 float)|
-|`blue`|Particle Color Blue Channel (0 to 1 float)|
-|`alpha`|Particle Color Alpha Channel (0 to 1 float)|
-|`life`|Particle Lifetime in Ticks|
-|`speed`|Particle Initial Speed Magnitude|
+By default the file name is the target: `particle_modifiers/smoke.json` targets `minecraft:smoke`.
+To target something else (a list, a `#tag`, or a regex), add a `targets` field:
 
+```json
+{
+   "targets": ["minecraft:poof", "minecraft:smoke"]
+}
+```
 
-### Filtering
+See **[Targeting](Shared-Concepts#targeting)** for the full rules.
 
-Some particle types contain extra information when they are created. These in vanilla are ONLY the terrain and item break particles, which, along side the before mentioned parameters, are also passed a BlockState or Itemstack of the block/item they belong to.
+## Filtering
 
-Filtering allows you to create a modifier that only targets particles of a certain type which have been given a certain parameter.
-These include `BlockParticleOptions` (given a BlockState) and `ItemParticleOption` (given an ItemStack). In vanilla these two are just used for Block Break Particles and Item Break Particles
+Some particle types contain extra information when they are created. In vanilla these are ONLY the
+terrain and item break particles, which, alongside the before mentioned parameters, are also passed
+a BlockState or ItemStack of the block/item they belong to.
 
-To add a filter simply add the key `filter` to your modifier as follows.
-The filter object can then contain a `block` and/or an `item` field, both containing an ID for the specific block or item you want to target
+Filtering allows you to create a modifier that only targets particles of a certain type which have
+been given a certain parameter. These include `BlockParticleOptions` (given a BlockState) and
+`ItemParticleOption` (given an ItemStack). In vanilla these two are just used for Block Break
+Particles and Item Break Particles.
+
+To add a filter simply add the key `filter` to your modifier as follows. The filter object can then
+contain a `block` and/or an `item` field, both containing an ID for the specific block or item you
+want to target.
 
 ```json
 {
    "filter": {
-      "block": "minecraft:red_sand"
+      "block": "minecraft:red_sand",
       "item": "minecraft:iron_pickaxe"
    }
 }
 ```
 
-Filtering is thus useful if you want to modify certain particle types such as dust or item break particles but dont want to change the colors and attributes of these for ALL blocks and items that these are spawned for
+Filtering is thus useful if you want to modify certain particle types such as dust or item break
+particles but don't want to change the colors and attributes of these for ALL blocks and items that
+these are spawned for.

@@ -1,19 +1,20 @@
 # Polytone Configs
 
-Configuration Entries allow you to define adjustable options for Polytone using JSON files. These options can be numeric sliders or string selections, and they are stored in the `config_entries` folder of your resource pack, for instance in `assets/[namespace]/polytone/config_entries/[config name].json`.
+Configuration Entries allow you to define adjustable options for Polytone using JSON files. These options can be numeric sliders or string selections, and they are stored in the `config_entries` folder of your resource pack, for instance in `assets/[your namespace]/polytone/config_entries/[config name].json`.
 
 To access the configs simply click the _Paintbrush Button_ on the **Resource Pack Screen** bottom right corner.
 
 Configs can be used in _Scripting Expressions_, _Polytone Files Conditions_ and in _Pack Overlays_.
 
-This feature is **1.21.11+ only** for now.
+> [!NOTE]
+> This feature is 1.21.11+ for now.
 
 <img width="663" height="144" alt="image" src="https://github.com/user-attachments/assets/ff331b67-1c39-4922-b5d9-50ae3376428c" />
 
 ## Example Usage
 
 Here is a quick example of how to _use_ a config in `pack.mcmeta`.
-See the [Tweaks](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks) section for more info.
+See the [Tweaks](Extra-Features-&-Tweaks) section for more info.
 
 ```json
 {
@@ -35,7 +36,7 @@ See the [Tweaks](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&
 
 ```
 
-## JSON Structure
+## JSON Format
 
 Configuration entries have two primary formats: **NumberConfig** and **StringConfig**.
 
@@ -65,7 +66,7 @@ Configuration entries have two primary formats: **NumberConfig** and **StringCon
 |----------------|-------------|
 | `value_translation` | Optional translation key for the UI label |
 | `presets` | Optional set of string to string values representing the value presets |
-| `default_value` | Default booelan value |
+| `default_value` | Default boolean value |
 
 
 Example:
@@ -94,7 +95,7 @@ To have proper translation working you'll need to add the following lines to you
 
 ## General Usage
 
-To use these configs inside your [Scripting Expressions](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions), simply use the `config(id)` global function. This can be used as such
+To use these configs inside your [Scripting Expressions](Scripting-Expressions), simply use the `config(id)` global function. This can be used as such
 
 ```json
 {
@@ -102,4 +103,4 @@ To use these configs inside your [Scripting Expressions](https://github.com/MehV
 }
 ```
 
-Additionally you can also use these configs DIRECTLY inside the pack overlay system `polytone_condition` extensions explained on the [Tweaks](https://github.com/MehVahdJukaar/polytone/wiki/Extra-Features-&-Tweaks) page or as shown on the example here uptop.
+Additionally you can also use these configs DIRECTLY inside the pack overlay system `polytone_condition` extensions explained on the [Tweaks](Extra-Features-&-Tweaks) page or as shown in the example up top.

@@ -2,7 +2,10 @@
 
 Lightmaps are a tool to tweak Sky and Block light colors as time varies.
 
-This feature has been removed in 1.21.5 as Mojang moved lightnap calculation to shader code. This means you can already alter it by replacing the shader json. Moreover in 1.21.11 you can use attribute modifiers to indirectly alter lightmap colours at will.
+> [!WARNING]
+> This feature has been **removed in 1.21.5**, as Mojang moved lightmap calculation to shader code. This means you can already alter it by replacing the shader json. Moreover, in 1.21.11+ you can use attribute modifiers to indirectly alter lightmap colors at will.
+>
+> The rest of this page documents the feature as it worked on versions **1.21.4 and below**.
 
 ## Introduction
 
@@ -30,8 +33,8 @@ As you can see each pixel represent a unique combination of sky and block light 
 
 Polytone lightmap feature allows to fully customize the lightmap behavior through the use of some Lightmap Textures
 
-To create a Lightmap, just like Colormaps, you'll need a `.png` file and optionally a `.json` configuration file. These have to be at the location `assets/[target dimension namespace]/polytone/lightmaps/[target dimension name].png` (preferred) or `assets/[your mod namespace]/polytone/lightmaps/[target dimension namespace]/[target dimension name].png`
-Once again both files will need to have the same name to be associated with eachother.
+To create a Lightmap, just like [Colormaps](Colormaps), you'll need a `.png` file and optionally a `.json` configuration file. Here `[namespace]` and `[path]` are the target dimension's id. These have to be at the location `assets/[namespace]/polytone/lightmaps/[path].png` (preferred), or, if you want to keep them under your own pack's namespace, `assets/[your namespace]/polytone/lightmaps/[namespace]/[path].png` (the nested folder is the target dimension's id).
+Once again both files will need to have the same name to be associated with each other.
 
 As you might have noticed Lightmaps are per dimension. They will work for both modded and vanilla ones.
 
@@ -75,15 +78,15 @@ If you do however define them know that by default their sampling behavior will 
 In addition to adding one or more texture files you can also add a `.json` file to provide additional configuration. It can contain the following entries:
 
 
-| Parameter | Default value | Function |
+| Field | Default | Description |
 |---|----|----|
-|`targets`| `default` | a list of ids or tag of dimensions to target. If empty it will go by the file name. Can also contain an entire _Dimension Type_ Json instead and will match all dimensions that have those poperties. Check the minecraft wiki for more info on dimension types jsons |
-|`sky_getter`| `default` | determines how the game calculates which X axis pixel to choose from the Sky Lightmap (upper 16 pixels).|
-|`torch_getter`| `random` | determines how the game calculates which X axis pixel to choose from the Torch Lightmap (lower 16 pixels).|
-|`lightning_strike_columns`| true| true if last column should represent lightning strike colors.|
-| `sky_lerp_factor`| 0.5 | affects sky colors iterpolation time. Set to 0 to have instant transitions. Set to a higher numbers to have smoother transition between colors.|
-| `sorch_lerp_factor`| 0 | affects sky colors iterpolation time. Best to keep it low if you intend to use torch flicker.|
-|`base_light`|0.04 | increases brightness slightly. Only set to 0 if you intend on having pitch black lightmap|
+|`targets`| `default` | A list of ids or tag of dimensions to target. If empty it will go by the file name. Can also contain an entire _Dimension Type_ Json instead and will match all dimensions that have those properties. Check the Minecraft wiki for more info on dimension type jsons. |
+|`sky_getter`| `default` | Determines how the game calculates which X axis pixel to choose from the Sky Lightmap (upper 16 pixels). |
+|`torch_getter`| `random` | Determines how the game calculates which X axis pixel to choose from the Torch Lightmap (lower 16 pixels). |
+|`lightning_strike_columns`| `true` | True if the last column should represent lightning strike colors. |
+|`sky_lerp_factor`| `0.5` | Affects sky color interpolation time. Set to 0 to have instant transitions. Set to a higher number to have smoother transitions between colors. |
+|`torch_lerp_factor`| `0` | Affects torch color interpolation time. Best to keep it low if you intend to use torch flicker. |
+|`base_light`| `0.04` | Increases brightness slightly. Only set to 0 if you intend on having a pitch black lightmap. |
 
 All parameters are optional.
 
@@ -132,7 +135,7 @@ Here is a list of the already defined ones you can use by Reference.
 
 As you can see the ones marked with `_2` have the characteristic of being a Two-Way Function meaning that they map each time of day to an unique value. This can be very useful if say you want yo give a dark red color to dawn and a brigh yellow color to sunset as by default those 2 times of days would map to the same Lightmap X values.
 
-If you still want even more control you can define your own Getter using an Expression (see related page), just as follows:
+If you still want even more control you can define your own Getter using an Expression (see the [Math Expressions](Math-Expressions) page), just as follows:
 
 ```json
 {

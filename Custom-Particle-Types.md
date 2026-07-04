@@ -1,28 +1,29 @@
 # Custom Particle Types
 
-This feature allows you to create entirely NEW and unique particle or OVERRIDE existing ones.
+This feature allows you to create entirely NEW and unique particles or OVERRIDE existing ones.
 
-These will be client side, so only you will be able to see them.
+These are client side, so only you will be able to see them.
 
-For older versions, the only way to actually spawn them is through `block_properties_modifiers`'s [particle_emitters](https://github.com/MehVahdJukaar/polytone/wiki/Block-Properties-Modifiers#particle-emission) so refer to that section.
+> [!NOTE]
+> On older versions, the only way to actually spawn them is through `block_properties_modifiers`'s
+> [particle emitters](Block-Properties-Modifiers#particle-emission), so refer to that section.
 
-
-## Getting started
+## Getting Started
 
 To start you'll have to create two identically named files:
 - A particle texture list json (vanilla concept)
-- A custom particle type json (polytone concept)
+- A custom particle type json (Polytone concept)
 
 
 ### Particle Texture List
 
-This step is only mandatory for new Custom particles.
+This step is only mandatory for new custom particles.
 
 First place a particle list json in `assets/[your namespace]/particles/[particle name].json`.
 
 The particle ID will be `[your namespace]:[particle name]`. You can choose any particle name, and put it under a custom namespace, or under the vanilla namespace, which would look like `minecraft:[particle name]`.
 
-The json content is a list of sprites as follows. The list of sprites play in order like an animated texture, for particles with a texture that is not animated, simply list one texture. All texture files must be located in the particles texture folder. This is a vanilla concept so refer to the official minecraft wiki on the subject. Here's an example one
+The json content is a list of sprites as follows. The sprites play in order like an animated texture; for particles with a texture that is not animated, simply list one texture. All texture files must be located in the particles texture folder. This is a vanilla concept, so refer to the official Minecraft wiki on the subject. Here is an example:
 
 ```json
 {
@@ -35,15 +36,16 @@ The json content is a list of sprites as follows. The list of sprites play in or
 
 ### Particle Type Json
 
-The second file will have to be placed in `assets/[particle namespace]/polytone/custom_particles/[particle name].json`.
+The second file will have to be placed in `assets/[your namespace]/polytone/custom_particles/[particle name].json`.
 
-This means that particle ID is `[particle namespace]:[particle name]`.
-Incase you want to override an existing particle this ID will have to match _that_.
-For custom particles its good convention to use your own namespace.
+This means the particle ID is `[your namespace]:[particle name]`.
+In case you want to override an existing particle, this ID will have to match _that_.
+For custom particles it's good convention to use your own namespace.
 
-Important to note that you must use the same particle ID as used in the texture list above. Not doing so will throw an error.
+> [!IMPORTANT]
+> You must use the same particle ID as the one in the texture list above. Not doing so will throw an error.
 
-Here's an example of what this file could look like:
+Here is an example of what this file could look like:
 
 ```json
 {
@@ -66,12 +68,11 @@ Here's an example of what this file could look like:
 }
 ```
 
-Following section will explain what you can add to this file to tweak how the particle behaves and looks.
+The following sections explain what you can add to this file to tweak how the particle behaves and looks.
 
+## JSON Format
 
-## Json Format
-
-Once you have your _Custom Particle Type_ json file you can add many attributes to create behavior of the particle. Additionally, you can copy the behavior of an existing vanilla particle. Here's the custom one.
+Once you have your _Custom Particle Type_ json file you can add many attributes to create the behavior of the particle. Additionally, you can copy the behavior of an existing vanilla particle. Here is the custom one.
 
 |Parameter | Description | Default value |
 |--|--|--|
@@ -80,10 +81,10 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`offset`| Particle render offset |`"offset": [0, 0, 0]`| 
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`,`none`, `look_up`,`look_west`, `movement_aligned`, `look_at_player`, `look_at_player_y` or custom (explained below)|`look_at_xyz`|
 |`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
-|`colormap`| Defines the colormap set to a particle, must be a polytone colormap, not optifine. Overrides color info defined above.| null |
+|`colormap`| Defines the colormap set to a particle, must be a Polytone colormap, not optifine. Overrides color info defined above.| null |
 |`random_sprite`| When true the particle will pick a random sprite from its sprite set instead of cycling through them as it ages |
 |`has_physics`|Boolean value. Wether particle has physics or not. **If true particle will despawn when not moving**| `true` |
-|`limit`| Integer value. Particle group limit, how many paticles the game can spawn at most. In vanilal jsut spore blossom has this at 1000 | none |
+|`limit`| Integer value. Particle group limit, how many particles the game can spawn at most. In vanilla, just spore blossom has this, set to 1000 | none |
 |`tick_interval`| Integer value. Every how many ticks the particle tick logic should run. Advanced one, leave alone | 1 |
 |`kill_on_contact`|Boolean value. Wether particle will despawn when colliding with anything. Collision will only occur when it has physics| `false` |
 |`kill_when_still`|Boolean value. Wether particle will despawn when not moving. Will only occur when it has physics| `true` |
@@ -131,7 +132,7 @@ Information below will now only be relevant to the _Full Custom_ type
 
 ## Initializer
 
-This object is a set of _Block Expressions_ (refer to the [scripting section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting)), that determine how the particle initial parameters wil be setup. Here's a list of all of them with their function. All parameters are optional.
+This object is a set of _Block Expressions_ (refer to the [Scripting Expressions](Scripting-Expressions) section) that determine how the particle's initial parameters will be set up. Here's a list of all of them with their function. All parameters are optional.
 
 |Parameter | Description | Default value |
 |----|----|----|
@@ -146,9 +147,10 @@ This object is a set of _Block Expressions_ (refer to the [scripting section](ht
 |`friction`|Particle friction or drag| "0.98" |
 |`custom`| A variable that you can fill with whatever you want| 0|
 
-Note that things like x,y,z, dx,dy,dz will be determined by the _Particle Emitter_ logic
+> [!NOTE]
+> Things like `x`, `y`, `z`, `dx`, `dy`, `dz` will be determined by the _Particle Emitter_ logic.
 
-Here's an example
+Here is an example:
 
 ```json
 {
@@ -163,9 +165,9 @@ Here's an example
 
 ## Ticker
 
-Similar to the initializer this block will contain expressions that will be run every tick and re assing values to the particle parameters.
-All parameters are optional and when missing wont be applied.
-All parameters are of type of _Particle Expression_. See Scripting section for more.
+Similar to the initializer, this block contains expressions that run every tick and reassign values to the particle parameters.
+All parameters are optional and, when missing, won't be applied.
+All parameters are of type _Particle Expression_. See the [Scripting Expressions](Scripting-Expressions) section for more.
 
 |Parameter| Description|
 |----|----|
@@ -198,9 +200,9 @@ In this example we'll make a particle that accelerates on the x axis and loses r
 
 ## Particle Emission
 
-With this feature you can make a particle spawn other particles just like an explosion emitter particle would.
-This feature is VERY similar to Block Modifiers Particle Emitters so refer to that section frist. 
-The main difference with that one is that these use _Particle Expressions_ insetead of _Block Expressions_ (refer to the Scripting page).
+With this feature you can make a particle spawn other particles, just like an explosion emitter particle would.
+This feature is VERY similar to Block Modifiers' Particle Emitters, so refer to that section first.
+The main difference is that these use _Particle Expressions_ instead of _Block Expressions_ (refer to the [Scripting Expressions](Scripting-Expressions) page).
 
 You'll be able to do so by adding the `particle_emitters` field as follows:
 
@@ -221,7 +223,7 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
 
 In this example we are creating a flame particle on the current particle in a circle pattern, rotating and giving it the same Y velocity as the spawner particle.
 
-The value of each parameter is a Particle Expression. Refer to the [Scripting Section](https://github.com/MehVahdJukaar/polytone/wiki/Scripting) for more info.
+The value of each parameter is a Particle Expression. Refer to the [Scripting Expressions](Scripting-Expressions) section for more info.
 
 Here is a table explaining in more detail what each of the parameters do. Most parameters are optional.
 
@@ -242,10 +244,13 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`roll`|Particle roll|Particle Expression. Only works on custom particles|
 |`size`|Particle size|Particle Expression. Only works on custom particles|
 |`custom`|Particle custom|Particle Expression. Only works on custom particles|
-|`state_predicate`| Additional _Rule Test_ object to filter the blockstate where particle is. Can be expensive if overused. Check out [official MC wiki]
-|`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
+|`state_predicate`| Additional _Rule Test_ object to filter the blockstate where the particle is. Can be expensive if overused. Check out the official Minecraft wiki. | Rule Test|
+|`biomes`|List of biome ids or biome tags, or just a biome tag (Holder set) where these can spawn|String list|
 
-Note that what each particle do with the last 3 parameters (dx,dy,dz) is up to their own classes and may not equal their velocity all the time. Some for example might just use one for different purpose like noteblock particles that for example use dx for the note color. Refer to the Minecraft Wiki for more info on this.
+> [!NOTE]
+> What each particle does with the last three parameters (`dx`, `dy`, `dz`) is up to its own class, and
+> they may not equal its velocity all the time. Some might use one for a different purpose, like noteblock
+> particles using `dx` for the note color. Refer to the Minecraft Wiki for more info on this.
 
 ## Sound Emission
 

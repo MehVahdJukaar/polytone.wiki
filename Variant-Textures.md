@@ -1,22 +1,28 @@
 # Variant Textures
 
+Variant Textures cover two texture features: attribute-driven animated textures, and per-biome
+texture swaps for a block model.
+
 ## Custom Animated Textures
 
-This is a feature that allows having a new type of Animated Texture that depends on Day Time, Weather, Season or many other attributes instead of just Game Time.
-You can use this to create smart animations that change at night. Think about a window block that changes at night for example or flowers that change as day pass, simulating seasons.
+This feature allows having a new type of Animated Texture that depends on Day Time, Weather, Season
+or many other attributes instead of just Game Time.
+You can use this to create smart animations that change at night. Think about a window block that
+changes at night for example, or flowers that change as the day passes, simulating seasons.
 
-To activate it all you need to do is adding the `mode` parameter to yout animatex texture `.png.mcmeta` file. 
+To activate it all you need to do is add the `mode` parameter to your animated texture
+`.png.mcmeta` file.
 
-|`mode`|explanation|
+| `mode` | Description |
 |---|---|
-|`day_time`|Time of day. First frame at time 0, last frame at time 23999, by default. Loops back|
-|`game_time`|gametime. By default does not loop back|
-|`weather`|Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back|
-|`screen_time`|Time that player has been in a particular screen in ticks. Doesn't loop back|
-|`season` | Season if a season mod is installed (FS & SS) |
-|_Expression_ | An generic _Expression_. Take a look at the dedicated wiki page (Scripting exp for 1.21.11 and Math expressions for below)|
+| `day_time` | Time of day. First frame at time 0, last frame at time 23999, by default. Loops back |
+| `game_time` | Gametime. By default does not loop back |
+| `weather` | Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back |
+| `screen_time` | Time that the player has been in a particular screen in ticks. Doesn't loop back |
+| `season` | Season, if a season mod is installed (FS & SS) |
+| _Expression_ | A generic _Expression_. See the dedicated wiki page ([Scripting Expressions](Scripting-Expressions) for 1.21.11, [Math Expressions](Math-Expressions) for below) |
 
-Here's an example:
+Here is an example:
 
 ```json
 {
@@ -28,49 +34,41 @@ Here's an example:
 }
 ```
 
-If you want custom cycle durations (aka to make months for things like seasons). you can use the `time_cycle_duration` variable, by default its set at 24000 or 1 ingame day.
+If you want custom cycle durations (aka to make months for things like seasons), you can use the
+`time_cycle_duration` variable, by default it is set at 24000 or 1 ingame day.
 
-Note that the frame timings parameters that you can normally use in a `.mcmeta` file will still work but won't represent time in ticks anymore.
-Instead the entire animation duration will be stretched and scaled to fit exactly 1 minecraft day worth of ticks, or 24000 ticks or whatever is specified in `time_cycle_duration`.
+Note that the frame timing parameters that you can normally use in a `.mcmeta` file will still work
+but won't represent time in ticks anymore.
+Instead the entire animation duration will be stretched and scaled to fit exactly 1 Minecraft day
+worth of ticks, or 24000 ticks, or whatever is specified in `time_cycle_duration`.
 
-On and in case you have any mod that changes day time and does NOT change its value in SharedConstants (as it should), you can add here the `time_cycle_duration` parameter. This is used for both `day_time` mode, to represent max day duration, and `game_time` mode, to represent max days duration before the animation loops back.
+In case you have any mod that changes day time and does NOT change its value in SharedConstants (as
+it should), you can add the `time_cycle_duration` parameter here. This is used for both `day_time`
+mode, to represent max day duration, and `game_time` mode, to represent max days duration before the
+animation loops back.
 
-Remember thar you can turn on or off interpolation depending on your needs.
-
+Remember that you can turn interpolation on or off depending on your needs.
 
 ## Block Model Biome Variant Textures
 
-**This feautre has been abandoned. Use Expression Driven Blockstates instead in the Models seciton. (1.21.11+)**
+Biome Variant Textures let you define specific textures for a specific `Block Model` to have
+variants based on the biome.
 
-Biome Variant Texture features allows users to define specific textures for a specific `Block Model` to have Variants based off the biome.
+> [!WARNING]
+> This feature has been **abandoned** and is considered **DEPRECATED**. Use Expression Driven
+> Blockstates instead, in the [Models](Models-Improvements) section (1.21.11+).
+>
+> It could cause issues, not work with other mods, or even slow the game down. It only works on
+> **FORGE** 1.20 and won't be ported, since there are other mods that can do this way better (like
+> connected textures mods) and because maintaining it is extremely painful, as this stuff is always
+> broken by rendering mods and by fabric itself.
 
-### Disclaimer
+The file goes in `assets/[namespace]/polytone/variant_textures/[path].json`.
 
-This section is considered **DEPRECATED** and could cause issues / not work with other mods or even slow the game down. 
+Inside this file you'll have to define a Map of Texture locations to a Map of Biome ids to Texture
+locations.
 
-This feature only works on **FORGE** 1.20 and wont be ported since there are other mods that can do this way better (like connected textures mods) and also because maintaining this is extremely painful since this stuff is always broken by rendering mods &  fabric itself.
-
-## Json Format
-
-To start you'll need to define a `.json` in `assets/[target block namespace]/polytone/variant_textures/[target block name].json`.
-
-### Explicit targeting
-
-Alternatively, if you want to manually specify your target blocks, you can place this json in `assets/[your pack namespace]/polytone/variant_textures/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
-Useful if you want yo modify more than 1 target for the same json.
-
-Then you can add the `targets` field containing a list of valid block ids to the json as follows:
-
-```json
-{
-   "targets": ["minecraft:dirt", "minecraft:grass_block"]
-}
-```
-
-
-Inside this file you'll have to define a Map of Texture locations to a Map of Biome ids to Texture locations.
-
-This will be the format used:
+This is the format used:
 
 ```json
 {
@@ -82,7 +80,7 @@ This will be the format used:
 }
 ```
 
-Let's see an example:
+Here is an example:
 
 ```json
 {
@@ -95,4 +93,19 @@ Let's see an example:
 }
 ```
 
-In this example we are giving the Bamboo Block's `block/bamboo_block_top`Texture two variants when in the Forest and Plains biome, each being the Dirt texture and the Bedrock texture.
+In this example we are giving the Bamboo Block's `block/bamboo_block_top` texture two variants when
+in the Forest and Plains biome, each being the Dirt texture and the Bedrock texture.
+
+## Targeting
+
+By default the file name is the target: `variant_textures/dirt.json` targets `minecraft:dirt`. To
+target something else (a list, a `#tag`, or a regex), add a `targets` field containing a list of
+valid block ids:
+
+```json
+{
+   "targets": ["minecraft:dirt", "minecraft:grass_block"]
+}
+```
+
+See **[Targeting](Shared-Concepts#targeting)** for the full rules.

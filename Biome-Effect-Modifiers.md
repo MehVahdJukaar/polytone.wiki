@@ -1,6 +1,6 @@
 # Biome Effect Modifiers
 
-Biome Effect Modifiers feature allows you to tweak all the rendering parameters of a biome using a Resource Pack (client sided) insteaed of a Data Pack like its usually done.
+Biome Effect Modifiers let you tweak all the rendering parameters of a biome using a Resource Pack (client sided) instead of a Data Pack like it's usually done.
 
 These include:
 
@@ -14,31 +14,16 @@ These include:
 * Music
 * Biome Sounds
 
-## Note
-
-Some information on the examples in this page is only relevant for older minecraft versions, thing such as `sky_color`, `fog_color` and more are done in 1.21.11 with the use of the `attribute_modifiers` block. Check out its wiki page.
+> [!NOTE]
+> Some of the examples on this page are only relevant for older Minecraft versions. Things such as `sky_color`, `fog_color` and more are done in 1.21.11 with the `attributes_modifiers` block. See the [Environment Attributes](Environment-Attributes) page.
 
 ## Getting Started
 
-The file will have to be in `assets/[biome namespace]/polytone/biome_modifiers/[biome path].json`.
+The file goes in `assets/[namespace]/polytone/biome_modifiers/[path].json`.
 
-For example if you want to modify `quark:glimmering_weald` you can do so with a file located in `assets/quark/polytone/biome_modifiers/glimmering_weald.json`
+For example, to modify `quark:glimmering_weald`, create `assets/quark/polytone/biome_modifiers/glimmering_weald.json`.
 
-### Explicit targeting
-
-Alternatively, if you want to manually specify your targets you can place this json in `assets/[your pack namespace]/polytone/biome_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
-
-Then you can add the `targets` field to the json containing a list of valid Biome ids as follows:
-
-```json
-{
-   "targets": ["minecraft:stony_beach", "minecraft:beach"]
-}
-```
-
-### Json Example
-
-Here is an example of how the `.json` could look (using implicit target mode. Json at `assets/minecraft/polytone/biome_modifiers/forest.json`, thus targeting forest).
+Here is an example (using implicit target mode: the file at `assets/minecraft/polytone/biome_modifiers/forest.json` targets `minecraft:forest`):
 
 ```json
 {
@@ -54,20 +39,19 @@ Here is an example of how the `.json` could look (using implicit target mode. Js
 }
 ```
 
-Note that all fields are optional.
+All fields are optional.
 
 ## Vanilla Resources
 
-There are many more parameters you can add here, however this file serializes exactly the same as a vanilla BiomeSpecialEffect object found in any biome definition.
+There are many more parameters you can add here. This file serializes exactly the same as a vanilla BiomeSpecialEffect object found in any biome definition.
 
-As such you can find more info on the [Official Minecraft Wiki](https://minecraft.wiki/w/Custom_biome)
+As such you can find more info on the [Official Minecraft Wiki](https://minecraft.wiki/w/Custom_biome).
 
-You can also use Misode Datapack Generator to create the content of this file.
-Note that we only care about the `"Effects"` sub section and copy paste it in the json directly (without the key `"effects"`)
+You can also use the Misode Datapack Generator to create the content of this file. Note that we only care about the `"effects"` sub section, and copy paste it in the json directly (without the key `"effects"`).
 
 https://misode.github.io/worldgen/biome/ (be sure to select the correct MC version)
 
-For redundancy here is an image showing the revelant section on Misode website as well as the output json you can copy.
+For redundancy, here is an image showing the relevant section on the Misode website as well as the output json you can copy.
 
 ![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/be11567b-051e-4494-94aa-fdeac8001f91)
 
@@ -77,18 +61,16 @@ For redundancy here is an image showing the revelant section on Misode website a
 
 (1.21.5 or less)
 
-Additionall thise json element can contain 2 more fields that can control the shape of fog in a particular biome.These are:
-
-`fog_fade` and `fog_radius`
+Additionally this json element can contain 2 more fields that control the shape of fog in a particular biome. These are `fog_fade` and `fog_radius`:
 
 - `fog_radius`: How far away the fog will be.
-- `fog_fade`: This controls how harsh the transition from no fog to foggy will be. set to 0 for no transition, 1 for default one.
+- `fog_fade`: This controls how harsh the transition from no fog to foggy will be. Set to 0 for no transition, 1 for the default one.
 
-Both are Multipliers for the game current fog radius and fade values. Set to 1 to have no effect.
+Both are multipliers for the game's current fog radius and fade values. Set to 1 to have no effect.
 
 (in previous versions these were called `fog_end` and `fog_start`)
 
-like this:
+Like this:
 
 ```json
 {
@@ -97,8 +79,7 @@ like this:
 }
 ```
 
-Alternatively, if you want more control for things such as making fog Weather or Day Time dependent you can use an _MathExpression_ (check out Scripting section), as follows:
-In this example fog end will decrease when weather is rainy
+Alternatively, if you want more control for things such as making fog Weather or Day Time dependent, you can use a math expression (see [Scripting Expressions](Scripting-Expressions)). In this example fog end will decrease when weather is rainy:
 
 ```json
 {
@@ -112,9 +93,9 @@ In this example fog end will decrease when weather is rainy
 
 Environment Attribute modifiers are a very powerful concept explained in detail in the [Environment Attributes](Environment-Attributes) Wiki page.
 
-These will allow you to edit a miriad of game parameters like fog, sun, stars, sky, cloud and much more in a modular and per biome fashion.
+These will allow you to edit a myriad of game parameters like fog, sun, stars, sky, cloud and much more in a modular and per biome fashion.
 
-To do so you'll have to follow the instructions on the before mentioned page and add it to the `attributes_modifiers` field in your Biome Modifier json. 
+To do so you'll have to follow the instructions on the before mentioned page and add it to the `attributes_modifiers` field in your Biome Modifier json.
 
 Here is an example of how to modify the fog color and fog start in 1.21.11. More on its wiki page.
 
@@ -132,4 +113,14 @@ Here is an example of how to modify the fog color and fog start in 1.21.11. More
 }
 ```
 
+## Targeting
 
+By default the file name is the target: `biome_modifiers/forest.json` targets `minecraft:forest`. To target something else (a list, a `#tag`, or a regex), add a `targets` field:
+
+```json
+{
+   "targets": ["minecraft:stony_beach", "minecraft:beach"]
+}
+```
+
+See **[Targeting](Shared-Concepts#targeting)** for the full rules.

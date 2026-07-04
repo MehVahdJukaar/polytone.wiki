@@ -1,21 +1,18 @@
 # Colormaps
 
-Colormaps are a special object added by the mod. By themselves they do nothing but they can be _Attached_ to many things via other Polytone concepts to alter how their colors are choosen. These are:
-* Fluids -> Fluid Modifiers
-* Blocks -> Block Properties Modifiers
-* Particles -> Particle Modifiers
-* Sky/Fog -> Dimension Modifiers
-* Item -> Item Modifiers
+Colormaps are a special object added by the mod. By themselves they do nothing, but they can be _Attached_ to many things via other Polytone concepts to alter how their colors are chosen. These are:
 
+* Fluids: [Fluid Properties Modifiers](Fluid-Properties-Modifiers)
+* Blocks: [Block Properties Modifiers](Block-Properties-Modifiers)
+* Particles: [Particle Modifiers](Particle-Modifiers)
+* Sky/Fog: [Dimension Effects Modifiers](Dimension-Effects-Modifiers)
+* Items: [Item Modifiers](Item-Modifiers)
 
-### Note
-If you are using (some versions of) Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), some Colormaps will be completely off until they fix.
+> [!IMPORTANT]
+> Remember to add a tint index to your models! A colormap has nothing to tint without one.
 
-Consider using Embeddium (fabric) instead.
-
-### Reminder
-
-REMEMBER TO ADD TINT INDEX TO YOUR MODELS!
+> [!WARNING]
+> If you are using (some versions of) Sodium, due to [this issue](https://github.com/CaffeineMC/sodium-fabric/pull/2222#issuecomment-1890049349), some colormaps will be completely off until they fix it. Consider using Embeddium (fabric) instead.
 
 ## Usage
 
@@ -23,13 +20,12 @@ Colormaps are composed of 1 or 2 objects depending on their type: a `.png` textu
 
 There are 4 types of colormaps you can use/create:
 
-- **Builtin**: [Built-in Colormap](https://github.com/MehVahdJukaar/polytone/wiki/Colormaps#built-in-colormaps). Can be added _By Reference_ in your _Modifiers_ (some kinds of these such as grass color dont need a new texture)
-- **Standalone**: Colormap object created in its own folder in `colormaps`. It can be made with a `.png` and or`.json`. Can be added _By Reference_ in your _Modifiers_ 
-- **Inlined**: Colormap json definition can be inlined directly into the `colormap` field IN your _Modifier_ (`.png` texture will have to be placed in the folder where your modifier lives)
-- **Implicit Inlined**: Just like above but without anything in the modifier, Simply adding a `.png` file i the _Modifier_ folder will attach the colormap to it, provided the `.png` has matching name fo the _Modifier_
+- **Builtin**: [Built-in Colormap](Colormaps#built-in-colormaps). Can be added _By Reference_ in your _Modifiers_ (some kinds of these, such as grass color, don't need a new texture).
+- **Standalone**: Colormap object created in its own folder in `colormaps`. It can be made with a `.png` and/or `.json`. Can be added _By Reference_ in your _Modifiers_.
+- **Inlined**: Colormap json definition can be inlined directly into the `colormap` field IN your _Modifier_ (`.png` texture will have to be placed in the folder where your modifier lives).
+- **Implicit Inlined**: Just like above but without anything in the modifier. Simply adding a `.png` file in the _Modifier_ folder will attach the colormap to it, provided the `.png` has a matching name to the _Modifier_.
 
-
-Without devling into the specifics immediately here are some examples to keep things practical.
+Without delving into the specifics immediately, here are some examples to keep things practical.
 
 Here we are using a **Builtin** colormap in a _Block Modifier_ `.json`, assigning the already existing grass color logic to the block.
 
@@ -74,19 +70,18 @@ We'll first go over how to add one in `/colormaps`.
 
 ### Png Texture
 
-A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next the Colormap .json at the following path: `assets/[your pack namespace]/polytone/colormaps/[your colormap name]_[tint index].png`.
+A Colormap `.png` needs to be added for each tint index you intend to use (texture can be any size). These will be placed right next to the Colormap `.json` at the following path: `assets/[your namespace]/polytone/colormaps/[name]_[tint index].png`.
 
 If you are only using 1 tint index you can omit the tint index information.
 
-
-Aa an Example let's say you have a blockmodel that uses `"tintindex = 1"` for one of its face. The texture file will be called something like mì `my_colormap_1.png`. Note the last underscore matching the ting index.
+As an example, let's say you have a block model that uses `"tintindex = 1"` for one of its faces. The texture file will be called something like `my_colormap_1.png`. Note the last underscore matching the tint index.
 
 ### Json Configuration
 
-Json configuration file is used to precisely define the sampler behavior of the colormap.
-You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color (refer to Minecraft Wiki for more info).
+The json configuration file is used to precisely define the sampler behavior of the colormap.
+You can omit it to have the vanilla biome `temperature/humidity` sampler used in grass color (refer to the Minecraft Wiki for more info).
 
-It must be placed in the same folder as the `.png` file, so in: `assets/[your pack namespace]/polytone/colormaps/[your colormap name].json`
+It must be placed in the same folder as the `.png` file, so in: `assets/[your namespace]/polytone/colormaps/[name].json`
 
 
 Each Json needs to have the following attributes:
@@ -102,9 +97,9 @@ Each Json needs to have the following attributes:
 | `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
 | `color_modifier` | null | A set of 3 math expressions that will be applied to the colors components. The field is an object with a "red", "green" and "blue" expressions, these work the same as the samplers above with the addition of the parameters RED, GREEN, BLUE, which are the original colormap sampled colors. Use this to modify the output color of a colormap further. Advanced users only|
 
-For more info about Math Expressions Scripting visit its respective [Page](https://github.com/MehVahdJukaar/polytone/wiki/Math-Expressions).
+For more info about Math Expressions, visit the [Math Expressions](Math-Expressions) page.
 
-Here's an example Colormap .json for Tint Index 0 and 1. Note that you can use -1 to apply the colormap to all Tint Inexes.
+Here's an example Colormap `.json` for Tint Index 0 and 1. Note that you can use `-1` to apply the colormap to all Tint Indexes.
 
 ```json
 {
@@ -118,14 +113,17 @@ Once you have added your Colormap file the only thing you need to do is Referenc
 
 ```json
 {
-   "colormap": "[your pack namespace]:[your colormap name]"
+   "colormap": "[your namespace]:[name]"
 }
 ```
-Note that some might usemultiple Colormaps and thus have different names for their fields. Item Modifiers for example use the `colormap` field for item tint and `bar_colormap` for durability bar colors.
+Note that some modifiers might use multiple Colormaps and thus have different names for their fields. Item Modifiers, for example, use the `colormap` field for item tint and `bar_colormap` for durability bar colors.
 
-## Inlining (will be deprecated soon)
+## Inlining
 
-Inlining allows to create and immediately associate Colormaps directly in any _Modifier_ .json that supports it (for example such as in `block_modifiers` and `item_modifiers`).
+> [!WARNING]
+> Inlining will be deprecated soon. Prefer Standalone colormaps in the `/colormaps` folder for anything you reuse.
+
+Inlining allows you to create and immediately associate Colormaps directly in any _Modifier_ `.json` that supports it (for example in `block_modifiers` and `item_modifiers`).
 
 There are two ways of doing this:
 - If you have a _Modifier_ .json already (such as a `biome_modifier` one), you can fill in its `colormap`(s) field(s) with a Colormap definition.
@@ -134,14 +132,12 @@ Then you will have to place the relevant textures in that same folder using the 
 
 
 
-Note however that inlining is NOT RECCOMENDED if you are using the SAME COLORMAP MULTIPLE TIMES.
-This is because the game will create MULTIPLE Colormap instances which needlessly wastes resources. Expecially relevant if those maps have Biome Blend on.
-
-
+> [!WARNING]
+> Inlining is not recommended if you are using the SAME colormap multiple times. The game will create multiple Colormap instances, which needlessly wastes resources. This is especially relevant if those maps have Biome Blend on.
 
 ### In Block Properties
 
-As an example, to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place (one or more depending on tint index) file at the location `assets/[your pack name]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
+As an example, to give a custom Colormap to `minecraft:sugar_cane` you'll just have to place a file (one or more depending on tint index) at the location `assets/[your namespace]/polytone/block_properties/minecraft/sugar_cane_[tint index].png`. (Once again you can omit `/minecraft` or `_[tint index]` if you so choose.)
 
 Note that when done this way the Colormap `.png` must be placed in the `./block_properties/[my property].json` folder, following same convention as its json file.
 
@@ -267,7 +263,7 @@ Obviousluy texture size will have to match your colormap dimension.
 }
 ```
 
-Finally if you do not wish to copy paste these into all your colormaps, you can also statically define them in `assets/[your pack namespace]/polytone/biome_id_mappers/[your mapper name].json`.
+Finally, if you do not wish to copy paste these into all your colormaps, you can also statically define them in `assets/[your namespace]/polytone/biome_id_mappers/[name].json`.
 
 Once you have done that you can simply reference them in your colormaps as follows
 
@@ -279,7 +275,7 @@ Once you have done that you can simply reference them in your colormaps as follo
 
 ## Noise
 
-Want to add perlin noise to your block colors? Check out the _Scripting /Expressions_ section on this wiki to know more.
+Want to add perlin noise to your block colors? Check out the [Scripting Expressions](Scripting-Expressions) page to know more.
 For a quick summary you'll be able to define custom 2d perlin noise samplers functions which you can reference in any expression field such as a colormap sampler. A simple usa case could be this where the X axis of our texture will be sampled according to some noise value calculated using the X and Z coordinates of the block. This uses the builtin noise function but you can add more with more octaves if you want.
 
 ```json
@@ -290,17 +286,18 @@ For a quick summary you'll be able to define custom 2d perlin noise samplers fun
 ```
 
 
-## Compound Compound Colormap
+## Compound Colormap
 
-These are a Colormap type that can combine 2 or more colormap together. The final colour will be decided by both, under their specific circumstances. 
+These are a Colormap type that can combine 2 or more colormaps together. The final color will be decided by both, under their specific circumstances.
 
 ### Compound Colormaps by Tint Index
 
-**NOTE**: this section is only usable for INLINED(deprecated) and BY_REFERENCE colormaps in BLOCK MODIFIERS or ITEM MODIFIERS
+> [!NOTE]
+> This section is only usable for INLINED (deprecated) and BY_REFERENCE colormaps in BLOCK MODIFIERS or ITEM MODIFIERS.
 
-Tint Index Compound colormaps are used to assing a _Different Colormap_ to each `tintindex`, usefulif you want to have different colormaps for each model part for example.
+Tint Index Compound colormaps are used to assign a _Different Colormap_ to each `tintindex`, useful if you want to have different colormaps for each model part, for example.
 
-Here's an example that assings the first colormap to tint index 1 and the second to tint index 3.
+Here's an example that assigns the first colormap to tint index 1 and the second to tint index 3.
 ```json
 {
   "1": "[first colormap definition/refence]",
@@ -310,11 +307,12 @@ Here's an example that assings the first colormap to tint index 1 and the second
 
 ### Compound Colormaps by Biome
 
-**NOTE**: this section is only usable for BY_REFERENCE colormaps. This means you'll first need to define some colormaps in the colormap folder and them group them in a compound block in your polytone file (like block modifiers), Unlike indexed ones described above which can also be inlined diectly.
+> [!NOTE]
+> This section is only usable for BY_REFERENCE colormaps. This means you'll first need to define some colormaps in the colormap folder and then group them in a compound block in your Polytone file (like block modifiers). Unlike the indexed ones described above, which can also be inlined directly.
 
-Biome Compound colormaps are used to assing a _Different Colormap_ to each `biome`, separately. This differs from using a sampler as the physical colormap image per biome will be different. 
+Biome Compound colormaps are used to assign a _Different Colormap_ to each `biome`, separately. This differs from using a sampler as the physical colormap image per biome will be different.
 
-Here's an example colormap snipped. Note as mentioned above this will go into a dimension modifier field that accepts a colormap.
+Here's an example colormap snippet. Note, as mentioned above, this will go into a dimension modifier field that accepts a colormap.
 ```json
 {
   "biomes": {

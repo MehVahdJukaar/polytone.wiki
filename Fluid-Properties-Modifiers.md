@@ -1,54 +1,44 @@
 # Fluid Properties Modifiers
 
-These are a very similar to Custom Block Properties but just allows changing fluid tint on a per Block Positon basis
+Fluid Properties Modifiers change a fluid's tint (and fog) on a per-block-position basis, much like
+[Block Properties Modifiers](Block-Properties-Modifiers) do for blocks.
 
-Note that if you just want to modify **BIOME WATER COLORS** you should use [Biome Effect Modifiers](Biome-Effect-Modifiers).
-
+> [!NOTE]
+> If you only want to recolor **biome water**, use [Biome Effect Modifiers](Biome-Effect-Modifiers)
+> instead. This page is for tinting the fluid itself.
 
 ## Getting Started
 
-To start you'll do exactly what you did with _Block Properties Modifiers_ (refer to their Colormap section).
+Setup mirrors [Block Properties Modifiers](Block-Properties-Modifiers): a fluid modifier is a
+`.json` (and/or a `.png`) in the `fluid_modifiers` subfolder.
 
-Here too you'll need a `.png` and or a `.json` file in the `/fluid_modifiers` subfolder.
+The file goes in `assets/[namespace]/polytone/fluid_modifiers/[path].json`.
 
-First you'll need to create a `.json` file in your resource pack folder in `assets/[fluid namespace]/polytone/fluid_modifiers/[fluidname].json`.
+For example, to modify `create:honey`, create `assets/create/polytone/fluid_modifiers/honey.json`.
 
-Say for example the block you want to edit is `create:honey`, then the file will be `assets/create/polytone/fluid_modifiers/honey.json`
+> [!IMPORTANT]
+> Modifiers apply per **fluid id**, and flowing and still fluids are two separate fluids. For most
+> cases you need to target both (for water, that's `water` and `flowing_water`).
 
-NOTE: FLuid modifies are applied per fluid ID. This means you will need BOTH a flowing and a still one for most use cases (i.e. water and water_flowing)
+## JSON Format
 
-### Explicit targeting
+All fields are optional.
 
-Alternatively, if you want to manually specify your targets fluids, you can place this json in `assets/[your pack namespace]/polytone/fluid_modifiers/[some name].json` (Any path will work but this is recommended to avoid overwriting Implicit defined targets).
-Useful if you want yo modify more than 1 target for the same json.
+| Field | Type | Description |
+|---|---|---|
+| `colormap` | Colormap (id or inline) | Colormap for the liquid tint |
+| `fog_colormap` | Colormap (id or inline) | Colormap for the fog tint |
+| `fog_radius` | number | Liquid fog radius multiplier |
+| `fog_fade` | number | Liquid fog fade multiplier |
 
-Then you can add the `targets` field containing a list of valid fluid ids to the json as follows:
+For the fog parameters, see the analogous section on
+[Biome Effect Modifiers](Biome-Effect-Modifiers). Colormaps are covered in full on
+[Colormaps](Colormaps).
 
-```json
-{
-   "targets": ["minecraft:lava", "minecraft:water", "minecraft:flowing_water"]
-}
-```
+Here are a few examples.
 
-**NOTE**: Flowing and Still fluids are 2 separate fluids so you'll most likely need to target both (i.e `water`, `flowing_water`)
-
-### Json Format
-
-This file will just contain these properties. All are optional.
-
-|Field | Function|
-|----|----|
-|`colormap`| A Colormap for the liquid tint|
-|`fog_colormap`|A Colormap for the fog tint|
-|`fog_radius`|Liquid fog radius multiplier|
-|`fog_fade`|Liquid fog fade multiplier|
-
-For the fog parameter pelease look up the analogous section in Biome Effect Modifiers.
-
-Here's a couple of examples:
-
-In this example we simply assing the pre existing `foliage_color` colormap to our fluid tint and a flat colour for the fog tint. Once again refer to the colormap section.
-
+Here we assign the pre-existing `foliage_color` colormap to the fluid tint, and a flat color to the
+fog:
 
 ```json
 {
@@ -57,8 +47,8 @@ In this example we simply assing the pre existing `foliage_color` colormap to ou
 }
 ```
 
-
-In this second one we use the pre made builtin `grid` colormap type (which requires us adding a texture in the files unlike the last example.
+This one uses the built-in `grid` colormap type (which needs an accompanying texture, unlike the
+example above):
 
 ```json
 {
@@ -66,25 +56,38 @@ In this second one we use the pre made builtin `grid` colormap type (which requi
 }
 ```
 
-In this last example we go full custom and have a custom colormap implementation that uses perlin noise to sample a texture varying y coordinate depending on the temperature.
+And here we go fully custom with an inline colormap that uses perlin noise to sample a texture,
+varying the y coordinate by temperature:
 
 ```json
 {
-  "colormap":{
-     "x_axis": "noise(POS_X,POS_Z)"
-     "y_axis": "TEMPERATURE"
+  "colormap": {
+    "x_axis": "noise(POS_X,POS_Z)",
+    "y_axis": "TEMPERATURE"
   }
 }
 ```
 
-Once last time this is explained in the Colormaps section
+## Targeting
+
+By default the file name is the target: `fluid_modifiers/water.json` targets `minecraft:water`. To
+target something else (a list, a `#tag`, or a regex), add a `targets` field:
+
+```json
+{
+  "targets": ["minecraft:lava", "minecraft:water", "minecraft:flowing_water"]
+}
+```
+
+See **[Targeting](Shared-Concepts#targeting)** for the full rules.
 
 ## Texture only
 
-Just like with Block Properties you can also skip this step and simply place a `.png` with the name of your fluid directly in the `fluid_modifiers` path
-such as `assets/[target fluid namespace]/polytone/fluid_modifiers/[fluid name].png`. This will create a new colormap with the default TEMPERATURE/HUMIDITY sampler.
+As with Block Properties, you can skip the `.json` and just drop a `.png` named after your fluid into
+the `fluid_modifiers` folder, at
+`assets/[namespace]/polytone/fluid_modifiers/[path].png`. This creates a colormap with the default
+temperature/humidity sampler. Colormap textures can be any size.
 
-Btw Colormap files can be any size.
-
-
-It's important to note that you dont NEED to create a fluid colormap if you just want change water color you can also use Custom Biome Effects jsons to tweak the specific water / water fog color in that specific biome
+> [!TIP]
+> You don't need a fluid colormap at all just to change water color in one biome, you can instead
+> tweak that biome's water and water-fog color with [Biome Effect Modifiers](Biome-Effect-Modifiers).

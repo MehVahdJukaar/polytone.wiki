@@ -14,11 +14,11 @@ This is a feature that allows you to customize the health bar by adding empty he
 
 To do so you can add a texture at the following paths
 
-`assets/minecraft/textures/gui/sprites/polytone/heart/container_" + name + "_full.png`
+`assets/minecraft/textures/gui/sprites/polytone/heart/container_[name]_full.png`
 and
-`assets/minecraft/textures/gui/sprites/polytone/heart/container_" + name + "_half.png`
+`assets/minecraft/textures/gui/sprites/polytone/heart/container_[name]_half.png`
 
-name can be one of the following: `poisoned`, `withered`, `absorbing`, `frozen`
+`[name]` can be one of the following: `poisoned`, `withered`, `absorbing`, `frozen`
 
 You can also add ones for blinking hearts or hardcoded ones such as `container_withered_full_blinking` or `container_withered_hardcode_half_blinking`
 
@@ -30,13 +30,16 @@ You can now change the texture used by the leash. Simply put any texture in `ass
 
 ## Conditional Pack Overlays
 
-**1.21.11+**
+> [!NOTE]
+> This feature is 1.21.11+.
 
 Polytone adds a new field `polytone_condition` to your pack overlays. This is similar to the NeoForge `neoforge:conditions` field which you can already use to make your overlays not load under certain conditions.
 
-The polytone field is special as it is shared across loaders and also supports intricate logic through the use of expressions.
-It supports 2 possible syntaxes, as a Json Object or as a Scripting Expression string entry.
-Note that the `required_configs` and `require_mods` fields are exactly the same you can use in the json files conditions described on the main page. As a reminder that's also a way to selectively disable polytone files, the catch here is that these overlay conditions let you disable much more than that.
+The Polytone field is special as it is shared across loaders and also supports intricate logic through the use of expressions.
+It supports 2 possible syntaxes, as a Json Object or as a [Scripting Expression](Scripting-Expressions) string entry.
+
+> [!NOTE]
+> The `required_configs` and `require_mods` fields are exactly the same ones you can use in the json file conditions described on the main page. As a reminder, that's also a way to selectively disable Polytone files; the catch here is that these overlay conditions let you disable much more than that.
 
 Here are examples for both formats; all fields are optional:
 
@@ -64,7 +67,7 @@ Here are examples for both formats; all fields are optional:
 
 The `override` field determines if the result of the minecraft version ranges should be overwritten or not.
 
-The `require_config` field references a [Polytone Config](https://github.com/MehVahdJukaar/polytone/wiki/Polytone-Configs) by ID. These are special configs that can be defined and used in the mod config screen.
+The `require_config` field references a [Polytone Config](Polytone-Configs) by ID. These are special configs that can be defined and used in the mod config screen.
 
 Or with an expression (shown directly inside a pack overlay).
 

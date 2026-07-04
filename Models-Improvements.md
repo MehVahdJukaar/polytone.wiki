@@ -34,7 +34,10 @@ Here's an example blockstate file:
 }
 ```
 
-## Expression-Driven Block Models (1.21.1+)
+## Expression-Driven Block Models
+
+> [!NOTE]
+> This feature is 1.21.1+.
 
 Polytone adds a custom blockstate model type, `polytone:expression`, that chooses which model to render per block position based on Polytone scripting expressions. This lets a single block display different models depending on biome, temperature, position, blockstate properties and so on.
 
@@ -81,7 +84,7 @@ Example 2 with no selector
 
 
 
-Expressions here have access to the standard block-context variables (biome, position, blockstate properties, etc.), same as colormaps. See the scripting expressions page for the full list.
+Expressions here have access to the standard block-context variables (biome, position, blockstate properties, etc.), same as colormaps. See the [Scripting Expressions](Scripting-Expressions) page for the full list.
 
 
 ## Separate Transforms Model on Fabric
@@ -92,7 +95,7 @@ On Forge/NeoForge you are able to easily specify an in-hand model and a GUI mode
 
 ### What files do I need?
 
-To start you will need 3 files in ``assets/yourmodid/models/item``:
+To start you will need 3 files in ``assets/[your namespace]/models/item``:
 
 ### GUI Model
 
@@ -165,7 +168,8 @@ The second file is the in-hand model. This file also needs a different name, jus
 
 And lastly you will need the 'separate_transforms' model, this model has to be named the exact filename of the model you are trying to overwrite. This file is logically called ``flute.json`` then.
 
-NOTE: on NeoForge the loader id is `neoforge:separate_transforms` instead, to match what's there.
+> [!NOTE]
+> On NeoForge the loader id is `neoforge:separate_transforms` instead, to match what's there.
 
 ```json
 {
@@ -226,13 +230,13 @@ This line needs to be added to the top of each 'separate_transforms' file to hav
 ```json
 "perspectives": {
   "gui": {
-      "parent": "yourmodid:models/item_gui" // This has to point to your 'item_gui.json'
+      "parent": "[your namespace]:models/item_gui" // This has to point to your 'item_gui.json'
   },
   "ground": {
-      "parent": "yourmodid:models/item_gui" // This can point to either of your models, you normally want to use 'item_gui.json'
+      "parent": "[your namespace]:models/item_gui" // This can point to either of your models, you normally want to use 'item_gui.json'
   },
   "fixed":  {
-      "parent": "yourmodid:models/item_gui" // This option decides which model to use in item frames, you also want to use 'item_gui.json'
+      "parent": "[your namespace]:models/item_gui" // This option decides which model to use in item frames, you also want to use 'item_gui.json'
   }
 }
 ```

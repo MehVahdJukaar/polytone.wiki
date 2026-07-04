@@ -1,13 +1,18 @@
 # Math Expressions
 
-This section has been replaced by [Scripting Expressions](https://github.com/MehVahdJukaar/polytone/wiki/Scripting-Expressions) in 1.21.1+. While this feature has not been removed yet it's deprecated so refer to that page. That system is MUCH more powerful.
+> [!WARNING]
+> This system has been replaced by [Scripting Expressions](Scripting-Expressions) in 1.21.1+. It has
+> not been removed yet, but it is deprecated, so prefer that page. The scripting system is much more
+> powerful.
 
-Many aspects of polytone can support _Math Expression 'Scripting_'.
-This allows you to add simple math expressions in your jsons to define more intricate behaviors.
+Many aspects of Polytone can support math expression scripting. This lets you add simple math
+expressions in your JSONs to define more intricate behaviors.
 
-All epression must be in a string format and can use some custom defined variables as well as some statically defined ones.
+Every expression must be in string format and can use some custom defined variables as well as some
+statically defined ones.
 
-The return value of each expression must be a number between 0 and 1. If it is not it will be clamped to the nearest value.
+The return value of each expression must be a number between 0 and 1. If it is not, it will be
+clamped to the nearest value.
 
 Things that support these are
 * Colormap `xGetter`
@@ -15,16 +20,17 @@ Things that support these are
 * Particle Parameters (all)
 * Some things in Custom Colors
 
-The language used is very simple and is powered by **Exp4J** library. 
-You can read about it here on its official documentation: https://www.objecthunter.net/exp4j/#Usage
+The language is very simple and is powered by the **Exp4J** library. You can read about it in its
+[official documentation](https://www.objecthunter.net/exp4j/#Usage).
 
-Here is an example of a simple expressions that returns the abslolute value of a block position with some added randomness.
+Here is an example of a simple expression that returns the absolute value of a block position with
+some added randomness.
 
 ```json
 "xGetter": "0.2 + abs(POS_X) + rand() * 0.2"
 ```
 
-... Or you can just return a constant number. Sometime simple is better!
+Or you can just return a constant number. Sometimes simple is better.
 
 ```json
 "yGetter": "0.5"
@@ -32,14 +38,16 @@ Here is an example of a simple expressions that returns the abslolute value of a
 
 ## Variables and Functions
 
-The functions and variables accesible to each expression changes depending on the object the expression belongs to.
+The functions and variables accessible to each expression change depending on the object the
+expression belongs to.
 
-Here is a list of all globally available Variables and Expressions. Note that whats' in parentesys is the name of the argument. 
+Here is a list of all globally available variables and functions. Note that what's in parentheses is
+the name of the argument.
 
-All functions follow their standard definition, basically they are what you would expect.
+All functions follow their standard definition; basically, they are what you would expect.
 
 
-| Globbal Variables |
+| Global Variables |
 |---|
 |pi |
 |π|
@@ -50,7 +58,7 @@ All functions follow their standard definition, basically they are what you woul
 |---|
 |abs(val)|
 |acos(val)|
-|asin(val|
+|asin(val)|
 |atan(val)|
 |atan2(y, x)|
 |cbrt(val)|
@@ -183,13 +191,13 @@ Here will be a list of function and variables specific to certain scopes:
 |DAY_TIME| Current day ticks time (only makes sense for non-block colormaps)|
 |RAIN| Current precipitation amount. 0 for clear, 0.5 for rain, 1 for thunder (only makes sense for non-block colormaps)|
 |BLOCK_LIGHT| Block Light value at position. From 0 to 15|
-|SKY_LIGHT| ky Light value at position. From 0 to 15|
+|SKY_LIGHT| Sky Light value at position. From 0 to 15|
 
-# Custom Noises
+## Custom Noises
 
 As mentioned above there is already a pre made `noise()` function. This is a simplex perlin noise with one octave of 1 and seed of 0.
 
-Incase you want different types of noises you can define your own Perlin Noises!
+In case you want different types of noises you can define your own Perlin Noises!
 
 You'll be able to do so in `polytone/noises`.
 

@@ -1,12 +1,13 @@
 # Scripting Expressions
 
 Many of the mod systems can be customized with Expression values, allowing for arbitrary dynamic queries of game parameters.
-This system is VERY powerful but at the same time it's an avanced concept.
+This system is VERY powerful, but at the same time it is an advanced concept.
 
-Scripting Expressions are a 1.21.1+ concept which replace the old Math Expressions.
+> [!NOTE]
+> Scripting Expressions are a 1.21.1+ concept, and they replace the old [Math Expressions](Math-Expressions).
 
-
-Struggling with scripting? Fret not, AI is just right for tasks like this, you can try to copy this wiki and the relevant Modifiers sections (i.e. particle modifiers) into an AI Chatbot and ask it what to write.
+> [!TIP]
+> Struggling with scripting? AI is just right for tasks like this. You can try copying this wiki and the relevant modifier sections (for example particle modifiers) into an AI chatbot and ask it what to write.
 
 
 ## Introduction
@@ -17,8 +18,9 @@ This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Ja
 
 Here is an example that uses the expression system to do something complex:
 
-**NOTE** that this wiki page has **new lines characters** JUST for visibility sake. 
-You **have to REMOVE them** for it to be valid json syntax unfortunately.
+> [!IMPORTANT]
+> This wiki page has **newline characters** just for visibility. You **have to remove them** for it
+> to be valid JSON syntax, unfortunately.
 
 ```JavaScript
 {
@@ -68,7 +70,7 @@ Here is an example invoking the `getArmor` function on the `player` context obje
 player.getArmor('head') == 'minecraft:iron_helmet' ? 1 : 0
 ```
 
-Each function can either be called with its name (with or without brachets if it has no arguments) or with its getter.
+Each function can either be called with its name (with or without brackets if it has no arguments) or with its getter.
 Example for `age`, some of the valid syntaxes are.
 - `player.age`
 - `p.getAge()`
@@ -116,7 +118,7 @@ Available on all expressions.
 | dayTime() | double | Current day time in ticks |
 | season()               | String     | Current season name, if a season mod is present |
 | seasonNumber()         | double      | Current season number. 0-1 |
-| skyType() | | int | Sky type of current dimension. 1 for overworld, 2 for end, 0 for none|
+| skyType() | int | Sky type of current dimension. 1 for overworld, 2 for end, 0 for none|
 | dimensionType() | String | Name of current dimension |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
@@ -147,7 +149,7 @@ The section itself contains a lot of functions that query the world for attribut
 | hasEntitiesWithin()              | boolean    | True if any entities intersect the object's bounds |
 | hasBlockTag(tag: String)         | boolean    | True if the block matches the given tag |
 | hasAirAt()                          | boolean    | True if the position is air |
-| hasFluid()                        | boolean    | True if the positon contains fluid |
+| hasFluid()                        | boolean    | True if the position contains fluid |
 | fluid()                           | String | Name of the fluid at the current position |
 | hasBlockEntity()                  | boolean    | True if the position has a block entity |
 | blockEntity()                     | String     | Name of the block entity, or "null" |
@@ -203,7 +205,7 @@ It can use EVERYTHING described in Entity Context PLUS these:
 
 ### Particle Context
 
-This one is used in _Particle Modifiers_ or _Custom particles_. You will be able to reference it with they keyworld `object` or `o`.
+This one is used in _Particle Modifiers_ or _Custom particles_. You will be able to reference it with the keyword `object` or `o`.
 The functions from Positional Context are also included in this but wont be reported below.
 Here is its complete API.
 
@@ -223,10 +225,16 @@ Here is its complete API.
 | color() | int | rgb color|
 | custom() | double | Particle Custom variable. You just have 1 of these |
 
-ADVANCED:
+> [!TIP]
+> **Advanced:** Particle context also allows you to SET values directly. This is useful as it lets
+> you run LESS expressions per particle and hence may give a performance boost. The syntax is
+> simple: the variable names are the same as the getters above, but can be prefixed by a `set`
+> keyword. Additionally the `setRemoved` / `removed` and `setColorFrom(colormapName: String)` /
+> `colorFrom(colormapName: String)` functions are available.
 
-Particle context also allows to SET values directly. This is useful as it allows you to run LESS expressions per particle and hence will have a performance boost. The syntax for this is simple as the variable names are the same as the getters above but can be prefixed by a  `set` keyword. Additionally the `setRemoved` / `removed` and `setColorFrom(colormapName: String)` / `colorFrom(colormapName: String)` functions are available.
-Additionally these can be used in a `ticker` or `initializer`(not supported yet) custom particle object without the need to have nested expressions, the ticker itself WILL BE an expression that does everything.
+These can also be used in a `ticker` or `initializer` (not supported yet) custom particle object
+without the need to have nested expressions; the ticker itself WILL BE an expression that does
+everything.
 
 This MIGHT or MIGHT NOT improve performance.
 
@@ -264,7 +272,7 @@ It includes all the functions from Positional Context.
 
 ### Random Context
 
-Contrary to math functions, radom math functions are accessed by a `random` or `r` object. This is done since random invocations could be seeded and deterministic and hence isnt a global property. For instance a random call in a block colormap will always result in the same value at a particular position.
+Contrary to math functions, random math functions are accessed by a `random` or `r` object. This is done since random invocations could be seeded and deterministic and hence isn't a global property. For instance a random call in a block colormap will always result in the same value at a particular position.
 Accessible in all expressions.
 
 | Method / Field                  | Return Type | Description / Notes |
@@ -277,7 +285,7 @@ Accessible in all expressions.
 | rand(origin: double, bound: double)| double   | Returns a random double between origin and bound |
 | gaussian()                        | double     | Returns a random number following standard Gaussian distribution |
 | gaussian(mean: double, deviation: double) | double | Returns a random Gaussian with given mean and standard deviation |
-| noise(name: String, x: double, y: double) | double | Returns the value of a registered noiseat (x, y). See the end of the Math Expression section |
+| noise(name: String, x: double, y: double) | double | Returns the value of a registered noise at (x, y). See the Custom Noises section on [Math Expressions](Math-Expressions#custom-noises) |
 | noise(x: double, y: double)       | double     | Returns the value of the default Perlin simplex noise at (x, y) |
 
 
@@ -320,10 +328,10 @@ These dont need a context and can be called directly. Also listed are some const
 | distSquare(p1: Vec3i, p2: Vec3i) | double | Squared distance between two Vec3i points |
 | dist(x1: double, y1: double, x2: double, y2: double) | double | Distance between two points |
 | dist(p1: Vec3i, p2: Vec3i) | double | Distance between two Vec3i points |
-| red(color: double)        | double     | Red component of ARGB color (0–1) |
-| green(color: double)      | double     | Green component of ARGB color (0–1) |
-| blue(color: double)       | double     | Blue component of ARGB color (0–1) |
-| alpha(color: double)      | double     | Alpha component of ARGB color (0–1) |
+| red(color: double)        | double     | Red component of ARGB color (0 to 1) |
+| green(color: double)      | double     | Green component of ARGB color (0 to 1) |
+| blue(color: double)       | double     | Blue component of ARGB color (0 to 1) |
+| alpha(color: double)      | double     | Alpha component of ARGB color (0 to 1) |
 | color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
 
 
@@ -334,8 +342,8 @@ These are accessible anywhere just like math ones
 | Method / Field                  | Return Type | Description / Notes |
 |---------------------------------|------------|-------------------|
 | colormap(colormapName: String, ?x: int, ?y: int, ?z: int, ?tintIndex: int) | int | Samples a custom colormap at the specific position and with the specific tint index provided. Last 4 parameters are optional |
-| config(configId : string) | string / number| Config value of the custom [Polytone Config](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Configs) |
-| modOn(modId : string, ?modVersionrange : string) | boolean | Rerturns if a mod is loaded. Version range is optional. Can be single version or range |
+| config(configId : string) | string / number| Config value of the custom [Polytone Config](Polytone-Configs) |
+| modOn(modId : string, ?modVersionrange : string) | boolean | Returns if a mod is loaded. Version range is optional. Can be single version or range |
 | dateYear() | int | Current system year |
 | dateMonth() | int | Current system month |
 | dateDay() | int | Current system day |
@@ -370,8 +378,6 @@ For instance imagine your pack namespace is `my_pack` and the json file is calle
 ```
 
 
-### Disclaimer
-
-All credits to MVEL library which powers this system.
-
-If you need more functions addded to the API contact me.
+> [!NOTE]
+> All credits to the [MVEL](https://github.com/mvel/mvel) library, which powers this system.
+> If you need more functions added to the API, contact me.
