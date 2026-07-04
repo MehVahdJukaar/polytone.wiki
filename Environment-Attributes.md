@@ -15,7 +15,12 @@ This system is intricate, but understanding it will unlock a lot of customizatio
 - sunset color
 - much much more
 
-The strength of the system is its MODULARITY, allowing different effects to be applied one on top of the other. As a concrete example, imagine you have a certain dimension and a biome. You want the _base_ sky color to be defined by the biome, then make it _get more blue_ in your particular dimension only, then _make it get darker_ when it rains on top of that. All those effects will stack one after the other and blend automatically.
+The strength of the system is its **modularity**: different effects stack one on top of the other and blend automatically. As a concrete example, imagine the _base_ sky color is set by the **biome**, then made _bluer_ by your **dimension**, then _darker_ when it **rains**:
+
+```mermaid
+flowchart LR
+    A["<b>Biome</b><br/>sets base sky color"] --> B["<b>Dimension</b><br/>shifts it bluer"] --> C["<b>Rain</b><br/>darkens it"] --> D(["final sky color"])
+```
 
 > [!NOTE]
 > There is a dedicated page on the official [Minecraft Wiki](https://minecraft.wiki/w/Environment_attribute). This page will often relay you there: the info here is not exhaustive, it is more explanatory in nature.
@@ -78,6 +83,11 @@ Let's make this clear with a fictitious example where, for simplicity, we'll tak
 - Layer 3: `X = X * 2`
 
 In this example the final value of `X` will thus be `(130 + 20) * 2 = 300`.
+
+```mermaid
+flowchart LR
+    L1["<b>Layer 1</b><br/>X = 130<br/><i>set</i>"] --> L2["<b>Layer 2</b><br/>X = X + 20<br/><i>= 150</i>"] --> L3["<b>Layer 3</b><br/>X = X × 2<br/><i>= 300</i>"]
+```
 
 ### Layers Modularity
 
@@ -435,8 +445,6 @@ You can also omit the inner keys and just use the `same` syntax as Biome Modifie
 The before-mentioned `Timelines` can be found and viewed in the `timeline` data folder. I won't paste one here since they can be very big and are not really relevant to what we are doing. Timeline modification has not yet been added, as one can also do this stuff through Polytone Math Expressions by adding a Layer to your desired attribute in the `post_process` group in `Dimension Modifiers`.
 
 Timelines define many time-varying values like `visual/sunrise_sunset_color` or `visual/star_brightness`. If you tried to change these with no avail in the biome or dimension base group, you now know why: the Timeline group is applied later on! Use one of the post process groups.
-
-## Tips
 
 > [!TIP]
 > Generally, if you want to just edit single values, you are better off adding stuff in the `post_process` layers. This will make sure that no other modification happens after yours, possibly overriding them.
