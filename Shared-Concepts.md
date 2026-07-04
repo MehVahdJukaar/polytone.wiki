@@ -45,7 +45,7 @@ particle...). They find their target one of two ways.
 ```mermaid
 flowchart LR
     A[Your JSON file] -->|no targets field| B["<b>Implicit</b><br/>file path becomes the id"]
-    A -->|targets field present| C[Explicit]
+    A -->|targets field present| C["<b>Explicit</b>"]
     C --> D["<b>id</b><br/>minecraft:stone"]
     C --> E["<b>#tag</b><br/>#minecraft:flowers"]
     C --> F["<b>regex</b><br/>create:.*"]
