@@ -44,11 +44,11 @@ particle...). They find their target one of two ways.
 
 ```mermaid
 flowchart LR
-    A[Your JSON file] -->|no targets field| B["Implicit<br/>file path becomes the id"]
+    A[Your JSON file] -->|no targets field| B["<b>Implicit</b><br/>file path becomes the id"]
     A -->|targets field present| C[Explicit]
-    C --> D["id<br/>minecraft:stone"]
-    C --> E["#tag<br/>#minecraft:flowers"]
-    C --> F["regex<br/>create:.*"]
+    C --> D["<b>id</b><br/>minecraft:stone"]
+    C --> E["<b>#tag</b><br/>#minecraft:flowers"]
+    C --> F["<b>regex</b><br/>create:.*"]
 ```
 
 **Implicit** is the tidy default: with no `targets` field, a file targets the object whose id matches

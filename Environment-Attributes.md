@@ -98,6 +98,23 @@ The game layers are many but can be simplified into the following _groups_, list
 | BIOME POST PROCESS GROUP     | Biome Modifiers      | Empty (added by Polytone)        |
 | DIMENSION POST PROCESS GROUP | Dimension Modifiers  | Empty (added by Polytone)        |
 
+The same groups as a pipeline, applied top to bottom (each box holds at most one layer per
+attribute), colored by which modifier can change it:
+
+```mermaid
+flowchart TB
+    D["<b>Dimension Layer Group</b><br/><i>Dimension Modifiers</i>"]:::dim
+    B["<b>Biome Layer Group</b><br/><i>Biome Modifiers</i>"]:::biome
+    T["<b>Dimension Timeline Group</b><br/><i>not editable</i>"]:::none
+    W["<b>Weather Group</b> (rain / thunder)<br/><i>Dimension Modifiers</i>"]:::dim
+    BP["<b>Biome Post Process</b><br/><i>Biome Modifiers</i>"]:::biome
+    DP["<b>Dimension Post Process</b><br/><i>Dimension Modifiers</i>"]:::dim
+    D --> B --> T --> W --> BP --> DP --> R(["final attribute value"])
+    classDef dim fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a;
+    classDef biome fill:#dcfce7,stroke:#22c55e,color:#14532d;
+    classDef none fill:#f3f4f6,stroke:#9ca3af,color:#374151;
+```
+
 Note that usually the `First` layer of each `AttributeType` will be a `SET` operation (basically setting its base value). For instance the dimension group might set `visual/cloud_height` at 128, and then the biome layer could modify that by adding 20 to it.
 
 Following is a list of one example for each of the `EnvironmentAttribute`s that are part of each group.
