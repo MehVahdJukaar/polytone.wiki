@@ -3,7 +3,7 @@
 > [!NOTE]
 > This feature is 1.21.11+.
 
-Environment attributes are a powerful Vanilla Minecraft concept added in 1.21.11. They let you customize many of the game's parameters (each called an `EnvironmentAttribute`) through a unified, modular system that automatically lerps them across space and time.
+Environment attributes are a powerful Vanilla Minecraft concept added in 1.21.11. They let you customize many of the game's parameters (each called an `EnvironmentAttribute`) through a unified, **modular** system that automatically lerps them across **space and time**.
 
 Polytone makes use of this system to allow arbitrary client-sided customization of the game's `EnvironmentAttribute`s through designated fields in `BiomeModifiers` and `DimensionModifiers`.
 
@@ -24,7 +24,7 @@ The strength of the system is its **modularity**: different effects stack one on
 
 ## Example, TLDR
 
-Given this page is very information dense, and to show that this isn't rocket science, here's a quick example of how a Biome Modifier's `attributes_modifiers` field might look:
+This page is dense, so here's a quick taste first. A Biome Modifier's `attributes_modifiers` field might look like this:
 
 ```json
 "attributes_modifiers": {
@@ -50,15 +50,17 @@ This modifier will target a particular biome and do the following:
 
 ## Environment Attribute Types
 
-As mentioned previously, the core idea of the system is to allow customization of various ingame attributes. These are called `EnvironmentAttribute`s.
+Each customizable parameter is one `EnvironmentAttribute`. An attribute is either:
 
-Each attribute can represent a parameter the game uses, and can be **purely visual**, like `visual/moon_angle`, or have a **gameplay function**, like `gameplay/water_evaporates`.
+- **purely visual**, like `visual/moon_angle`, or
+- a **gameplay** one, like `gameplay/water_evaporates`.
 
-While Polytone technically allows editing both, given the modification is **client side** (as opposed to what one can do by editing the `Biome` or `Dimension` .json definitions directly), it only makes sense to alter the client side ones.
+Every attribute also has an `AttributeType`: its data type, for instance `boolean`, `rgb_color`, or `background_music`. The type decides what you may put as its value (see [Polytone Syntax](#polytone-syntax)).
 
-Each attribute also has an `AttributeType`. This is merely the data type of the attribute, for instance `boolean`, `rgb_color`, `background_music`...
+> [!IMPORTANT]
+> Polytone edits attributes **client-side**, unlike editing the `Biome` or `Dimension` .json directly. Both kinds can technically be changed, but only the **visual** ones make sense to alter.
 
-For a complete list of each Environment Attribute please consult the [Official Wiki](https://minecraft.wiki/w/Environment_attribute) page linked above.
+For the full list of attributes, see the [Official Wiki](https://minecraft.wiki/w/Environment_attribute) page linked above.
 
 ## Layers
 
@@ -89,9 +91,9 @@ You might be wondering _what are layers for?_, since we could have achieved the 
 
 ### Vanilla Layer Ordering
 
-Since we'll move to modifying vanilla layers soon, we first need to understand what these look like. In particular, since the **application order** of the layers **matters**, it's important to understand it.
+Before modifying vanilla layers, we need to know what they look like, and crucially the **order** they apply in.
 
-The game layers are many but can be simplified into the following _groups_, listed in application order. Note each group can contain between 0 or 1 layer for each `EnvironmentAttribute`.
+The game's many layers can be simplified into the following **groups**, listed in application order. Each group holds **0 or 1** layer per `EnvironmentAttribute`.
 
 | Name                     | Can Be Changed By        | Content                          |
 |--------------------------|--------------------------|----------------------------------|
@@ -168,9 +170,9 @@ There are 2 groups for Weather. One is `THUNDER` and one is `RAIN`. The game aut
 
 ## Datapack Parallel
 
-As mentioned previously, these attribute layers are normally defined in 3 places: `biome` .json, `dimension_type` .json, and hardcoded in the game code.
+These attribute layers are normally defined in **3 places**: the `biome` .json, the `dimension_type` .json, and hardcoded in the game code.
 
-As such, if you want to see exactly what is being modified by those (for instance if you want to override or remove a layer) you can consult those 2 json files. As for the code ones, a brief non-exhaustive list is provided below.
+To see exactly what is being modified (for instance before overriding or removing a layer) you can open those two json files. For the hardcoded ones, a short non-exhaustive example follows.
 
 Here is an example of the exact values that these have in the Dimension `minecraft:overworld` (visible under the `attributes` field):
 
@@ -314,32 +316,26 @@ Here is a simple example where we multiply fog color by two and set sun angle to
 There are many `modifier` values that can be used, each representing a different math operation to merge `argument` and input (the previous value). Below is a list of all their allowed values. Note that the `argument` value object type could change based off the operation, so refer to the vanilla files for more examples. Moreover, some operations only make sense with certain `AttributeType`s.
 
 <details>
-<summary>Allowed Operation values for modifier field</summary>
+<summary>Allowed values for the modifier field</summary>
 
-- `override`
-- `alpha_blend`
-- `add`
-- `subtract`
-- `multiply`
-- `blend_to_gray`
-- `minimum`
-- `maximum`
-- `and`
-- `nand`
-- `or`
-- `nor`
-- `xor`
-- `xnor`
+| Category | Values |
+|---|---|
+| Set | `override` |
+| Arithmetic | `add`, `subtract`, `multiply`, `minimum`, `maximum` |
+| Color blend | `alpha_blend`, `blend_to_gray` |
+| Boolean | `and`, `nand`, `or`, `nor`, `xor`, `xnor` |
 
 </details>
 
 ### Polytone Syntax
 
-For the most part the syntax will be **very** similar to the one explained above that's visible in vanilla files, with the following 3 additions:
+The syntax is almost identical to the vanilla one above, with **3 additions**:
 
-- An Attribute Layer can have the value of `REMOVE`. If it does, Polytone will remove the attribute layer that could be present.
-- Layers that modify an `EnvironmentAttribute` of the `AttributeType` of `float`, an angle (like `sun_angle`), `rgb_color` or `argb_color` will be able to use not only a number but also a [Math Expression](Math-Expressions) as `argument`, allowing for very rich and contextual customization options.
-- Layers that modify an `EnvironmentAttribute` of the `AttributeType` of `rgb_color` or `argb_color` can use a [Colormap](Colormaps) as their `argument` or value.
+| Addition | Works on | What it does |
+|---|---|---|
+| `REMOVE` as the value | any attribute | removes the layer that would otherwise be applied |
+| [Math Expression](Math-Expressions) as the value or `argument` | `float`, angles (like `sun_angle`), `rgb_color`, `argb_color` | computes the value dynamically instead of using a plain number |
+| [Colormap](Colormaps) as the value or `argument` | `rgb_color`, `argb_color` | samples the value from a colormap |
 
 Example:
 
@@ -360,14 +356,14 @@ Example:
 
 Note here that since we used the `override` modifier type, the first 2 attribute values are essentially equal.
 
-You might have also noticed that expressions can do everything those `modifier` operations do, but as a single line. For instance addition. To gain access to the previous value of the attribute you can use the variable `THIS`. I.e. `THIS + 3` would be equivalent to an `ADD` modifier operation with argument `3`.
+Expressions can also do anything the `modifier` operations do, but inline. To reach the attribute's previous value, use the variable `THIS`: `THIS + 3` is equivalent to an `add` modifier with argument `3`.
 
 > [!NOTE]
 > WIP: `THIS` is not implemented yet.
 
 ### In Biome Modifiers
 
-This is the simplest of the two. The field content will be a simple map of attribute key to its values, _just like_ the vanilla examples shown above. We have already covered all there is to know here. An example could very well be the example from right above, inside the `attributes_modifiers` field, but here's one anyway:
+This is the **simpler** of the two: just a map of attribute id to value, exactly like the vanilla examples above. Here is a minimal one:
 
 ```json
 {
@@ -383,12 +379,14 @@ Similar to dimension modifiers, biome modifiers can also optionally have a `post
 
 These are a bit more complicated, but nothing crazy.
 
-The main difference is that here we can target `more than 1 Group` at the same time. Inside `attributes_modifiers` we'll then find the fields:
+The one difference is that here you can target **more than one group** at once. Inside `attributes_modifiers` you can use these fields:
 
-- `base`: targeting the base dimension Group
-- `rain`: targeting the rain weather Group
-- `thunder`: targeting the thunder weather Group
-- `post_process`: a final Group added by Polytone that will be applied after all the others. Here removals don't make sense.
+| Field | Targets |
+|---|---|
+| `base` | the base dimension group |
+| `rain` | the rain weather group |
+| `thunder` | the thunder weather group |
+| `post_process` | a final group added by Polytone, applied after all others (removals don't make sense here) |
 
 Here's an example:
 
