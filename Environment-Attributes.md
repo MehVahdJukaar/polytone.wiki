@@ -17,10 +17,7 @@ This system is intricate, but understanding it will unlock a lot of customizatio
 
 The strength of the system is its **modularity**: different effects stack one on top of the other and blend automatically. As a concrete example, imagine the _base_ sky color is set by the **biome**, then made _bluer_ by your **dimension**, then _darker_ when it **rains**:
 
-```mermaid
-flowchart LR
-    A["<b>Biome</b><br/>sets base sky color"] --> B["<b>Dimension</b><br/>shifts it bluer"] --> C["<b>Rain</b><br/>darkens it"] --> D(["final sky color"])
-```
+> **Biome** (sets base sky color) → **Dimension** (shifts it bluer) → **Rain** (darkens it) → final sky color
 
 > [!NOTE]
 > There is a dedicated page on the official [Minecraft Wiki](https://minecraft.wiki/w/Environment_attribute). This page will often relay you there: the info here is not exhaustive, it is more explanatory in nature.
@@ -82,12 +79,13 @@ Let's make this clear with a fictitious example where, for simplicity, we'll tak
 - Layer 2: `X = X + 20`
 - Layer 3: `X = X * 2`
 
-In this example the final value of `X` will thus be `(130 + 20) * 2 = 300`.
+The layers apply in order, so the final value of `X` is `(130 + 20) * 2 = 300`:
 
-```mermaid
-flowchart LR
-    L1["<b>Layer 1</b><br/>X = 130<br/><i>set</i>"] --> L2["<b>Layer 2</b><br/>X = X + 20<br/><i>= 150</i>"] --> L3["<b>Layer 3</b><br/>X = X × 2<br/><i>= 300</i>"]
-```
+| Layer | Operation | Running value |
+|-------|-----------|---------------|
+| 1     | `X = 130` (set) | 130 |
+| 2     | `X = X + 20`    | 150 |
+| 3     | `X = X * 2`     | 300 |
 
 ### Layers Modularity
 
@@ -108,22 +106,7 @@ The game layers are many but can be simplified into the following _groups_, list
 | BIOME POST PROCESS GROUP     | Biome Modifiers      | Empty (added by Polytone)        |
 | DIMENSION POST PROCESS GROUP | Dimension Modifiers  | Empty (added by Polytone)        |
 
-The same groups as a pipeline, applied top to bottom (each box holds at most one layer per
-attribute), colored by which modifier can change it:
-
-```mermaid
-flowchart TB
-    D["<b>Dimension Layer Group</b><br/><i>Dimension Modifiers</i>"]:::dim
-    B["<b>Biome Layer Group</b><br/><i>Biome Modifiers</i>"]:::biome
-    T["<b>Dimension Timeline Group</b><br/><i>not editable</i>"]:::none
-    W["<b>Weather Group</b> (rain / thunder)<br/><i>Dimension Modifiers</i>"]:::dim
-    BP["<b>Biome Post Process</b><br/><i>Biome Modifiers</i>"]:::biome
-    DP["<b>Dimension Post Process</b><br/><i>Dimension Modifiers</i>"]:::dim
-    D --> B --> T --> W --> BP --> DP --> R(["final attribute value"])
-    classDef dim fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a;
-    classDef biome fill:#dcfce7,stroke:#22c55e,color:#14532d;
-    classDef none fill:#f3f4f6,stroke:#9ca3af,color:#374151;
-```
+The groups apply **top to bottom**, each holding at most one layer per attribute, so a layer in a later group runs on top of (and can override) one from an earlier group. This is why the two `post_process` groups are handy: they run last, so nothing else can override them.
 
 Note that usually the `First` layer of each `AttributeType` will be a `SET` operation (basically setting its base value). For instance the dimension group might set `visual/cloud_height` at 128, and then the biome layer could modify that by adding 20 to it.
 
@@ -357,7 +340,7 @@ There are many `modifier` values that can be used, each representing a different
 For the most part the syntax will be **very** similar to the one explained above that's visible in vanilla files, with the following 3 additions:
 
 - An Attribute Layer can have the value of `REMOVE`. If it does, Polytone will remove the attribute layer that could be present.
-- Layers that modify an `EnvironmentAttribute` of the `AttributeType` of `float`, `rgb_color` or `argb_color` will be able to use not only a number but also a [Math Expression](Math-Expressions) as `argument`, allowing for very rich and contextual customization options.
+- Layers that modify an `EnvironmentAttribute` of the `AttributeType` of `float`, an angle (like `sun_angle`), `rgb_color` or `argb_color` will be able to use not only a number but also a [Math Expression](Math-Expressions) as `argument`, allowing for very rich and contextual customization options.
 - Layers that modify an `EnvironmentAttribute` of the `AttributeType` of `rgb_color` or `argb_color` can use a [Colormap](Colormaps) as their `argument` or value.
 
 Example:
