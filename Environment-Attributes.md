@@ -81,11 +81,7 @@ Let's make this clear with a fictitious example where, for simplicity, we'll tak
 
 The layers apply in order, so the final value of `X` is `(130 + 20) * 2 = 300`:
 
-| Layer | Operation | Running value |
-|-------|-----------|---------------|
-| 1     | `X = 130` (set) | 130 |
-| 2     | `X = X + 20`    | 150 |
-| 3     | `X = X * 2`     | 300 |
+![Three layers applied in sequence to visual/cloud_height: layer 1 sets X to 130, layer 2 adds 20 for 150, layer 3 multiplies by 2 for a final value of 300.](images/env-attr-layers.png)
 
 ### Layers Modularity
 
@@ -105,6 +101,8 @@ The game layers are many but can be simplified into the following _groups_, list
 | WEATHER GROUP            | Dimension Modifiers      | Weather attributes. Can either be `rain` or `thunder` |
 | BIOME POST PROCESS GROUP     | Biome Modifiers      | Empty (added by Polytone)        |
 | DIMENSION POST PROCESS GROUP | Dimension Modifiers  | Empty (added by Polytone)        |
+
+![The six attribute groups in application order, top to bottom: Dimension Layer Group, Biome Layer Group, Dimension Timeline Group, Weather Group (rain or thunder), Biome Post Process Group, Dimension Post Process Group, flowing into the final attribute value. Each is color-coded by which modifier can change it: blue for Dimension Modifiers, green for Biome Modifiers, gray for the not-editable timeline group.](images/env-attr-groups.png)
 
 The groups apply **top to bottom**, each holding at most one layer per attribute, so a layer in a later group runs on top of (and can override) one from an earlier group. This is why the two `post_process` groups are handy: they run last, so nothing else can override them.
 

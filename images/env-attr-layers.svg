@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="718" height="208" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <text x="24" y="33" font-size="17" font-weight="bold" fill="#1f2328">Each layer is one step, applied in order</text>
+  <rect x="24" y="46" width="182" height="24" rx="12" fill="#eaeef2" stroke="#d0d7de"/>
+  <text x="115" y="63" font-size="13" fill="#24292f" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">visual/cloud_height</text>
+
+  <!-- Layer 1 -->
+  <rect x="24" y="95" width="150" height="58" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="99" y="117" font-size="12" font-weight="bold" fill="#0969da" text-anchor="middle">LAYER 1  ·  set</text>
+  <text x="99" y="139" font-size="16" fill="#1f2328" text-anchor="middle">X = 130</text>
+  <text x="99" y="180" font-size="12" fill="#57606a" text-anchor="middle">= 130</text>
+
+  <line x1="176" y1="124" x2="207" y2="124" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2 -->
+  <rect x="210" y="95" width="150" height="58" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="285" y="117" font-size="12" font-weight="bold" fill="#0969da" text-anchor="middle">LAYER 2  ·  modify</text>
+  <text x="285" y="139" font-size="16" fill="#1f2328" text-anchor="middle">X + 20</text>
+  <text x="285" y="180" font-size="12" fill="#57606a" text-anchor="middle">= 150</text>
+
+  <line x1="362" y1="124" x2="393" y2="124" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3 -->
+  <rect x="396" y="95" width="150" height="58" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="471" y="117" font-size="12" font-weight="bold" fill="#0969da" text-anchor="middle">LAYER 3  ·  modify</text>
+  <text x="471" y="139" font-size="16" fill="#1f2328" text-anchor="middle">X &#215; 2</text>
+  <text x="471" y="180" font-size="12" fill="#57606a" text-anchor="middle">= 300</text>
+
+  <line x1="548" y1="124" x2="579" y2="124" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Result -->
+  <rect x="582" y="95" width="114" height="58" rx="10" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="639" y="117" font-size="12" fill="#0969da" text-anchor="middle">final value</text>
+  <text x="639" y="141" font-size="18" font-weight="bold" fill="#0a3069" text-anchor="middle">300</text>
+</svg>

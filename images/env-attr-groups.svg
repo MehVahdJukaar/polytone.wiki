@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 548" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="718" height="546" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <text x="24" y="34" font-size="17" font-weight="bold" fill="#1f2328">Groups apply top to bottom</text>
+  <text x="24" y="54" font-size="12.5" fill="#57606a">A layer in a later group runs on top of, and can override, an earlier one.</text>
+
+  <!-- legend -->
+  <rect x="24" y="70" width="14" height="14" rx="3" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="44" y="82" font-size="12" fill="#1f2328">Dimension Modifiers</text>
+  <rect x="196" y="70" width="14" height="14" rx="3" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="216" y="82" font-size="12" fill="#1f2328">Biome Modifiers</text>
+  <rect x="330" y="70" width="14" height="14" rx="3" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="350" y="82" font-size="12" fill="#1f2328">Not editable</text>
+
+  <!-- flow spine -->
+  <line x1="70" y1="108" x2="70" y2="500" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow2)"/>
+  <line x1="70" y1="134" x2="110" y2="134" stroke="#d0d7de" stroke-width="1.4"/>
+  <line x1="70" y1="200" x2="110" y2="200" stroke="#d0d7de" stroke-width="1.4"/>
+  <line x1="70" y1="266" x2="110" y2="266" stroke="#d0d7de" stroke-width="1.4"/>
+  <line x1="70" y1="332" x2="110" y2="332" stroke="#d0d7de" stroke-width="1.4"/>
+  <line x1="70" y1="398" x2="110" y2="398" stroke="#d0d7de" stroke-width="1.4"/>
+  <line x1="70" y1="464" x2="110" y2="464" stroke="#d0d7de" stroke-width="1.4"/>
+
+  <!-- box 1: Dimension Layer -->
+  <rect x="110" y="108" width="520" height="52" rx="9" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="126" y="139" font-size="15" font-weight="bold" fill="#1e3a8a">Dimension Layer Group</text>
+  <text x="614" y="139" font-size="12" fill="#1e3a8a" text-anchor="end">Dimension Modifiers</text>
+
+  <!-- box 2: Biome Layer -->
+  <rect x="110" y="174" width="520" height="52" rx="9" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="126" y="205" font-size="15" font-weight="bold" fill="#14532d">Biome Layer Group</text>
+  <text x="614" y="205" font-size="12" fill="#14532d" text-anchor="end">Biome Modifiers</text>
+
+  <!-- box 3: Timeline -->
+  <rect x="110" y="240" width="520" height="52" rx="9" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="126" y="271" font-size="15" font-weight="bold" fill="#374151">Dimension Timeline Group</text>
+  <text x="614" y="271" font-size="12" fill="#374151" text-anchor="end">not editable</text>
+
+  <!-- box 4: Weather -->
+  <rect x="110" y="306" width="520" height="52" rx="9" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="126" y="337" font-size="15" font-weight="bold" fill="#1e3a8a">Weather Group  (rain / thunder)</text>
+  <text x="614" y="337" font-size="12" fill="#1e3a8a" text-anchor="end">Dimension Modifiers</text>
+
+  <!-- box 5: Biome Post Process -->
+  <rect x="110" y="372" width="520" height="52" rx="9" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="126" y="403" font-size="15" font-weight="bold" fill="#14532d">Biome Post Process Group</text>
+  <text x="614" y="403" font-size="12" fill="#14532d" text-anchor="end">Biome Modifiers</text>
+
+  <!-- box 6: Dimension Post Process -->
+  <rect x="110" y="438" width="520" height="52" rx="9" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="126" y="469" font-size="15" font-weight="bold" fill="#1e3a8a">Dimension Post Process Group</text>
+  <text x="614" y="469" font-size="12" fill="#1e3a8a" text-anchor="end">Dimension Modifiers</text>
+
+  <!-- final -->
+  <rect x="110" y="504" width="520" height="34" rx="17" fill="#ddf4ff" stroke="#0969da"/>
+  <text x="370" y="526" font-size="13" font-weight="bold" fill="#0a3069" text-anchor="middle">final attribute value</text>
+</svg>
