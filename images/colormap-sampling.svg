@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 462" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="aGray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#57606a"/>
+    </marker>
+    <marker id="aBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0969da"/>
+    </marker>
+    <linearGradient id="cmap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5aa832"/>
+      <stop offset="45%" stop-color="#9cb14a"/>
+      <stop offset="100%" stop-color="#c9b46e"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="856" height="460" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+
+  <text x="24" y="34" font-size="18" font-weight="bold" fill="#1f2328">How x_axis and y_axis pick a color from the texture</text>
+  <text x="24" y="57" font-size="12.5" fill="#57606a">Each sampler returns a value from 0 to 1. Together they point at one pixel of the colormap .png &#8212; that pixel is the color.</text>
+
+  <line x1="430" y1="92" x2="430" y2="360" stroke="#d0d7de" stroke-width="1"/>
+
+  <!-- ================= LEFT PANEL: coordinate mapping ================= -->
+  <text x="24" y="112" font-size="13" font-weight="bold" fill="#1f2328">Where a value lands</text>
+
+  <!-- x axis label + scale (above square) -->
+  <text x="193" y="136" font-size="12.5" font-weight="bold" fill="#0969da" text-anchor="middle">x_axis</text>
+  <line x1="291" y1="150" x2="96" y2="150" stroke="#0969da" stroke-width="1.4" marker-end="url(#aBlue)"/>
+  <text x="296" y="154" font-size="11" fill="#57606a" text-anchor="start">0</text>
+  <text x="90" y="154" font-size="11" fill="#57606a" text-anchor="end">1</text>
+
+  <!-- y axis label + scale (left of square) -->
+  <text x="60" y="260" font-size="12.5" font-weight="bold" fill="#0969da" text-anchor="middle" transform="rotate(-90 60 260)">y_axis</text>
+  <line x1="84" y1="355" x2="84" y2="160" stroke="#0969da" stroke-width="1.4" marker-end="url(#aBlue)"/>
+  <text x="80" y="359" font-size="11" fill="#57606a" text-anchor="end">0</text>
+  <text x="80" y="167" font-size="11" fill="#57606a" text-anchor="end">1</text>
+
+  <!-- the colormap square -->
+  <rect x="96" y="160" width="195" height="195" fill="url(#cmap)" stroke="#57606a"/>
+
+  <!-- corner chips -->
+  <rect x="100" y="164" width="56" height="15" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+  <text x="128" y="175" font-size="9" fill="#24292f" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">x1 &#183; y1</text>
+  <rect x="231" y="336" width="56" height="15" rx="4" fill="#ffffff" fill-opacity="0.85"/>
+  <text x="259" y="347" font-size="9" fill="#24292f" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">x0 &#183; y0</text>
+
+  <!-- sample point x=0.7 y=0.4 -->
+  <line x1="155" y1="277" x2="155" y2="152" stroke="#0a3069" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+  <line x1="155" y1="277" x2="86" y2="277" stroke="#0a3069" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+  <circle cx="155" cy="277" r="5.5" fill="#0a3069" stroke="#ffffff" stroke-width="1.6"/>
+
+  <!-- formula + swatch -->
+  <text x="96" y="378" font-size="11" fill="#24292f" font-family="DejaVu Sans Mono, monospace">x=0.7, y=0.4</text>
+  <text x="185" y="378" font-size="11" fill="#57606a">&#8594;</text>
+  <rect x="202" y="368" width="20" height="14" rx="2" fill="#8fae52" stroke="#24292f" stroke-width="0.8"/>
+  <text x="228" y="378" font-size="11" fill="#57606a">that color</text>
+
+  <!-- ================= RIGHT PANEL: triangular ================= -->
+  <text x="455" y="112" font-size="13" font-weight="bold" fill="#1f2328">triangular: use only half the texture</text>
+
+  <!-- Square A: false -->
+  <text x="540" y="146" font-size="11.5" font-weight="bold" fill="#1a7f37" text-anchor="middle">false</text>
+  <rect x="475" y="156" width="130" height="130" fill="url(#cmap)" stroke="#57606a"/>
+  <text x="540" y="306" font-size="10.5" fill="#57606a" text-anchor="middle">whole square used &#8212;</text>
+  <text x="540" y="320" font-size="10.5" fill="#57606a" text-anchor="middle">every pixel reachable</text>
+
+  <!-- Square B: true -->
+  <text x="720" y="146" font-size="11.5" font-weight="bold" fill="#8250df" text-anchor="middle">true</text>
+  <rect x="655" y="156" width="130" height="130" fill="url(#cmap)" stroke="#57606a"/>
+  <polygon points="655,156 785,156 785,286" fill="#d0d7de" fill-opacity="0.9"/>
+  <line x1="655" y1="156" x2="785" y2="286" stroke="#57606a" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="735" y="196" font-size="10" fill="#57606a" text-anchor="middle" transform="rotate(45 735 196)">unused</text>
+  <text x="720" y="306" font-size="10.5" fill="#57606a" text-anchor="middle">only lower-left half used</text>
+  <text x="720" y="320" font-size="10.5" fill="#57606a" text-anchor="middle">(this is what vanilla grass does)</text>
+
+  <!-- ================= FOOTNOTE ================= -->
+  <rect x="24" y="392" width="810" height="56" rx="10" fill="#eaeef2" stroke="#d0d7de"/>
+  <text x="40" y="416" font-size="11.5" fill="#24292f">Defaults mimic vanilla grass: <tspan font-family="DejaVu Sans Mono, monospace" fill="#0a3069">x_axis = TEMPERATURE</tspan>, <tspan font-family="DejaVu Sans Mono, monospace" fill="#0a3069">y_axis = DOWNFALL</tspan> (humidity). Value <tspan font-weight="bold">1</tspan> = the top-left corner.</text>
+  <text x="40" y="437" font-size="11" fill="#57606a"><tspan font-family="DejaVu Sans Mono, monospace">rounds</tspan>: on (default) snaps to the nearest pixel, off floors to the pixel below. Values outside 0&#8211;1 are clamped.</text>
+</svg>

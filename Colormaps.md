@@ -80,14 +80,26 @@ You can omit it to have the vanilla biome `temperature/humidity` sampler used in
 
 It must be placed in the same folder as the `.png` file, so in: `assets/[your namespace]/polytone/colormaps/[name].json`
 
+### How the Samplers Pick a Color
+
+A colormap does not store one color per biome. It stores them all in the `.png`, and the two **samplers** decide _which pixel_ of that texture to read. `x_axis` and `y_axis` are [Math Expressions](Math-Expressions) that each output a number from `0` to `1` (anything outside that range is clamped). Together that pair is a coordinate into the texture:
+
+- `x_axis` selects the **column**, `y_axis` selects the **row**.
+- A value of `1` maps to the **top-left** corner, `0` to the bottom-right. This matches vanilla `grasscolor.png`: top-left is the hottest, wettest color.
+- `triangular` makes the sampler read only the **lower-left triangle** of the image; the upper-right half is never reached and can be left blank. This is exactly how the vanilla grass and foliage colormaps behave.
+
+![Diagram of how the two samplers pick a color. Left: a colormap square with x_axis running along the top (value 1 at the left edge, 0 at the right) and y_axis running up the left side (1 at the top, 0 at the bottom); the corners are labelled x1·y1 at top-left and x0·y0 at bottom-right, and a marked point at x_axis 0.7, y_axis 0.4 resolves to one pixel's color. Right: two squares comparing triangular false (the whole square is sampled) against triangular true (only the lower-left triangle is used, the upper-right half greyed out as unused, like vanilla grass). Footnote: defaults are x_axis = TEMPERATURE and y_axis = DOWNFALL, value 1 is the top-left corner, and rounds snaps to the nearest pixel.](images/colormap-sampling.png)
+
+By default `x_axis` is `TEMPERATURE` and `y_axis` is `DOWNFALL` (humidity), which reproduces vanilla biome coloring. Swap in any other expression to sample the texture however you like: by world position, time, block state, and so on.
+
 Each JSON needs to have the following attributes:
 
 | Attribute Name | Default Value | Explanation |
 |---|----|----|
-|`x_axis`| - (not optinlal) |X Sampler. A math expression that determines the colormap texture x coordinate. Output has to be from 0 to 1 (will be clamped if not) |
-| `y_axis` | - (not optinlal)| Y Sampler. A math expression that determines the colormap texture y coordinate. Output has to be from 0 to 1 (will be clamped if not) |
+|`x_axis`| - (not optional) |X Sampler. A math expression picking the texture **column** (see [above](#how-the-samplers-pick-a-color)). Output must be 0 to 1 (clamped if not); `1` is the left edge. |
+| `y_axis` | - (not optional)| Y Sampler. A math expression picking the texture **row** (see [above](#how-the-samplers-pick-a-color)). Output must be 0 to 1 (clamped if not); `1` is the top edge. |
 | `default_color`| Color at texture 0.5, 0.5| The default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color. |
-| `triangular` | true | Boolean. Determines if only lower half of the colormap will be used (like vanilla grass color). By default is off so the entire texture will be used.
+| `triangular` | false | Boolean. When `true`, only the lower-left triangle of the colormap is sampled (like vanilla grass color). Off by default, so the entire texture is used.
 | `biome_blend` | true* | Boolean. If colors should blend in between biomes. Active by default for all maps that use the TEMPERATURE or DOWNFALL values in their samplers |
 | `biome_id_mapper` | Hardcoded biome mapper | Assigns each biome name a unique number to be used in the `BIOME` variable or `biome_id` sampler type|
 | `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
