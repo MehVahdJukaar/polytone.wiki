@@ -80,7 +80,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`offset`| Particle render offset |`"offset": [0, 0, 0]`|
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`,`none`, `look_up`,`look_west`, `movement_aligned`, `look_at_player`, `look_at_player_y` or custom (explained below)|`look_at_xyz`|
 |`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
-|`colormap`| Defines the colormap set to a particle, must be a Polytone colormap, not OptiFine. Overrides color info defined above.| null |
+|`colormap`| Defines the colormap set to a particle, must be a Polytone colormap, not OptiFine. Overrides color info defined above. Can also take a `{colormap, cache}` object to control how often it refreshes — see [Colormap caching](#colormap-caching) below.| null |
 |`random_sprite`| When true the particle will pick a random sprite from its sprite set instead of cycling through them as it ages |
 |`has_physics`|Boolean value. Wether particle has physics or not. **If true particle will despawn when not moving**| `true` |
 |`limit`| Integer value. Particle group limit, how many particles the game can spawn at most. In vanilla, just spore blossom has this, set to 1000 | none |
@@ -96,6 +96,31 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`exclusion_radius`| Radius in which this particle won't spawn if another particle of the same type is aleady present | 0 |
 |`force_spawn`| makes this particle ignore the player proximity check when spawning| false |
 |`particle_emitters`| A list of Particle Particle Emitters to run each tick | empty|
+
+### Colormap caching
+
+By default a particle samples its `colormap` **once when it spawns** and keeps that color for its whole life. That is the cheapest option and fine for most colormaps, but it means a colormap that depends on time (`DAY_TIME`, `SEASON`, ...), light, or position won't visibly update as the particle lives and moves.
+
+To change this, give `colormap` an object with a `cache` field instead of a bare colormap:
+
+```json
+{
+  "colormap": {
+    "colormap": "mymod:my_colormap",
+    "cache": "per_position"
+  }
+}
+```
+
+The `colormap` field takes anything the plain `colormap` entry accepts (a reference, an inline colormap, a color, or an expression). The `cache` field can be:
+
+| `cache` value | Behavior |
+|--|--|
+| `on_spawn` | Sample once at spawn and freeze. Cheapest. **Default** — this is also what a bare `colormap` uses, so old packs are unchanged. |
+| `per_position` | Re-sample only when the particle moves into a new block (or that block / its light changes). Good for position-, biome- or state-based colormaps. |
+| `none` | No caching — re-sample every tick. Needed for colormaps driven by time, weather, light or the player. Most expensive. |
+
+Writing `"colormap": "mymod:my_colormap"` is exactly the same as `{"colormap": "mymod:my_colormap", "cache": "on_spawn"}`.
 
 If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler syntax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`. Please note that particles with copied behaviour cannot be modified by most other parameters.
 
