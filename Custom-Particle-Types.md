@@ -99,9 +99,9 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 
 ### Colormap caching
 
-By default a particle samples its `colormap` **once when it spawns** and keeps that color for its whole life. That is the cheapest option and fine for most colormaps, but it means a colormap that depends on time (`DAY_TIME`, `SEASON`, ...), light, or position won't visibly update as the particle lives and moves.
+By default a particle re-samples its `colormap` **every tick**, so a colormap that depends on time (`DAY_TIME`, `SEASON`, ...), light, or position stays up to date as the particle lives and moves. This is the most expensive option, so for colormaps that don't need it you can opt into caching to save work.
 
-To change this, give `colormap` an object with a `cache` field instead of a bare colormap:
+To do so, give `colormap` an object with a `cache` field instead of a bare colormap:
 
 ```json
 {
@@ -116,11 +116,11 @@ The `colormap` field takes anything the plain `colormap` entry accepts (a refere
 
 | `cache` value | Behavior |
 |--|--|
-| `on_spawn` | Sample once at spawn and freeze. Cheapest. **Default** — this is also what a bare `colormap` uses, so old packs are unchanged. |
+| `none` | No caching — re-sample every tick. **Default** (also what a bare `colormap` uses). Needed for colormaps driven by time, weather, light or the player. Most expensive. |
 | `per_position` | Re-sample only when the particle moves into a new block (or that block / its light changes). Good for position-, biome- or state-based colormaps. |
-| `none` | No caching — re-sample every tick. Needed for colormaps driven by time, weather, light or the player. Most expensive. |
+| `on_spawn` | Sample once at spawn and freeze for the particle's whole life. Cheapest; use when the color never needs to change. |
 
-Writing `"colormap": "mymod:my_colormap"` is exactly the same as `{"colormap": "mymod:my_colormap", "cache": "on_spawn"}`.
+Writing `"colormap": "mymod:my_colormap"` is exactly the same as `{"colormap": "mymod:my_colormap", "cache": "none"}`.
 
 If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler syntax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`. Please note that particles with copied behaviour cannot be modified by most other parameters.
 
