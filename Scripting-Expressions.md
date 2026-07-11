@@ -150,6 +150,23 @@ The section itself contains a lot of functions that query the world for attribut
 | blockEntity()                     | String     | Name of the block entity, or "null" |
 | environmentAttribute(attributeName: String) | String - number| Value of a named environment attribute at the current position |
 
+#### Neighbor Navigation
+
+When the object is a **Block Context** (Colormap Expressions and Block Modifiers), you can hop to a neighboring block position and query it with the exact same functions listed above. Each accessor returns a new block object, so they chain: `north.up.block`, `down.hasFluid`, `relative(1, 0, -1).skyLight`.
+
+| Method                        | Return Type | Description / Notes |
+|-------------------------------|-------------|---------------------|
+| relative(dx, dy, dz)          | Block object | Block at the given offset from the current position |
+| north()                       | Block object | Block one step to the north (−Z) |
+| south()                       | Block object | Block one step to the south (+Z) |
+| west()                        | Block object | Block one step to the west (−X) |
+| east()                        | Block object | Block one step to the east (+X) |
+| up()                          | Block object | Block one step up (+Y) |
+| down()                        | Block object | Block one step down (−Y) |
+
+> [!NOTE]
+> Neighbor queries are capped at **8 blocks per axis from the source block**. The cap is measured from where the expression started, not per hop, so chaining more steps (e.g. `north.north.north...`) can never reach past that box — offsets beyond it are clamped back to the boundary. This keeps expressions from scanning arbitrarily far into the world every frame.
+
 ### Entity Context
 
 This type is used for Entity Context, called `object`or `o`, just available in Entity Modifiers Expressions.
@@ -237,7 +254,7 @@ This might or might **not** improve performance.
      o.roll = 2 + o.roll;
      o.alpha = 0.4;
      o.setBlue(255);
-     o.setColor(colormap
+     o.setColor(colormap);
   "
 }
 ```
