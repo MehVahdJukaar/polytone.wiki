@@ -51,6 +51,9 @@ layout (std140) uniform PolyGlobals {
     mat4 PolyModelViewMat;
     float PolySunAngle;
     float PolyDayTime;
+    float PolyDeltaTime;
+    ivec3 PolyPlayerBlockPos;
+    vec3 PolyPlayerOffset;
 };
 
 ```
@@ -60,6 +63,15 @@ The available fields are:
 - `PolyModelViewMat` - the world model-view (camera) matrix
 - `PolySunAngle` - the sun angle, offset so that 0 points at the horizon
 - `PolyDayTime` - the current world day time (0-24000)
+- `PolyDeltaTime` - the game-time delta advanced during the current frame, in ticks (0 while the game is paused)
+- `PolyPlayerBlockPos` - the (lerped) player feet position, truncated to integer block coordinates
+- `PolyPlayerOffset` - the fractional remainder of the player position
+
+The player position is split into an integer block position and a float offset (the same trick vanilla uses for the camera) so that shaders keep full float precision at large world coordinates. Reconstruct the exact position with:
+
+```glsl
+vec3 playerPos = vec3(PolyPlayerBlockPos) - PolyPlayerOffset;
+```
 
 These are bound as a single std140 UBO, so they must be declared in this exact order. You may declare only the leading fields you actually use (e.g. just `PolyProjMat`), but never reorder or skip a field in the middle.
 
@@ -113,6 +125,31 @@ Alongside uniforms, you can bind arbitrary textures to your post shader passes w
 The sampler is bound to every pass in the chain that declares it. The name **must** match a `sampler2D` declared in that pass pipeline's bind-group layout and actually used by the shader: Polytone only binds samplers the program declares, so an unused or undeclared name is silently skipped.
 
 Textures are sampled with **linear filtering** and **repeat (tiling) wrap**.
+
+## Persistent Render Targets
+
+Post chains can only read and write the render targets that the game hands them (the vanilla "sorting" targets). Polytone lets you declare your own **persistent render targets** that survive across frames, so a pass can write data one frame and read it back the next (feedback buffers, temporal accumulation, motion trails, etc.).
+
+Declare one by adding a file under `[your namespace]/polytone/post_targets/[name].json`. The file's resource id (namespace + path) becomes the target id you reference from your post chain passes.
+
+```json
+{
+  "width": 512,
+  "height": 512,
+  "use_depth": false
+}
+```
+
+| Field | Description |
+|----------------|-------------|
+| `width` | Optional width in pixels. If omitted, the target follows the window/frame size and is resized automatically. |
+| `height` | Optional height in pixels. If omitted, the target follows the window/frame size. |
+| `use_depth` | Optional, default `false`. When `true` the target also allocates a depth buffer. |
+
+Every custom target is spliced into the target bundle of **every** Polytone post chain, so any of your passes can use its id as an `input` or `output` in the vanilla `post_effect` file, exactly like the built-in targets. Because the target keeps its contents between frames, a pass can read the previous frame's result while writing the new one.
+
+> [!NOTE]
+> Full-frame targets (no explicit `width`/`height`) track the window size and are re-created when the resolution changes, so anything they held is cleared on resize.
 
 ## Expression Uniforms on Any Shader
 

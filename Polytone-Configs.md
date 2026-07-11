@@ -38,35 +38,52 @@ See the [Tweaks](Extra-Features-&-Tweaks) section for more info.
 
 ## JSON Format
 
-Configuration entries have two primary formats: **NumberConfig** and **StringConfig**.
+Configuration entries come in three formats: **NumberConfig**, **StringConfig** and **BooleanConfig**.
 
-### Number Config
+### Common Fields
+
+These fields are shared by all three config types:
 
 | Field | Description |
 |----------------|-------------|
-| `value_translation` | Optional translation key for the UI label |
-| `default_value` | Default numeric value |
-| `presets` | Optional set of string to number values representing the value presets |
+| `value_translation` | Optional translation key for the UI label of the current value |
+| `default_value` | The default value (type depends on the config type) |
+| `presets` | Optional map of `preset name` to value. Feeds the **pack-wide** preset slider that sets many configs at once |
+| `section_presets` | Optional map of `preset name` to value. Feeds this entry's **own section** preset slider |
+| `section` | Optional grouping id. Entries sharing a section are listed together under a sub-header, titled by the `config.[namespace].section.[id]` lang key |
+| `section_order` | Optional integer position of the whole section within the tab. A section sorts by the smallest `section_order` among its entries, otherwise alphabetically |
+| `display_order` | Optional integer ordering of this entry among the others (default `0`) |
+| `performance_impact` | Optional cost hint shown as a colored "Performance Impact" line in the tooltip. One of `low`, `medium`, `high`, `varies` |
+| `wide` | Optional, default `false`. When `true` the option renders as a full-width row instead of a half-width paired button |
+| `tooltip_images` | Optional map of `value string` to a preview image `{ "texture": id, "width": px, "height": px }`, drawn in the tooltip when that value is selected |
+
+### Number Config
+
+Renders as a slider. Adds:
+
+| Field | Description |
+|----------------|-------------|
 | `min` | Optional minimum value (default `0`) |
 | `max` | Optional maximum value (default `1`) |
 | `step` | Optional increment step for sliders (default `0.1`) |
 
+`presets`/`section_presets` values and `default_value` are numbers.
+
 ### String Config
+
+Renders as a cycle button. Adds:
 
 | Field | Description |
 |----------------|-------------|
-| `value_translation` | Optional translation key for the UI label |
-| `presets` | Optional set of string to string values representing the value presets |
-| `default_value` | Default string value |
 | `allowed_values` | List of allowed string options. i.e: `["big", "medium", "small"]` |
+
+`presets`/`section_presets` values and `default_value` are strings.
 
 ### Boolean Config
 
-| Field | Description |
-|----------------|-------------|
-| `value_translation` | Optional translation key for the UI label |
-| `presets` | Optional set of string to string values representing the value presets |
-| `default_value` | Default boolean value |
+Renders as an ON/OFF toggle. No extra fields beyond the common ones.
+
+`presets`/`section_presets` values and `default_value` are booleans (`true`/`false`).
 
 Example:
 
@@ -76,6 +93,9 @@ Example:
    "min": 0.0,
    "max": 1.0,
    "step": 0.05,
+   "section": "rendering",
+   "section_order": 0,
+   "performance_impact": "medium",
    "presets": {
      "performance": 0,
      "pretty": 0.9
@@ -89,6 +109,7 @@ Example:
 To have proper translation working you'll need to add the following lines to your language file
 - `config.[your_namespace].[your_config_name]` for the config title
 - `config.[your_namespace].[your_config_name].tooltip` for the config tooltip
+- `config.[your_namespace].section.[section_id]` for the header of each `section` you use
 - additionally whatever key you have added in in `value_translation`. This translation can for instance contain something like `%s blocks` as an example.
 
 ## General Usage
