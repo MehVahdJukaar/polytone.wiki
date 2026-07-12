@@ -97,6 +97,12 @@ Variant Animated Textures & Global Expressions Expressions:
 - `global`: Global Context
 - `random`: Random Context
 
+Gui Modifier Conditions & Values:
+- `player`: Player Context
+- `camera`: Camera Context
+- `global`: Global Context (tip, use `global.lastInteractedEntity` to reach the entity that opened the menu)
+- `random`: Random Context
+
 Entity Modifiers Expressions:
 - `object`: Entity Context
 - `player`: Entity Context
@@ -118,6 +124,8 @@ Available on all expressions.
 | dimensionType() | String | Name of current dimension |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
+| lastInteractedEntity() | Entity Context / null | The last entity the player right-clicked (e.g. the villager whose trade screen is open). Null if none or it despawned, so guard with `hasInteracted()` |
+| hasInteracted()        | boolean    | True if `lastInteractedEntity()` is currently available |
 
 ### Positional Context
 
@@ -199,6 +207,8 @@ The functions from Positional Context are also included in this but wont be repo
 | width() | double| Bounding box width |
 | eyeHeight() | double | eye height |
 | owner() | Entity Context / null | Another entity context of the entity that owns this entity, used for pets and projectiles. Can be null so you must check for that |
+| entityType() | String | Registered id of the entity type (e.g. `minecraft:villager`) |
+| profession() | String | Villager profession id (e.g. `minecraft:cleric`), or `""` if the entity is not a villager |
 
 ### Player Context
 Called `player` or shorthand `p`; available in every expression type.

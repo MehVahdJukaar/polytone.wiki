@@ -7,6 +7,7 @@ These include:
 * Adding images
 * Changing a slot's highlight color
 * Moving some specific GUI elements
+* Applying any of the above conditionally, e.g. only for a specific villager profession
 
 Gui Modifiers were a feature from 'Slotify'. It has since been merged into Polytone; you can also refer to its [old wiki page here](https://github.com/MehVahdJukaar/slotify/wiki/How-to-use-Slotify).
 
@@ -63,6 +64,7 @@ Each modifier can contain these fields:
 | `label_color` | color (hex) | Label color |
 | `sprites` | list | Extra images to render on the Screen |
 | `texts` | list | Extra text strings to render |
+| `condition` | expression | *(1.21.1+)* Only apply this modifier while the [Scripting Expression](Scripting-Expressions) is truthy |
 
 ### Target Type
 
@@ -259,6 +261,48 @@ Very similar to sprites. They have the following fields:
 - `depth` (1.21.8+): depth position in gui render stack. See the [Depth Target](#depth-target) section
 - `centered`: if it should be rendered centered on the given coords
 - `color`: text color
+
+### Condition
+
+*(1.21.1+)* `condition` is a [Scripting Expression](Scripting-Expressions) that gates the whole modifier: it is only applied while the expression evaluates to a truthy (non-zero) value. It is evaluated when the screen opens.
+
+The main use is **per-entity screen textures**. When a menu is opened by right-clicking an entity, `global.lastInteractedEntity` gives you that entity, so you can branch on its profession, type, biome and so on. Always guard the access with `global.hasInteracted()`, since dereferencing it when no entity is present makes the whole expression fail.
+
+Here a custom background sprite is only drawn on a **Cleric** villager's trade screen:
+```json
+{
+  "target_type": "menu_id",
+  "target": "merchant",
+  "condition": "global.hasInteracted() && global.lastInteractedEntity.profession() == 'minecraft:cleric'",
+  "sprites": [
+    {
+      "x": -88,
+      "y": -83,
+      "width": 176,
+      "height": 166,
+      "texture": "my_pack:cleric_trades_bg"
+    }
+  ]
+}
+```
+
+You can target the same GUI with several modifiers, each with its own `condition` (e.g. one per profession); every matching one is applied.
+
+### Expression Values
+
+*(1.21.1+)* The numeric fields of `sprites`, `texts`, `overlays` and blit modifiers accept **either a plain number (as before) or a [Scripting Expression](Scripting-Expressions) string**. Expression values are re-evaluated every frame, so they can animate or react to game state. This covers a sprite's `x`, `y`, `width`, `height`, `z`, a text's `x`, `y`, `z`, and the `x_inc`/`y_inc`/`z_inc`/`width_inc`/`height_inc`/`u0`/`v0`/`u1`/`v1` increments. (Colors stay plain hex.)
+
+```json
+    "sprites": [
+      {
+        "x": "-8 + 4*sin(global.time/5)",
+        "y": -8,
+        "width": 16,
+        "height": 16,
+        "texture": "minecraft:icon/accessibility"
+      }
+    ]
+```
 
 ### Title Offset
 `title_x_offset` and `title_y_offset` move the title text of the GUI/screen.

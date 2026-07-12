@@ -111,6 +111,7 @@ Use the following chart for the most common things you might want to do with Pol
 | Water Color | [Colormaps](Colormaps), [Fluid Properties Modifiers](Fluid-Properties-Modifiers), [Biome Effect Modifiers](Biome-Effect-Modifiers) | Changing a single biome's color? Use Biome Effect Modifiers. Want a colormap? Add a `water.png` in `polytone/fluid_modifiers`. |
 | A Block's Colormap | [Colormaps](Colormaps), [Block Properties Modifiers](Block-Properties-Modifiers) | Add a colormap `.png` in `polytone/block_modifiers` named like your block. |
 | A GUI's Visuals | [Gui Modifiers](Gui-Modifiers) | Follow the instructions on the page (Slot Modifiers and Sprites sections). |
+| A villager's (or any entity's) menu texture | [Gui Modifiers](Gui-Modifiers) | 1.21.1+. Target the `merchant` menu and add a `condition` like `global.hasInteracted() && global.lastInteractedEntity.profession() == 'minecraft:cleric'`, then draw a `sprites` background. |
 | Lightmaps | [Lightmaps](Lightmaps) | Add a texture at `polytone/lightmaps/overworld.png`. |
 | Block Sounds | [Block Properties Modifiers](Block-Properties-Modifiers), [Custom Sound Events](Custom-Sound-Events) | Use a block property JSON to specify a new Sound Type. |
 | Particle Color | [Custom Colors](Custom-Colors), [Particle Modifiers](Particle-Modifiers) | Add a single line in `colors.json` for static colors, or use Particle Modifiers for more control. |
