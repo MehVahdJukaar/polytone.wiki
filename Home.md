@@ -4,6 +4,12 @@ Thanks for using Polytone. If you enjoy this mod, please remember to **add Polyt
 
 Polytone is a **Forge, Fabric and NeoForge** client-side customization mod that lets you customize many additional game visuals through **Resource Packs**.
 
+> [!IMPORTANT]
+> ## 🚀 The easiest way to make a Polytone pack is [**Nautilus Studio**](https://modrinth.com/mod/packs-editor)
+> A visual editor that lets you create and edit Polytone packs without hand-writing JSON. It guides you through every field, so you don't need to memorize the formats in this wiki.
+>
+> **[➡️ Get Nautilus Studio here](https://modrinth.com/mod/packs-editor)** - strongly recommended for both beginners and experienced pack makers.
+
 > [!TIP]
 > The mod can seem complex, but this wiki is in-depth and walks you through every aspect of it. If you have any questions, feel free to contact me on [Discord](https://discord.com/invite/qdKRTDf8Cv).
 
