@@ -181,3 +181,42 @@ layout (std140) uniform MyIntensity {
 ```
 
 The uniforms are bound whenever a pipeline using that shader (matched by either its fragment or vertex shader id) renders. The same tip applies: these evaluate every frame, so prefer Global Expressions for values that don't need per-frame updates.
+
+## Directional Shadow Map
+
+Polytone can render a **directional (sun/moon) shadow depth map** from the light's point of view and hand it to your post chain, so a resolve pass can darken pixels that the sun can't see. This is opt-in and only rendered while a post chain that asks for it is active.
+
+> [!NOTE]
+> This feature is 1.21.1 only for now.
+
+To request it, add `"use_shadow_map": true` to your Polytone post chain file (the same file where you set `post_chain` / `activation_condition`). While that chain is active Polytone renders the shadow map once per frame and binds these extras to the chain's passes:
+
+| Binding | Type | Meaning |
+|---------|------|---------|
+| `InShadow` | `sampler2D` | the light-POV depth map (declare it in your pass's `samplers` and shader) |
+| `PolyShadowMat` | `mat4` | light view-projection, in camera-relative space (project a camera-relative world position with this to look up `InShadow`) |
+| `PolyShadowLightDir` | `vec3` | unit direction toward the light, camera-relative (for slope/normal-offset bias) |
+| `PolyShadowCamFract` | `vec3` | `fract(cameraPos)` - anchors world-block-aligned snapping in camera-relative shaders |
+
+Pair it with `"use_depth_buffer": true` so your resolve pass can reconstruct each pixel's world position from the scene depth, project it with `PolyShadowMat`, and compare against `InShadow`.
+
+### Tuning the shadow map (`shadow_map.json`)
+
+The shadow map's internals are overridable per pack with a single file at `[your namespace]/polytone/shadow_map.json` (a `shadow_map.properties` is also accepted). Every field is optional; omitted fields keep the defaults. If several packs ship one, the highest-priority pack wins.
+
+```json
+{
+  "coverage": 64.0,
+  "depth_range": 256.0,
+  "resolution": 2048
+}
+```
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `coverage` | `64` | Half-width of the shadowed box around the camera, in blocks (so the shadowed area is `2 x coverage` on a side). Smaller values pack the same resolution into a smaller area, giving **sharper** shadows over a **shorter** range. |
+| `depth_range` | `256` | Half-depth of the box along the light direction, in blocks - how far above/below the camera an occluder can be and still cast into the map. |
+| `resolution` | `2048` | Shadow map texture size (square), in pixels. Higher is crisper but uses more VRAM (memory grows with the square). At the default `2048` over the default `64` coverage you get 16 shadow texels per block - a 1:1 match with 16px block textures. |
+
+> [!TIP]
+> `coverage` and `resolution` together set shadow sharpness: texels-per-block = `resolution / (2 x coverage)`. Halving `coverage` doubles sharpness (but shadows fade out closer to you); doubling `resolution` doubles sharpness (but quadruples memory).

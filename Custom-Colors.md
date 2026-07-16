@@ -381,6 +381,22 @@ These control respectively the sky flash color, the void darkness effect offset 
 These are global and not per dimension as thats how vanilla game has them setup. Moreover the last 2 don't affect superflat.
 Default values are [204, 204, 255], 32 and 63 respectively.
 
+## Entity Shadows
+
+Set `entity_shadows` to `false` to block the blob shadows that vanilla renders under entities. This affects every entity globally, just like turning the "Entity Shadows" video option off, but it stays on regardless of the player's settings.
+
+```json
+{
+  "entity_shadows": false
+}
+```
+
+or as a property:
+
+```properties
+entity_shadows = false
+```
+
 ## Render Types
 
 > [!CAUTION]
