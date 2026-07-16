@@ -208,7 +208,8 @@ The shadow map's internals are overridable per pack with a single file at `[your
 {
   "coverage": 64.0,
   "depth_range": 256.0,
-  "resolution": 2048
+  "resolution": 2048,
+  "update_interval": 0.0
 }
 ```
 
@@ -217,6 +218,7 @@ The shadow map's internals are overridable per pack with a single file at `[your
 | `coverage` | `64` | Half-width of the shadowed box around the camera, in blocks (so the shadowed area is `2 x coverage` on a side). Smaller values pack the same resolution into a smaller area, giving **sharper** shadows over a **shorter** range. |
 | `depth_range` | `256` | Half-depth of the box along the light direction, in blocks - how far above/below the camera an occluder can be and still cast into the map. |
 | `resolution` | `2048` | Shadow map texture size (square), in pixels. Higher is crisper but uses more VRAM (memory grows with the square). At the default `2048` over the default `64` coverage you get 16 shadow texels per block - a 1:1 match with 16px block textures. |
+| `update_interval` | `0` | Minimum ticks between shadow-map re-renders (`0` = every frame). Between renders the map is reused and just re-aligned to camera movement, so raising this saves performance at the cost of update latency (moving objects and the sun's shadow lag a little). `1` ~= 20 updates/s, `2` ~= 10/s (a tick is 50 ms). |
 
 > [!TIP]
 > `coverage` and `resolution` together set shadow sharpness: texels-per-block = `resolution / (2 x coverage)`. Halving `coverage` doubles sharpness (but shadows fade out closer to you); doubling `resolution` doubles sharpness (but quadruples memory).
