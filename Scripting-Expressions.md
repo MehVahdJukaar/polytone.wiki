@@ -122,6 +122,7 @@ Available on all expressions.
 | seasonNumber()         | double      | Current season number. 0-1 |
 | skyType() | int | Sky type of current dimension. 1 for overworld, 2 for end, 0 for none|
 | dimensionType() | String | Name of current dimension |
+| seaLevel() | double | Sea level (Y coordinate) of the current dimension |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
 | lastInteractedEntity() | Entity Context / null | The last entity the player right-clicked (e.g. the villager whose trade screen is open). Null if none or it despawned, so guard with `hasInteracted()` |
