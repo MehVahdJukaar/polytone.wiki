@@ -109,9 +109,10 @@ adding a single texture called `[json_name].png` will also work.
 
 > [!NOTE]
 > If you DON'T add a json at all and just add a `.png` texture, like in Block and Fluid Modifiers, a
-> modifier will be implicitly created using the default colormap type. The caveat is that in this
-> case, instead of `biome_sample` like it was used for blocks, the `damage` type will be used for
-> the `bar_colormap` field (same behavior as vanilla durability bar, read about it on the
+> modifier will be implicitly created using the default colormap type. A texture called
+> `[item_name].png` becomes the item tint, using the default `biome_sample` colormap like blocks
+> do. A texture called `[item_name]_bar.png` instead becomes the `bar_color` of item `[item_name]`,
+> using the `damage` colormap type (same behavior as vanilla durability bar, read about it on the
 > [Colormaps](Colormaps) page).
 
 ## Worn Models

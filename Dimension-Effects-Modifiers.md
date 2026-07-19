@@ -90,7 +90,7 @@ If you want, as in other places, you can also _inline_ a colormap definition (re
 
 When inlining, similarly to what was done in block modifiers, you'll have to place a texture file in the same path as the .json file.
 
-Its name will have to be `[json_name]_sky.png` and/or `[json_name]_fog.png` and/or `[json_name]_sunset.png` depending on the colormaps that you added. When just adding one of the three, adding a single texture called `[json_name].png` will also work.
+Its name will have to be `[json_name]_sky.png`, `[json_name]_fog.png`, `[json_name]_sunset.png` and/or `[json_name]_terrain_fog.png` depending on the colormaps that you added. When just adding one of them, adding a single texture called `[json_name].png` will also work.
 
 ### Sunset Colormaps
 
