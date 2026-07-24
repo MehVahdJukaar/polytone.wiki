@@ -131,6 +131,7 @@ Use the following chart for the most common things you might want to do with Pol
 | A Block Render Type to Translucent | [Block Properties Modifiers](Block-Properties-Modifiers) | Add a modifier with `"render_type": "translucent"`. |
 | Make seasonal textures | [Variant Textures](Variant-Textures) | Add an animated texture that uses an expression with the season variable. |
 | Turn off parts of my pack with a config button | [Polytone Configs](Polytone-Configs) | Add a config entries JSON file and use it in your `pack.mcmeta`. |
+| Credit myself and add donation links | [Pack Info](Pack-Info) | Add a `polytone` section with a `title` and `content` component to your `pack.mcmeta`. |
 | Brighten a dark dimension | [Dimension Effects Modifiers](Dimension-Effects-Modifiers) | Set `ambient_light` on the dimension. |
 | Emit particles from a block | [Block Properties Modifiers](Block-Properties-Modifiers) | Add a particle emitter in the block modifier. |
 | Emit particles from an entity | [Entity Modifiers](Entity-Modifiers) | 1.21.11+. Attach an emitter to a model bone. |
