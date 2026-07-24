@@ -187,7 +187,7 @@ The uniforms are bound whenever a pipeline using that shader (matched by either 
 Polytone can render a **directional (sun/moon) shadow depth map** from the light's point of view and hand it to your post chain, so a resolve pass can darken pixels that the sun can't see. This is opt-in and only rendered while a post chain that asks for it is active.
 
 > [!NOTE]
-> This feature is 1.21.1 only for now.
+> This feature is new and might not be in version you are playing.
 
 To request it, add `"use_shadow_map": true` to your Polytone post chain file (the same file where you set `post_chain` / `activation_condition`). While that chain is active Polytone renders the shadow map once per frame and binds these extras to the chain's passes:
 
