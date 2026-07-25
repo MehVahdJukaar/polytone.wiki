@@ -168,6 +168,7 @@ This object is a set of _Block Expressions_ (refer to the [Scripting Expressions
 |`roll`|Particle z axis rotation| "0" |
 |`friction`|Particle friction or drag| "0.98" |
 |`custom`| A variable that you can fill with whatever you want| 0|
+|`customs`| An object of _named_ variables, when one is not enough. See [Named variables](#named-variables) | empty |
 
 > [!NOTE]
 > Things like `x`, `y`, `z`, `dx`, `dy`, `dz` will be determined by the _Particle Emitter_ logic.
@@ -207,6 +208,43 @@ All parameters are of type _Particle Expression_. See the [Scripting Expressions
 |`roll`|Particle z axis rotation|
 |`remove_condition`|Kills this particle when this expression is not 0|
 |`custom`| A variable that you can fill with whatever you want| 0|
+|`customs`| An object of _named_ variables. See [Named variables](#named-variables)|
+
+### Named variables
+
+`custom` is a single number the particle carries around. When one is not enough, declare as many as
+you like under `customs`, giving each a name:
+
+```json
+{
+  "initializer": {
+    "customs": {
+      "phase": "random.rand()*2*pi",
+      "wobble": "0.2+random.rand()*0.3"
+    }
+  },
+  "ticker": {
+    "dx": "math.sin(o.age()*0.1 + o.custom('phase')) * o.custom('wobble')",
+    "customs": {
+      "wobble": "o.custom('wobble') * 0.99"
+    }
+  }
+}
+```
+
+A variable declared as `phase` is read back with `o.custom("phase")`, and written with
+`o.custom("phase", value)` if you prefer setting it inline over declaring it under `customs`. Names
+are case insensitive, so `Phase` and `phase` are the same variable, and ones that were never
+assigned read as `0`.
+
+> [!NOTE]
+> Named variables are only available in the scripting syntax, not in the older uppercase-variable
+> one, which has no way to declare new names. `CUSTOM` there still refers to the single unnamed
+> variable.
+
+`customs` works in the initializer (set once at spawn), in the ticker (reassigned every tick) and on
+particle emitters (seeding the value of the particle being spawned). The plain `custom` field keeps
+working exactly as before and is unrelated to any named variable.
 
 In this example we'll make a particle that accelerates on the x axis and loses red color as time goes on while also rotating on z axis.
 
@@ -266,6 +304,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`roll`|Particle roll|Particle Expression. Only works on custom particles|
 |`size`|Particle size|Particle Expression. Only works on custom particles|
 |`custom`|Particle custom|Particle Expression. Only works on custom particles|
+|`customs`|Named variables to seed on the spawned particle. See [Named variables](#named-variables)|Object of Particle Expressions. Only works on custom particles|
 |`state_predicate`| Additional _Rule Test_ object to filter the blockstate where the particle is. Can be expensive if overused. Check out the official Minecraft wiki. | Rule Test|
 |`biomes`|List of biome ids or biome tags, or just a biome tag (Holder set) where these can spawn|String list|
 

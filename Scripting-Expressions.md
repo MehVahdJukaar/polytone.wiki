@@ -242,6 +242,7 @@ Here is its complete API.
 | life()                | int        | Total particle lifetime |
 | color() | int | rgb color|
 | custom() | double | Particle Custom variable. You just have 1 of these |
+| custom(name: String) | double | A _named_ custom variable, declared under the particle's `customs`, or set with `custom(name, value)`. Case insensitive, unset ones read 0 |
 
 > [!TIP]
 > **Advanced:** Particle context also allows you to SET values directly. This is useful as it lets
