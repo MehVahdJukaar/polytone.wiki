@@ -182,34 +182,35 @@ This type is used for Entity Context, called `object`or `o`, just available in E
 Here is its complete API.
 The functions from Positional Context are also included in this but wont be reported below.
 
-| Function | Return Type | Description / Notes |
-|------------------------|------------|-------------------|
-| xd()                   | double     | Player X velocity |
-| yd()                   | double     | Player Y velocity |
-| zd()                   | double     | Player Z velocity |
-| inWater()              | boolean    | True if player is in water |
-| swimming()             | boolean    | True if player is swimming |
-| flying()               | boolean    | True if player is fall flying |
-| crouching()            | boolean    | True if player is crouching |
-| sleeping()             | boolean    | True if player is sleeping |
-| onGround()             | boolean    | True if player is on the ground |
-| health()               | double     | Current player health |
-| maxHealth()            | double     | Maximum player health |
-| hurtTime()             | double     | Time since last damage |
-| age()                  | int        | Player tick count (age) |
-| speed()                | double     | Player movement speed |
-| speedSq()                | double     | Player movement speed squared. Faster than calling speed |
-| walkAnimation()        | double     | Walk animation position |
-| walkAnimationSpeed()   | double     | Walk animation speed |
-| mainHandItem()         | String     | Registered name of main hand item |
-| offHandItem()          | String     | Registered name of offhand item |
-| armor(slot: String)    | String     | Registered name of armor in the given slot (feet, legs, chest, head) |
-| height() | double | Bounding box height |
-| width() | double| Bounding box width |
-| eyeHeight() | double | eye height |
-| owner() | Entity Context / null | Another entity context of the entity that owns this entity, used for pets and projectiles. Can be null so you must check for that |
-| entityType() | String | Registered id of the entity type (e.g. `minecraft:villager`) |
-| profession() | String | Villager profession id (e.g. `minecraft:cleric`), or `""` if the entity is not a villager |
+| Function             | Return Type | Description / Notes                                                                                                               |
+|----------------------|------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| xd()                 | double     | Player X velocity                                                                                                                 |
+| yd()                 | double     | Player Y velocity                                                                                                                 |
+| zd()                 | double     | Player Z velocity                                                                                                                 |
+| inWater()            | boolean    | True if player is in water                                                                                                        |
+| onFire()             | boolean    | True if player is on fire                                                                                                         |
+| swimming()           | boolean    | True if player is swimming                                                                                                        |
+| flying()             | boolean    | True if player is fall flying                                                                                                     |
+| crouching()          | boolean    | True if player is crouching                                                                                                       |
+| sleeping()           | boolean    | True if player is sleeping                                                                                                        |
+| onGround()           | boolean    | True if player is on the ground                                                                                                   |
+| health()             | double     | Current player health                                                                                                             |
+| maxHealth()          | double     | Maximum player health                                                                                                             |
+| hurtTime()           | double     | Time since last damage                                                                                                            |
+| age()                | int        | Player tick count (age)                                                                                                           |
+| speed()              | double     | Player movement speed                                                                                                             |
+| speedSq()            | double     | Player movement speed squared. Faster than calling speed                                                                          |
+| walkAnimation()      | double     | Walk animation position                                                                                                           |
+| walkAnimationSpeed() | double     | Walk animation speed                                                                                                              |
+| mainHandItem()       | String     | Registered name of main hand item                                                                                                 |
+| offHandItem()        | String     | Registered name of offhand item                                                                                                   |
+| armor(slot: String)  | String     | Registered name of armor in the given slot (feet, legs, chest, head)                                                              |
+| height()             | double | Bounding box height                                                                                                               |
+| width()              | double| Bounding box width                                                                                                                |
+| eyeHeight()          | double | eye height                                                                                                                        |
+| owner()              | Entity Context / null | Another entity context of the entity that owns this entity, used for pets and projectiles. Can be null so you must check for that |
+| entityType()         | String | Registered id of the entity type (e.g. `minecraft:villager`)                                                                      |
+| profession()         | String | Villager profession id (e.g. `minecraft:cleric`), or `""` if the entity is not a villager                                         |
 
 ### Player Context
 Called `player` or shorthand `p`; available in every expression type.
