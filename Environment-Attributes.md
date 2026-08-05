@@ -361,6 +361,27 @@ Expressions can also do anything the `modifier` operations do, but inline. To re
 > [!NOTE]
 > WIP: `THIS` is not implemented yet.
 
+### Blending
+
+Attributes set to a plain value blend across biome borders on their own: the game samples the biomes around you and mixes their values, so a color changes gradually over roughly 16 blocks instead of snapping the moment you step across.
+
+Colormaps and Expressions get the same treatment. When one is used as a value, it is evaluated for each of the neighboring biomes and the results are mixed with the same weights the game uses, so a colormap driven by temperature, downfall or biome id fades exactly like a plain value would. Inside a biome there is nothing to mix and it costs nothing extra.
+
+If you want a hard edge instead, use the object form and set `blend` to `false`. The value is then computed only for the biome you are standing in, and changes the instant you cross the border:
+
+```json
+{
+  "minecraft:visual/fog_color": {
+    "argument": "my_pack:fog_colormap",
+    "modifier": "override",
+    "blend": false
+  }
+}
+```
+
+> [!NOTE]
+> Colormaps sampled by things that are not the biome (day time, weather, position) already change smoothly on their own, so `blend` makes no difference to them.
+
 ### In Biome Modifiers
 
 This is the **simpler** of the two: just a map of attribute id to value, exactly like the vanilla examples above. Here is a minimal one:
