@@ -174,7 +174,7 @@ When the object is a **Block Context** (Colormap Expressions and Block Modifiers
 | down()                        | Block object | Block one step down (−Y) |
 
 > [!NOTE]
-> Neighbor queries are capped at **8 blocks per axis from the source block**. The cap is measured from where the expression started, not per hop, so chaining more steps (e.g. `north.north.north...`) can never reach past that box — offsets beyond it are clamped back to the boundary. This keeps expressions from scanning arbitrarily far into the world every frame.
+> Neighbor queries are capped at **8 blocks per axis from the source block**. The cap is measured from where the expression started, not per hop, so chaining more steps (e.g. `north.north.north...`) can never reach past that box; offsets beyond it are clamped back to the boundary. This keeps expressions from scanning arbitrarily far into the world every frame.
 
 ### Entity Context
 

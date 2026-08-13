@@ -80,7 +80,7 @@ Once you have your _Custom Particle Type_ json file you can add many attributes 
 |`offset`| Particle render offset |`"offset": [0, 0, 0]`|
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`,`none`, `look_up`,`look_west`, `movement_aligned`, `look_at_player`, `look_at_player_y` or custom (explained below)|`look_at_xyz`|
 |`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
-|`colormap`| Defines the colormap set to a particle, must be a Polytone colormap, not OptiFine. Overrides color info defined above. Can also take a `{colormap, cache}` object to control how often it refreshes — see [Colormap caching](#colormap-caching) below.| null |
+|`colormap`| Defines the colormap set to a particle, must be a Polytone colormap, not OptiFine. Overrides color info defined above. Can also take a `{colormap, cache}` object to control how often it refreshes, see [Colormap caching](#colormap-caching) below.| null |
 |`random_sprite`| When true the particle will pick a random sprite from its sprite set instead of cycling through them as it ages |
 |`has_physics`|Boolean value. Wether particle has physics or not. **If true particle will despawn when not moving**| `true` |
 |`limit`| Integer value. Particle group limit, how many particles the game can spawn at most. In vanilla, just spore blossom has this, set to 1000 | none |
@@ -116,7 +116,7 @@ The `colormap` field takes anything the plain `colormap` entry accepts (a refere
 
 | `cache` value | Behavior |
 |--|--|
-| `none` | No caching — re-sample every tick. **Default** (also what a bare `colormap` uses). Needed for colormaps driven by time, weather, light or the player. Most expensive. |
+| `none` | No caching, re-sample every tick. **Default** (also what a bare `colormap` uses). Needed for colormaps driven by time, weather, light or the player. Most expensive. |
 | `per_position` | Re-sample only when the particle moves into a new block (or that block / its light changes). Good for position-, biome- or state-based colormaps. |
 | `on_spawn` | Sample once at spawn and freeze for the particle's whole life. Cheapest; use when the color never needs to change. |
 
