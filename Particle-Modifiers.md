@@ -88,6 +88,16 @@ want to target.
 }
 ```
 
+Both fields also accept a list, matching any of the given blocks or items:
+
+```json
+{
+   "filter": {
+      "block": ["minecraft:red_sand", "minecraft:sand"]
+   }
+}
+```
+
 Filtering is thus useful if you want to modify certain particle types such as dust or item break
 particles but don't want to change the colors and attributes of these for ALL blocks and items that
 these are spawned for.
