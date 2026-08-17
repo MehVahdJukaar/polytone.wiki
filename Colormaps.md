@@ -103,6 +103,7 @@ Each JSON needs to have the following attributes:
 | `biome_blend` | true* | Boolean. If colors should blend in between biomes. Active by default for all maps that use the TEMPERATURE or DOWNFALL values in their samplers |
 | `biome_id_mapper` | Hardcoded biome mapper | Assigns each biome name a unique number to be used in the `BIOME` variable or `biome_id` sampler type|
 | `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
+| `use_player_position` | true | Boolean. Items only. Position or biome based colormaps sample where the player stands, so icons change as you travel. Set to `false` to use `default_color` instead, like vanilla. |
 | `color_modifier` | null | A set of 3 math expressions that will be applied to the colors components. The field is an object with a "red", "green" and "blue" expressions, these work the same as the samplers above with the addition of the parameters RED, GREEN, BLUE, which are the original colormap sampled colors. Use this to modify the output color of a colormap further. Advanced users only|
 
 For more info about Math Expressions, visit the [Math Expressions](Math-Expressions) page.

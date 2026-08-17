@@ -115,6 +115,32 @@ adding a single texture called `[json_name].png` will also work.
 > using the `damage` colormap type (same behavior as vanilla durability bar, read about it on the
 > [Colormaps](Colormaps) page).
 
+### Block items are not tinted by Block Modifiers
+
+A _Block Modifier_ colormap only colors the block in the world, not its item form. Vanilla registers
+an item tint for a short list of blocks only (grass block, short grass, fern, vine, the leaves, lily
+pad), so anything else with a grayscale tintable texture shows up gray in the inventory. Add an
+_Item Modifier_ with the same colormap and tint indexes to fix it.
+
+### Item tints and the player position
+
+Items have no world position, so a colormap reading position or biome (`TEMPERATURE`, `DOWNFALL`,
+`POS_X`...) samples where the player stands and the icon changes color as you travel. Two ways to
+get a fixed color:
+
+- Set `use_player_position` to `false` on the colormap, so it returns its `default_color`.
+- Give the item its own colormap with constant samplers, or just a flat color:
+
+```json
+{
+  "targets": ["minecraft:dirt", "minecraft:grass_block"],
+  "colormap": {
+    "0": "#A47469",
+    "1": "#7CBD6B"
+  }
+}
+```
+
 ## Worn Models
 
 The `worn_model` field lets an item render an arbitrary entity model when it is worn as armor
