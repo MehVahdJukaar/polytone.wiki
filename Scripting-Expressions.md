@@ -161,7 +161,7 @@ The section itself contains a lot of functions that query the world for attribut
 
 #### Neighbor Navigation
 
-When the object is a **Block Context** (Colormap Expressions and Block Modifiers), you can hop to a neighboring block position and query it with the exact same functions listed above. Each accessor returns a new block object, so they chain: `north.up.block`, `down.hasFluid`, `relative(1, 0, -1).skyLight`.
+When the object is a **Block Context or Player Context** (Colormap Expressions and Block Modifiers), you can hop to a neighboring block position and query it with the exact same functions listed above. Each accessor returns a new block object, so they chain: `north.up.block`, `down.hasFluid`, `relative(1, 0, -1).skyLight`.
 
 | Method                        | Return Type | Description / Notes |
 |-------------------------------|-------------|---------------------|
