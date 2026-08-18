@@ -79,11 +79,25 @@ Things a GPU particle does not do, on purpose: physics and collision, a ticker, 
 
 The default shader covers the knobs above. If you want your own motion (curls, orbits, noise), a different look, or per-particle colour logic, point `shader` at your own core shader: `"shader": "my_pack:my_dust"` loads `assets/my_pack/shaders/core/my_dust.json` (plus its `.vsh` and `.fsh`), exactly like a vanilla core shader.
 
-Start from Polytone's own files at `assets/polytone/shaders/core/gpu_particle.*` and change what you need. What you need to know:
+Start from Polytone's own files at `assets/polytone/shaders/core/gpu_particle.*` and change what you need. The record layout differs between game versions, since 1.21.11 replaced the old core shader system.
+
+### 1.21.1
 
 - The vertex format is `Position` only and its content is garbage. Derive everything from `gl_VertexID`: `gl_VertexID >> 2` is the particle slot, `gl_VertexID & 3` the quad corner.
 - Records live in `uniform samplerBuffer ParticleData;` (declare it in the `.vsh`, do NOT list it under `samplers` in the json; Polytone binds it itself). Slot `i` is texels `i*4 .. i*4+3`: `[x y z vx] [vy vz spawnTick lifetime] [seed lightAlpha rgb size] [roll custom 0 0]`, where `lightAlpha = blockUv + skyUv*256 + alpha8*65536` and `rgb = r8 + g8*256 + b8*65536` (unpack with floor/mod, see the default shader). A slot with `lifetime <= 0` is empty; the shader must collapse dead and empty slots itself (put all four vertices somewhere off screen).
-- Positions are relative to `Origin` (a uniform, itself camera-relative), so `pos + Origin` is camera-relative. Times are ticks relative to the same base as `Time`. Age is `Time - spawnTick`.
 - Polytone sets these uniforms every frame if your json declares them: `Origin`, `Time`, `Gravity`, `Drag` (`-ln(friction)`), `SizeEnd` (-1 = none), `UseColorEnd`, `ColorEnd`, `Fade`, `Sway`, `Spin`, `Aspect`, `Billboard` (0 camera, 1 around Y, 2 flat, 3 along velocity), `Frames`, `RandomSprite`, `AlphaCutoff`. Copy their declarations from the default json; types must match. Anything you do not declare is skipped, anything in `uniforms` is set as a `float` of that name.
+- A `shader` id points at `assets/[namespace]/shaders/core/[name].json` plus its `.vsh` and `.fsh`, exactly like a vanilla core shader.
+
+### 1.21.11 and up
+
+There is no shader json any more: a `shader` id points at `assets/[namespace]/shaders/core/[name].vsh` and `.fsh` and Polytone builds the pipeline itself.
+
+- The record is the vertex format, repeated over the four corners of the quad: `in vec3 Position` (spawn position, relative to `Origin`), `in vec3 Velocity`, `in vec2 SpawnLife` (spawn tick, lifetime), `in vec4 Params` (size, roll, custom, seed), `in vec4 Color`, `in ivec2 UV2`. `gl_VertexID & 3` is the corner. A vertex with `SpawnLife.y <= 0` is an empty slot; the shader must collapse dead and empty slots itself.
+- The per-type knobs are one std140 block. Import it instead of writing it out: `#moj_import <polytone:gpu_particle.glsl>` gives you `Origin`, `Time`, `Gravity`, `Drag`, `Sway`, `Spin`, `SizeEnd`, `Aspect`, `AlphaCutoff`, `Frames`, `Fade`, `Billboard`, `RandomSprite`, `UseColorEnd`, `ColorEnd`, same meanings as above.
+- Everything in `uniforms` becomes its own single-float UBO block, like post shader uniforms: `layout(std140) uniform MyName { float value; };`.
+- The usual vanilla includes work: `<minecraft:fog.glsl>`, `<minecraft:dynamictransforms.glsl>` (`ModelViewMat`, `ColorModulator`), `<minecraft:projection.glsl>` (`ProjMat`).
+
+### Both
+
 - `Sampler0` is your texture, `Sampler2` the lightmap. Fog uniforms are the standard ones, use `fog.glsl` as usual.
 - Shader packs (Iris) do not shade these; they draw after the world with vanilla-style lighting.
