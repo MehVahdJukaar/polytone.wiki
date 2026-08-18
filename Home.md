@@ -136,6 +136,7 @@ Use the following chart for the most common things you might want to do with Pol
 | Emit particles from a block | [Block Properties Modifiers](Block-Properties-Modifiers) | Add a particle emitter in the block modifier. |
 | Emit particles from an entity | [Entity Modifiers](Entity-Modifiers) | 1.21.11+. Attach an emitter to a model bone. |
 | Create a brand-new particle | [Custom Particle Types](Custom-Particle-Types) | Define a particle list JSON plus a `custom_particles` JSON. |
+| Tens of thousands of weather or ambience particles without lag | [GPU Particles](GPU-Particles) | Spawn like normal particles, simulated and drawn entirely on the GPU. Custom shader hook. |
 | Change an item's rarity or name color | [Item Modifiers](Item-Modifiers) | Set `rarity` (and tooltips) in an item modifier. |
 | Put a cosmetic (worn) model on an item | [Item Modifiers](Item-Modifiers) | Use the `worn_model` field. |
 | A different model in the GUI vs. in hand | [Models Improvements](Models-Improvements) | Use a separate-transforms model. |
