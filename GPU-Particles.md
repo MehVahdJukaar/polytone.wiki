@@ -9,10 +9,11 @@ Not good for: particles that must collide, stop, react to blocks, emit sounds or
 
 ## Setup
 
-Add a file under `assets/[namespace]/polytone/gpu_particles/[name].json`. The file's id (`namespace:name`) becomes a real particle type id you can spawn from anywhere. The format mirrors [Custom Particle Types](Custom-Particle-Types) where the concept exists (`render_type`, `rotation_mode`, `light_level`, `limit`, `initializer`, `random_sprite`), minus everything that would need per-tick CPU work.
+A GPU particle is a [Custom Particle Type](Custom-Particle-Types) with `"type": "gpu"`: same folder (`assets/[namespace]/polytone/custom_particles/[name].json`), same id you spawn from anywhere, same overriding of vanilla ids. The format mirrors [Custom Particle Types](Custom-Particle-Types) where the concept exists (`render_type`, `rotation_mode`, `light_level`, `limit`, `initializer`, `random_sprite`), minus everything that would need per-tick CPU work.
 
 ```json
 {
+  "type": "gpu",
   "texture": "minecraft:textures/particle/generic_7.png",
   "render_type": "translucent",
   "initializer": {
@@ -42,6 +43,7 @@ or from a block, particle or entity emitter with the usual `x`/`y`/`z`/`dx`/`dy`
 
 | Field | Description | Default |
 |---|---|---|
+| `type` | Must be `gpu`. | required |
 | `texture` | Full texture path (`namespace:textures/...png`). A vertical strip of `frames` frames if animated. | required |
 | `limit` | Ring buffer capacity. When more particles are alive than this, the oldest are overwritten. | `16384` |
 | `render_type` | Same values as custom particles: `opaque`, `cutout`, `translucent`, `additive_translucent`, `invisible`... Anything but the two translucent ones renders as alpha cutout with depth write. | `opaque` |
@@ -58,6 +60,8 @@ or from a block, particle or entity emitter with the usual `x`/`y`/`z`/`dx`/`dy`
 | `aspect` | Height divided by width, for streaks. | `1` |
 | `frames` | Frames in the texture strip. Played over the lifetime, or one picked at random with `random_sprite`. | `1` |
 | `random_sprite` | Pick one random frame instead of animating, like custom particles. | `false` |
+| `area` | `{"size": [x, y, z], "count": n}`: one spawn becomes `n` quads spread at random over a `size` box around the spawn point. Same lifetime, velocity and colour, own sway phase and roll. This is how you get a downpour out of a few hundred spawns per tick instead of tens of thousands: it costs nothing extra on the CPU. Max 1024. | none |
+| `kill_below_heightmap` | Hide quads that are under the world surface (motion-blocking heightmap of a 128x128 area around the camera, refreshed every half second): rain dies at the ground and never shows in caves, snow spawned under a tree roof is not drawn. | `false` |
 | `uniforms` | Map of extra float uniforms for a custom shader, each a [Scripting Expression](Scripting-Expressions), re-evaluated every frame. | none |
 | `shader` | Id of a custom core shader, see below. | `polytone:gpu_particle` |
 
@@ -73,7 +77,7 @@ Same idea and names as the custom particle initializer: _Block Expressions_ (MVE
 | `roll` | Starting roll in radians. | `0` |
 | `custom` | A free number stored on the particle, for custom shaders. | `0` |
 
-Things a GPU particle does not do, on purpose: physics and collision, a ticker, colormaps, sound and particle emission, `kill_*` rules. If you need one of them, it is a Custom Particle.
+Things a GPU particle does not do, on purpose: physics and collision (`kill_below_heightmap` is the one concession), a ticker, colormaps, sound and particle emission, `kill_*` rules. If you need one of them, it is a Custom Particle.
 
 ## Custom shader
 

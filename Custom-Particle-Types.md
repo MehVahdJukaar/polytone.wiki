@@ -73,8 +73,11 @@ The following sections explain what you can add to this file to tweak how the pa
 
 Once you have your _Custom Particle Type_ json file you can add many attributes to create the behavior of the particle. Additionally, you can copy the behavior of an existing vanilla particle. Here is the custom one.
 
+There are three kinds of custom particle, picked by the `type` field: `custom` (this page), `semi_custom` (copies a vanilla particle, see below) and `gpu` (see [GPU Particles](GPU-Particles)). `type` is optional for the first two: without it, a file with `copy_from` is semi custom and anything else is custom.
+
 |Parameter | Description | Default value |
 |--|--|--|
+|`type`| `custom`, `semi_custom` or `gpu` | `custom`, or `semi_custom` when `copy_from` is present |
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `invisible` or `additive_translucent` | `opaque`|
 |`model`| Allows specifying a 3d model for the particle | null |
 |`offset`| Particle render offset |`"offset": [0, 0, 0]`|
