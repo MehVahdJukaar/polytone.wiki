@@ -87,9 +87,9 @@ Start from Polytone's own files at `assets/polytone/shaders/core/gpu_particle.*`
 
 ### 1.21.1
 
-- The vertex format is `Position` only and its content is garbage. Derive everything from `gl_VertexID`: `gl_VertexID >> 2` is the particle slot, `gl_VertexID & 3` the quad corner.
+- The vertex format is `Position` only and its content is garbage. Derive everything from `gl_VertexID`: `gl_VertexID >> 2` is the quad, `gl_VertexID & 3` the corner. With `area`, one record is `AreaCount` quads in a row, so the record slot is `(gl_VertexID >> 2) / AreaCount` and the quad within the spawn is the remainder.
 - Records live in `uniform samplerBuffer ParticleData;` (declare it in the `.vsh`, do NOT list it under `samplers` in the json; Polytone binds it itself). Slot `i` is texels `i*4 .. i*4+3`: `[x y z vx] [vy vz spawnTick lifetime] [seed lightAlpha rgb size] [roll custom 0 0]`, where `lightAlpha = blockUv + skyUv*256 + alpha8*65536` and `rgb = r8 + g8*256 + b8*65536` (unpack with floor/mod, see the default shader). A slot with `lifetime <= 0` is empty; the shader must collapse dead and empty slots itself (put all four vertices somewhere off screen).
-- Polytone sets these uniforms every frame if your json declares them: `Origin`, `Time`, `Gravity`, `Drag` (`-ln(friction)`), `SizeEnd` (-1 = none), `UseColorEnd`, `ColorEnd`, `Fade`, `Sway`, `Spin`, `Aspect`, `Billboard` (0 camera, 1 around Y, 2 flat, 3 along velocity), `Frames`, `RandomSprite`, `AlphaCutoff`. Copy their declarations from the default json; types must match. Anything you do not declare is skipped, anything in `uniforms` is set as a `float` of that name.
+- Polytone sets these uniforms every frame if your json declares them: `Origin`, `Time`, `Gravity`, `Drag` (`-ln(friction)`), `SizeEnd` (-1 = none), `UseColorEnd`, `ColorEnd`, `Fade`, `Sway`, `Spin`, `Aspect`, `Billboard` (0 camera, 1 around Y, 2 flat, 3 along velocity), `Frames`, `RandomSprite`, `AlphaCutoff`, `AreaCount`, `AreaSize`, `KillBelowHeightmap`, `HeightmapInfo` (xy: heightmap origin xz relative to the camera, z: size in blocks, w: world minY), `CameraY`. Copy their declarations from the default json; types must match. Anything you do not declare is skipped, anything in `uniforms` is set as a `float` of that name.
 - A `shader` id points at `assets/[namespace]/shaders/core/[name].json` plus its `.vsh` and `.fsh`, exactly like a vanilla core shader.
 
 ### 1.21.11 and up
@@ -103,5 +103,5 @@ There is no shader json any more: a `shader` id points at `assets/[namespace]/sh
 
 ### Both
 
-- `Sampler0` is your texture, `Sampler2` the lightmap. Fog uniforms are the standard ones, use `fog.glsl` as usual.
+- `Sampler0` is your texture, `Sampler1` the heightmap (r = low byte, g = high byte of the surface height above minY), `Sampler2` the lightmap. Fog uniforms are the standard ones, use `fog.glsl` as usual.
 - Shader packs (Iris) do not shade these; they draw after the world with vanilla-style lighting.
