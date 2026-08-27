@@ -74,10 +74,11 @@ Same idea and names as the custom particle initializer: _Block Expressions_ (MVE
 | `size` | Half-width in blocks. | `0.1` |
 | `lifetime` | Ticks. | `40` |
 | `red` `green` `blue` `alpha` | Colour channels, 0-1. | `1` |
+| `colormap` | A [Colormap](Colormaps) sampled where the particle spawns and multiplied into `red`/`green`/`blue`. Same field as custom particles, except a GPU particle never ticks, so the colour is frozen at spawn like their `on_spawn` cache mode. | none |
 | `roll` | Starting roll in radians. | `0` |
 | `custom` | A free number stored on the particle, for custom shaders. | `0` |
 
-Things a GPU particle does not do, on purpose: physics and collision (`kill_below_heightmap` is the one concession), a ticker, colormaps, sound and particle emission, `kill_*` rules. If you need one of them, it is a Custom Particle.
+Things a GPU particle does not do, on purpose: physics and collision (`kill_below_heightmap` is the one concession), a ticker, colormaps that follow the particle (`colormap` is sampled once at spawn), sound and particle emission, `kill_*` rules. If you need one of them, it is a Custom Particle.
 
 ## Custom shader
 
