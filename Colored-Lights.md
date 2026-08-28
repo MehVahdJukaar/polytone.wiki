@@ -1,0 +1,100 @@
+# Colored Lights
+
+This is an experimanle feature lets you make things cast actual colored light into the world, on blocks, entities or particles.
+
+> [!IMPORTANT]
+> This feature is 1.21.1 only and needs the [Veil](https://modrinth.com/mod/veil) mod installed. Veil does the rendering, Polytone tells it what glows.
+> Without Veil these files are ignored, so your pack still works for everybody else.
+
+## Getting Started
+
+There are two ways to add colored lights: 
+
+First way is adding a file in `assets/[your namespace]/polytone/colored_lights/[name].json`.
+Second way is by using the `colored_light' field in Block, Particles, Item or Entity modifiers.
+
+```json
+{
+  "targets": ["minecraft:glowstone", "minecraft:sea_lantern"],
+  "colored_light": "#FFD79B"
+}
+```
+
+## Fields
+
+| Field | Description |
+|---|---|
+| `colored_light` | The light. Either a color on its own, or an object with `color`, `radius` and `brightness`. Required. |
+| `target_type` | What you are lighting: `block`, `entity`, `item` or `particle`. Defaults to `block`. |
+| `targets` | What to light: an id, list, tag or regex. See [Shared Concepts](Shared-Concepts). Required. |
+| `state_predicate` | Blocks only. A _Rule Test_ that picks which blockstates glow. |
+
+The long form of `colored_light` looks like this:
+
+```json
+{
+  "colored_light": {
+    "color": "#4FD8D8",
+    "radius": 12,
+    "brightness": 0.8
+  }
+}
+```
+
+`radius` is in blocks and defaults to the block's own light level (8 for everything else). `brightness` multiplies the color and defaults to 1.
+
+## Target Types
+
+`item` lights up the item, both when it's lying on the ground and when someone is holding it. A held item simply lights up whoever holds it, from the middle of their hitbox. `entity` lights up the mob itself:
+
+```json
+{
+  "target_type": "item",
+  "targets": ["minecraft:torch", "minecraft:lantern"],
+  "colored_light": "#FFB55C"
+}
+```
+
+## Shortcut: Modifiers
+
+If you already have a modifier for the thing you want to light up, just add `colored_light` there instead of making a second file. It's the same field and it ends up in the same place:
+
+```json
+// block_modifiers/sea_lantern.json
+{
+  "sound_type": "glass",
+  "colored_light": { "color": "#8FE8DC", "radius": 14 }
+}
+```
+
+This works on [Block](Block-Properties-Modifiers), [Item](Item-Modifiers), [Entity](Entity-Modifiers) and [Particle](Particle-Modifiers) Modifiers. Item modifiers light the dropped item, exactly like `target_type: item`.
+
+## Expressions
+
+Every value takes an [expression](Scripting-Expressions), so you can pick which states glow without a `state_predicate`, and you can animate the light. A brightness of 0 means no light:
+
+```json
+{
+  "targets": ["minecraft:redstone_torch", "minecraft:redstone_wall_torch"],
+  "colored_light": {
+    "color": "#FF2200",
+    "brightness": "object.blockStateValue('lit') ? 1 : 0"
+  }
+}
+```
+
+Or make it flicker:
+
+```json
+{
+  "colored_light": {
+    "color": "#FF8A3C",
+    "brightness": "0.85 + 0.15 * sin(g.time() * 0.2)"
+  }
+}
+```
+
+Plain numbers and colors stay constant, so they cost nothing.
+
+> [!NOTE]
+> Lights only cost performance while they're on screen. Polytone caps at 512 block lights and 256 entity lights, nearest first, so don't put a light on something as common as stone.

@@ -142,6 +142,7 @@ Use the following chart for the most common things you might want to do with Pol
 | A different model in the GUI vs. in hand | [Models Improvements](Models-Improvements) | Use a separate-transforms model. |
 | A model that changes by biome or position | [Models Improvements](Models-Improvements) | 1.21.1+. Use an expression-driven block model. |
 | A custom post-processing shader | [Shaders](Shaders) | Add a post chain in `polytone/post_chains`. |
+| Make a block, entity or dropped item cast colored light | [Colored Lights](Colored-Lights) | 1.21.1 + the Veil mod. Add a `colored_lights` JSON with a `colored_light` color. |
 | Fine sky, sun, cloud or star control | [Environment Attributes](Environment-Attributes), [Dimension Effects Modifiers](Dimension-Effects-Modifiers) | 1.21.11+. Set them through `attributes_modifiers`. |
 | Move or hide a HUD element | [Screen Sprite Modifiers](Screen-Sprite-Modifiers), [Gui Modifiers](Gui-Modifiers) | Target the sprite and adjust its position or size. |
 

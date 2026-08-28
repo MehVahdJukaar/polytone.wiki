@@ -78,37 +78,37 @@ Example for `age`, some of the valid syntaxes are.
 ### Contexts Availability
 
 Block Modifiers & Colormap Expressions:
-- `object`: Positional Context
-- `player`: Player Context
-- `camera`: Camera Context
-- `global`: Global Context
-- `random`: Random Context
+- `object` / `o`: Positional Context
+- `player` / `p`: Player Context
+- `camera` / `c`: Camera Context
+- `global` / `g`: Global Context
+- `random` / `r`: Random Context
 
 Particle Modifiers Expressions:
-- `object`: Particle Context
-- `player`: Player Context
-- `camera`: Camera Context
-- `global`: Global Context
-- `random`: Random Context
+- `object` / `o`: Particle Context
+- `player` / `p`: Player Context
+- `camera` / `c`: Camera Context
+- `global` / `g`: Global Context
+- `random` / `r`: Random Context
 
 Variant Animated Textures & Global Expressions Expressions:
-- `player`: Player Context
-- `camera`: Camera Context
-- `global`: Global Context
-- `random`: Random Context
+- `player` / `p`: Player Context
+- `camera` / `c`: Camera Context
+- `global` / `g`: Global Context
+- `random` / `r`: Random Context
 
 Gui Modifier Conditions & Values:
-- `player`: Player Context
-- `camera`: Camera Context
-- `global`: Global Context (tip, use `global.lastInteractedEntity` to reach the entity that opened the menu)
-- `random`: Random Context
+- `player` / `p`: Player Context
+- `camera` / `c`: Camera Context
+- `global` / `g`: Global Context (tip, use `global.lastInteractedEntity` to reach the entity that opened the menu)
+- `random` / `r`: Random Context
 
 Entity Modifiers Expressions:
-- `object`: Entity Context
-- `player`: Entity Context
-- `camera`: Camera Context
-- `global`: Global Context
-- `random`: Random Context
+- `object` / `o`: Entity Context
+- `player` / `p`: Entity Context
+- `camera` / `c`: Camera Context
+- `global` / `g`: Global Context
+- `random` / `r`: Random Context
 
 ### Global Context
 This one can be accessed with `global` or `g`.
