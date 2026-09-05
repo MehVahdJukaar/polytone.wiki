@@ -372,7 +372,9 @@ This is a misc category that contains some colors and other parameters. Here is 
   "environment": {
      "sky_flash": "0xff00ffff",
      "void_darkness_offset": 40,
-     "horizon_height": 70
+     "horizon_height": 70,
+     "water_fog_brightening": 0,
+     "water_fog_brightening_time": 200
   }
 }
 
@@ -380,6 +382,13 @@ This is a misc category that contains some colors and other parameters. Here is 
 These control respectively the sky flash color, the void darkness effect offset from min y and the level horizon height.
 These are global and not per dimension as thats how vanilla game has them setup. Moreover the last 2 don't affect superflat.
 Default values are [204, 204, 255], 32 and 63 respectively.
+
+The last two deal with how vanilla washes out the underwater fog color: the longer you stay submerged, the more
+it scales that color up until its brightest channel is full, so dark or murky water fog never stays dark.
+`water_fog_brightening` scales that effect, 1 being vanilla and 0 keeping the fog exactly the color you gave it.
+`water_fog_brightening_time` is how many ticks it takes to get there, 600 (30 seconds) by default. Going above
+600 also means it never quite reaches full brightness, as the game stops counting there.
+Note that a fluid `fog_colormap` is applied after all of this, so it's never affected by it.
 
 ## Entity Shadows
 
