@@ -363,7 +363,7 @@ What this does is much simpler and closer to vanilla logic. The three colors her
 ## Environment
 
 > [!NOTE]
-> This section is 1.21.11+ only.
+> `sky_flash`, `void_darkness_offset` and `horizon_height` are 1.21.11+ only.
 
 This is a misc category that contains some colors and other parameters. Here is an example:
 
