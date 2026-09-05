@@ -46,6 +46,7 @@ or from a block, particle or entity emitter with the usual `x`/`y`/`z`/`dx`/`dy`
 | `type` | Must be `gpu`. | required |
 | `texture` | Full texture path (`namespace:textures/...png`). A vertical strip of `frames` frames if animated. | required |
 | `limit` | Ring buffer capacity. When more particles are alive than this, the oldest are overwritten. | `16384` |
+| `force_spawn` | Ignore the 32 block player proximity check when spawning, like custom particles. Needed for anything spawned far from the camera. | `false` |
 | `render_type` | Same values as custom particles: `opaque`, `cutout`, `translucent`, `additive_translucent`, `invisible`... Anything but the two translucent ones renders as alpha cutout with depth write. | `opaque` |
 | `rotation_mode` | Same values as custom particles, but only four orientations exist on the GPU: `look_at_xyz` (faces the camera; the default and what everything else falls back to), `look_at_y` (turns around Y only), `look_up` (lies flat), `movement_aligned` (stands along its current velocity, for streaks and rain). | `look_at_xyz` |
 | `light_level` | Minimum block light, 0-15, like custom particles. Light is sampled once where the particle spawns. | `0` |
