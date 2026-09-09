@@ -58,7 +58,7 @@ And here is the full syntax:
 | Field | Type / Default | Description |
 |------|---------------|-------------|
 | `bone` | `string` | Model bone where particles spawn. Nested bones can be referenced with dot notation (`arm.hand.thumb`). |
-| `particle` | `identifier` | Particle type id from the particle registry. |
+| `particle` | `identifier` or object | Particle type id from the particle registry, or an object carrying that particle's own options, as in [Particles With Options](Custom-Particle-Types#particles-with-options). |
 | `target_texture` | `identifier` or Identifier list (optional) | Only apply this particle to model renderers that are using a specific (base) texture. |
 | `target_etf_variant` | `int` or Int list (optional) | ETF variant index to match. |
 | `target_emf_variant` | `int` or Int list (optional) | EMF variant index to match. |

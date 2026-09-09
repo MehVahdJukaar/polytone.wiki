@@ -292,7 +292,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 
 |Parameter | Description | Type|
 |----|-----|----|
-|`particle`|Id of the target Particle Type you want to spawn|String|
+|`particle`|Id of the target Particle Type you want to spawn, or an object carrying that particle's own options. See [Particles With Options](#particles-with-options)|String or Object|
 |`chance`| Chance that this particle will be spawned|Particle Expression|
 |`x`|Particle x position, relative to spawn_location|Particle Expression|
 |`y`|Particle y position, relative to spawn_location|Particle Expression|
@@ -310,6 +310,25 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`customs`|Named variables to seed on the spawned particle. See [Named variables](#named-variables)|Object of Particle Expressions. Only works on custom particles|
 |`state_predicate`| Additional _Rule Test_ object to filter the blockstate where the particle is. Can be expensive if overused. Check out the official Minecraft wiki. | Rule Test|
 |`biomes`|List of biome ids or biome tags, or just a biome tag (Holder set) where these can spawn|String list|
+
+
+### Particles With Options
+
+Some particles need more than an id: `block`, `falling_dust`, `block_marker`, `dust_pillar` and `item` need a
+block, `dust` needs a color and a scale, `sculk_charge` a roll, `shriek` a delay, and so on. Write `particle`
+as an object to give them one, using the same format Minecraft itself uses:
+
+```json
+{
+  "particle": {
+    "type": "minecraft:block",
+    "block_state": "minecraft:diamond_block"
+  }
+}
+```
+
+`block_state` takes a plain block id or a full block state object. Any particle type with its own options works
+here, modded ones included. Refer to the Minecraft Wiki for what fields each one takes.
 
 > [!NOTE]
 > What each particle does with the last three parameters (`dx`, `dy`, `dz`) is up to its own class, and

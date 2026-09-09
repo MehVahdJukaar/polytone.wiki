@@ -320,7 +320,7 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 
 |Parameter | Description | Type|
 |----|-----|----|
-|`particle`|Id of the target Particle Type you want to spawn|String|
+|`particle`|Id of the target Particle Type you want to spawn, or an object carrying that particle's own options. See [Particles With Options](#particles-with-options)|String or Object|
 |`chance`| Chance that this particle will be spawned|Block Expression|
 |`count`| How many particles to spawn | Block Expression |
 |`x`|Particle x position, relative to spawn_location|Block Expression|
@@ -340,6 +340,28 @@ Here is a table explaining in more detail what each of the parameters do. Most p
 |`state_predicate`| Additional _Rule Test_ object to filter the given blockstate. Check out [official MC wiki](https://minecraft.fandom.com/wiki/Custom_world_generation/rule_test) on Rule Tests|always true test|
 |`biomes`|List of biomes ids or biome tags or just biome tag (Holder set) where these can spawn|String list|
 |`spawn_location`| Where, on the block the particle will spawn| Can be `lower_corner`, `center`, `block_faces`. Default is `center`|
+
+
+### Particles With Options
+
+Some particles need more than an id: `block`, `falling_dust`, `block_marker`, `dust_pillar` and `item` need a
+block, `dust` needs a color and a scale, `sculk_charge` a roll, `shriek` a delay, and so on. Write `particle`
+as an object to give them one, using the same format Minecraft itself uses:
+
+```json
+{
+  "particle": {
+    "type": "minecraft:block",
+    "block_state": "minecraft:diamond_block"
+  }
+}
+```
+
+`block_state` takes a plain block id or a full block state object. Any particle type with its own options works
+here, modded ones included. Refer to the Minecraft Wiki for what fields each one takes.
+
+On Block Modifiers a block based particle written as a plain id falls back to the block the emitter sits on,
+so `"particle": "minecraft:block"` on a diamond block spawns diamond break particles.
 
 > [!NOTE]
 > What each particle does with the last 3 parameters (`dx`, `dy`, `dz`) is up to their own classes and
