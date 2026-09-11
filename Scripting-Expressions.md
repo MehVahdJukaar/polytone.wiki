@@ -9,6 +9,11 @@ This system is **very** powerful, but at the same time it is an advanced concept
 > [!TIP]
 > Struggling with scripting? AI is just right for tasks like this. You can try copying this wiki and the relevant modifier sections (for example particle modifiers) into an AI chatbot and ask it what to write.
 
+Struggling with Expressions? Try [Nautilus Studio IDE](https://www.curseforge.com/minecraft/mc-mods/packs-editor).
+
+<img width="896" height="581" alt="image" src="https://github.com/user-attachments/assets/19bc1c4f-a409-4ca5-a147-33fe9ef0e038" />
+
+
 ## Introduction
 
 This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Java scripting library which allows to create expressive scripting-like curly braced styled expressions. These will have a syntax very similar to other curly brackets scripting languages such as JavaScript and allow you to have things such as dynamic method invocations, local variable declarations, if statements and multiple line statements.
