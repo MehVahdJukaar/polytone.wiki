@@ -54,7 +54,6 @@ Here is an example that uses the expression system to do something complex:
     }
 
     color(r, g, b, 1.0);
-}
 "
 }
 ```
@@ -219,7 +218,7 @@ It can use EVERYTHING described in Entity Context PLUS these:
 
 | Function | Return Type | Description / Notes |
 |------------------------|------------|-------------------|
-| itemUsedTicks()                   | int     | Item use ticks |
+| itemUseTicks()                   | double     | Item use ticks |
 | itemUsed() | string | Item used |
 
 ### Particle Context
@@ -266,8 +265,8 @@ This might or might **not** improve performance.
      };
      o.roll = 2 + o.roll;
      o.alpha = 0.4;
-     o.setBlue(255);
-     o.setColor(colormap);
+     o.setBlue(1.0);
+     o.setColorFrom('my_pack:my_colormap');
   "
 }
 ```
@@ -287,7 +286,7 @@ It includes all the functions from Positional Context.
 | fov() | double | Fov angle in degrees |
 | firstPerson() | bool | Helper. Similar to checking above or below |
 | type() | string | one of the 3 camera types: "first_person", "third_person_back" , "third_person_front"|
-| lookingToward(x: double, y: double, z: double) | Helper function that checks if a position is infront of the camera and within its FOV|
+| lookingToward(x: double, y: double, z: double) | boolean | Helper function that checks if a position is infront of the camera and within its FOV|
 
 ### Random Context
 
@@ -367,7 +366,7 @@ These are accessible anywhere just like math ones
 | dateHour() | int | Current system hour |
 | dateMinute() | int | Current system minute |
 | dateTime() | int | Current system time |
-| dateDayOfTheYear() | int | Current system day of year |
+| dateDayOfYear() | int | Current system day of year |
 | modLoader() | string | Current Mod Loader. Can be `Fabric` or `NeoForge` |
 
 ### Global Expressions
@@ -389,7 +388,7 @@ For instance imagine your pack namespace is `my_pack` and the json file is calle
 
 ```
 {
- "some_example_expression_field": "sin(my_pack_some_calculation + 3) /2.0)"
+ "some_example_expression_field": "sin(my_pack_some_calculation + 3) / 2.0"
 
 }
 ```
