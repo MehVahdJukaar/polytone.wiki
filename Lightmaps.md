@@ -3,7 +3,7 @@
 Lightmaps are a tool to tweak Sky and Block light colors as time varies.
 
 > [!WARNING]
-> This feature has been **removed in 1.21.5**, as Mojang moved lightmap calculation to shader code. This means you can already alter it by replacing the shader json. Moreover, in 1.21.11+ you can use attribute modifiers to indirectly alter lightmap colors at will.
+> This feature has been **removed in 1.21.5**, as Mojang moved lightmap calculation to shader code. On 1.21.11+ see [Lightmaps in 1.21.11+](#lightmaps-in-12111) at the bottom of this page.
 >
 > The rest of this page documents the feature as it worked on versions **1.21.4 and below**.
 
@@ -160,3 +160,110 @@ This also fixes issues such as warden darkness effect affecting GUI text element
 
 To tweak the GUI lightmap simply add a texture in `assets/polytone/lightmaps/gui.png`. You can check out the one already there to see how its setup. Normally only the lower right pixel is sampled so you can make it a static color too. Normally you shouldnt have reasons to change this unless you intend to change GUI colors.
 
+## Lightmaps in 1.21.11+
+
+In newer versions lightmaps are shader driven. The vanilla shader `core/lightmap.fsh` builds the light texture every frame, and resource packs can override it like any other vanilla shader.
+
+That shader does not hardcode its colors. It reads them from **Environment Attributes**: named values like `visual/sky_color` or `visual/fog_color` that the game sets per dimension and per biome. Polytone lets you change any of them from a [Dimension Modifier](Dimension-Effects-Modifiers) or a [Biome Modifier](Biome-Effect-Modifiers) json, under the `attributes_modifiers` field. The full system is on the [Environment Attributes](Environment-Attributes) page, but you don't need it to follow along here.
+
+So the easiest way to change the most common things (torch color, night color, how dark it gets) is to change the attributes the lightmap shader reads. These are all of them:
+
+| You want to change | Attribute | Vanilla default |
+|---|---|---|
+| Torch / block light color | `minecraft:visual/block_light_tint` | `#ffd88c` |
+| Sky light color | `minecraft:visual/sky_light_color` | `#ffffff` |
+| How strong sky light is (night darkness) | `minecraft:visual/sky_light_factor` | `1.0` |
+| Color of total darkness (caves, nights) | `minecraft:visual/ambient_light_color` | `#000000` |
+| Night vision color | `minecraft:visual/night_vision_color` | `#999999` |
+
+Roughly, every lightmap pixel is:
+
+```
+ambient_light_color + sky_light_color * sky_level * sky_light_factor + block_light_tint * block_level
+```
+
+Torch light fades to white near level 15 on its own, so `block_light_tint` shows most at mid light levels.
+
+### Example: warm torches, blue nights
+
+Create `assets/minecraft/polytone/dimension_modifiers/overworld.json` (the path is the dimension it targets):
+
+```json
+{
+  "attributes_modifiers": {
+    "post_process": {
+      "minecraft:visual/block_light_tint": "#ff9a3c",
+      "minecraft:visual/ambient_light_color": "#070b1c",
+      "minecraft:visual/sky_light_color": {
+        "argument": "#a8c0ff",
+        "modifier": "multiply"
+      }
+    }
+  }
+}
+```
+
+Three things to know about this file:
+
+- A plain color **sets** the attribute. The `argument` / `modifier` object instead does math on the value the game already has: here we multiply the sky light color rather than replace it, so the vanilla day/night tinting is kept.
+- The game applies attributes in layers, one after the other (dimension, biome, the day/night timeline, weather...). `post_process` is a layer Polytone adds at the very end, so whatever you put there is applied last and nothing overrides it. Use it unless you have a reason not to.
+- Colors are `#rrggbb` strings, factors are plain numbers.
+
+The same keys work in a Biome Modifier, so a swamp can get its own murky darkness in `assets/minecraft/polytone/biome_modifiers/swamp.json`:
+
+```json
+{
+  "attributes_modifiers": {
+    "minecraft:visual/ambient_light_color": "#0c1408"
+  }
+}
+```
+
+### Example: darker nights on a new moon
+
+Instead of a plain number, a numeric attribute can take a [Scripting Expression](Scripting-Expressions) that is re-evaluated as the game runs. The moon phase is the day count modulo 8, and `4` is the new moon, so this halves sky light on those nights:
+
+```json
+{
+  "attributes_modifiers": {
+    "post_process": {
+      "minecraft:visual/sky_light_factor": {
+        "argument": "floor(g.dayTime / 24000) % 8 == 4 ? 0.5 : 1.0",
+        "modifier": "multiply"
+      }
+    }
+  }
+}
+```
+
+### Going further: overriding the shader
+
+Attributes only change the colors the shader reads. Everything else, like the brightness curve per light level, is hardcoded in the vanilla shader `assets/minecraft/shaders/core/lightmap.fsh`. To change it, copy that file from the game jar into your pack at the same path and edit it. For example, pitch-black caves with a harsher falloff:
+
+```glsl
+float get_brightness(float level) {
+    return level * level * level; // vanilla: level / (4.0 - 3.0 * level)
+}
+```
+
+Polytone can also feed your own values into that shader with [expression uniforms](Shaders#expression-uniforms-on-any-shader). Add `assets/minecraft/polytone/shader_modifiers/core/lightmap.json`:
+
+```json
+{
+  "InNether": "g.dimensionType == 'minecraft:the_nether' ? 1 : 0"
+}
+```
+
+and use it in your `lightmap.fsh`:
+
+```glsl
+layout(std140) uniform InNether {
+    float value;
+} inNether;
+
+// at the end of main()
+fragColor.rgb = mix(fragColor.rgb, fragColor.rgb * vec3(1.0, 0.7, 0.6), inNether.value);
+```
+
+> [!TIP]
+> Uniforms only see global, player and camera values. For anything per biome, use an attribute in a Biome Modifier instead.
