@@ -356,10 +356,7 @@ Example:
 
 Note here that since we used the `override` modifier type, the first 2 attribute values are essentially equal.
 
-Expressions can also do anything the `modifier` operations do, but inline. To reach the attribute's previous value, use the variable `THIS`: `THIS + 3` is equivalent to an `add` modifier with argument `3`.
-
-> [!NOTE]
-> WIP: `THIS` is not implemented yet.
+Expressions can also do anything the `modifier` operations do, but inline. On numeric attributes (`float`, angles) the value coming from the previous layers is available as `v`, so `"v + 3"` is the same as an `add` modifier with argument `3`, and `"v * v"` squares whatever the game computed so far. Use `v` with a plain string value: inside an `argument` the modifier would apply on top of it again. Colors don't have `v` yet.
 
 ### Blending
 

@@ -166,13 +166,13 @@ In newer versions lightmaps are shader driven. The vanilla shader `core/lightmap
 
 The easiest way to change the most common things (torch color, night color, how dark it gets) is through those attributes:
 
-| You want to change | Attribute | Vanilla default |
-|---|---|---|
-| Torch / block light color | `minecraft:visual/block_light_tint` | `#ffd88c` |
-| Sky light color | `minecraft:visual/sky_light_color` | `#ffffff` |
-| How strong sky light is (night darkness) | `minecraft:visual/sky_light_factor` | `1.0` |
-| Color of total darkness (caves, nights) | `minecraft:visual/ambient_light_color` | `#000000` |
-| Night vision color | `minecraft:visual/night_vision_color` | `#999999` |
+| You want to change | Attribute | Vanilla default                                                    |
+|---|---|--------------------------------------------------------------------|
+| Torch / block light color | `minecraft:visual/block_light_tint` | `#ffd88c`                                                          |
+| Sky light color | `minecraft:visual/sky_light_color` | `#ffffff` (animated by day/night, use `multiply` or an expression) |
+| How strong sky light is | `minecraft:visual/sky_light_factor` | `1.0` by day, ~`0.2` at night (animated, use `multiply` or `v`)    |
+| Color of total darkness (caves, nights) | `minecraft:visual/ambient_light_color` | `#000000`                                                          |
+| Night vision color | `minecraft:visual/night_vision_color` | `#999999`                                                          |
 
 Roughly, every lightmap pixel is:
 
@@ -181,6 +181,8 @@ ambient_light_color + sky_light_color * sky_level * sky_light_factor + block_lig
 ```
 
 Torch light fades to white near level 15 on its own, so `block_light_tint` shows most at mid light levels.
+
+The two sky ones are what vanilla animates over the day: that curve **is** the night darkening. Setting them to a fixed value flattens it, so day and night look the same. Multiply them, or use an expression with `v` (the vanilla value) like in the moon example below. The [Environment Attributes](Environment-Attributes) page and the Nautilus Studio attribute view show exactly which layers touch each attribute.
 
 ### Example: warm torches, blue nights
 
@@ -218,20 +220,19 @@ The same keys work in a [Biome Modifier](Biome-Effect-Modifiers), so a swamp can
 
 ### Example: darker nights on a new moon
 
-Float attributes take [expressions](Scripting-Expressions). The moon phase is the day count modulo 8, and `4` is the new moon:
+Instead of a plain number, a numeric attribute can take a [Scripting Expression](Scripting-Expressions). Inside it, `v` is the value the game computed so far, so you can tweak the vanilla day/night curve instead of replacing it. The moon phase is the day count modulo 8, and `4` is the new moon:
 
 ```json
 {
   "attributes_modifiers": {
     "post_process": {
-      "minecraft:visual/sky_light_factor": {
-        "argument": "floor(g.dayTime / 24000) % 8 == 4 ? 0.5 : 1.0",
-        "modifier": "multiply"
-      }
+      "minecraft:visual/sky_light_factor": "floor(g.dayTime / 24000) % 8 == 4 ? v * 0.5 : v"
     }
   }
 }
 ```
+
+Same idea for plain darker nights: `"v * v"` leaves noon at 1.0 and squares the low night value.
 
 ### Going further: overriding the shader
 

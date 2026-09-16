@@ -81,7 +81,15 @@ Example for `age`, some of the valid syntaxes are.
 
 ### Contexts Availability
 
-Block Modifiers & Colormap Expressions:
+Block Modifiers, Expression Models & Attribute Modifiers:
+- `object` / `o`: Positional Context
+- `player` / `p`: Player Context
+- `camera` / `c`: Camera Context
+- `global` / `g`: Global Context
+- `random` / `r`: Random Context
+- `value` / `v`: a plain number the feature hands in. In Block Modifiers it is `0`. In [Expression Models](Models-Improvements) it is the `selector` result, in Biome and Dimension Modifiers `attributes_modifiers` it is the attribute value computed by the layers before yours
+
+Colormap Expressions:
 - `object` / `o`: Positional Context
 - `player` / `p`: Player Context
 - `camera` / `c`: Camera Context
