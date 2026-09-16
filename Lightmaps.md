@@ -162,11 +162,9 @@ To tweak the GUI lightmap simply add a texture in `assets/polytone/lightmaps/gui
 
 ## Lightmaps in 1.21.11+
 
-In newer versions lightmaps are shader driven. The vanilla shader `core/lightmap.fsh` builds the light texture every frame, and resource packs can override it like any other vanilla shader.
+In newer versions lightmaps are shader driven. The vanilla shader `core/lightmap.fsh` builds the light texture, and resource packs can override it like any other vanilla shader. That shader is fed some of its colors from [Environment Attributes](Environment-Attributes).
 
-That shader does not hardcode its colors. It reads them from **Environment Attributes**: named values like `visual/sky_color` or `visual/fog_color` that the game sets per dimension and per biome. Polytone lets you change any of them from a [Dimension Modifier](Dimension-Effects-Modifiers) or a [Biome Modifier](Biome-Effect-Modifiers) json, under the `attributes_modifiers` field. The full system is on the [Environment Attributes](Environment-Attributes) page, but you don't need it to follow along here.
-
-So the easiest way to change the most common things (torch color, night color, how dark it gets) is to change the attributes the lightmap shader reads. These are all of them:
+The easiest way to change the most common things (torch color, night color, how dark it gets) is through those attributes:
 
 | You want to change | Attribute | Vanilla default |
 |---|---|---|
@@ -186,7 +184,10 @@ Torch light fades to white near level 15 on its own, so `block_light_tint` shows
 
 ### Example: warm torches, blue nights
 
-Create `assets/minecraft/polytone/dimension_modifiers/overworld.json` (the path is the dimension it targets):
+For starters you should know that these concepts are explained in the dedicated [Environment Attributes](Environment-Attributes) in much more detail.
+Here is a simple example of a [Dimension Modifier](Dimension-Effect-Modifiers) that targets the overworld with implicit targeting, altering the following attributes in the post process group (so they override vanilla stuff completely).
+
+`assets/minecraft/polytone/dimension_modifiers/overworld.json`
 
 ```json
 {
@@ -203,13 +204,9 @@ Create `assets/minecraft/polytone/dimension_modifiers/overworld.json` (the path 
 }
 ```
 
-Three things to know about this file:
+Use `post_process`: sky light is also animated by the day timeline, which would override a `base` layer.
 
-- A plain color **sets** the attribute. The `argument` / `modifier` object instead does math on the value the game already has: here we multiply the sky light color rather than replace it, so the vanilla day/night tinting is kept.
-- The game applies attributes in layers, one after the other (dimension, biome, the day/night timeline, weather...). `post_process` is a layer Polytone adds at the very end, so whatever you put there is applied last and nothing overrides it. Use it unless you have a reason not to.
-- Colors are `#rrggbb` strings, factors are plain numbers.
-
-The same keys work in a Biome Modifier, so a swamp can get its own murky darkness in `assets/minecraft/polytone/biome_modifiers/swamp.json`:
+The same keys work in a [Biome Modifier](Biome-Effect-Modifiers), so a swamp can get its own murky darkness in `assets/minecraft/polytone/biome_modifiers/swamp.json`:
 
 ```json
 {
@@ -221,7 +218,7 @@ The same keys work in a Biome Modifier, so a swamp can get its own murky darknes
 
 ### Example: darker nights on a new moon
 
-Instead of a plain number, a numeric attribute can take a [Scripting Expression](Scripting-Expressions) that is re-evaluated as the game runs. The moon phase is the day count modulo 8, and `4` is the new moon, so this halves sky light on those nights:
+Float attributes take [expressions](Scripting-Expressions). The moon phase is the day count modulo 8, and `4` is the new moon:
 
 ```json
 {
@@ -238,7 +235,7 @@ Instead of a plain number, a numeric attribute can take a [Scripting Expression]
 
 ### Going further: overriding the shader
 
-Attributes only change the colors the shader reads. Everything else, like the brightness curve per light level, is hardcoded in the vanilla shader `assets/minecraft/shaders/core/lightmap.fsh`. To change it, copy that file from the game jar into your pack at the same path and edit it. For example, pitch-black caves with a harsher falloff:
+Attributes only change colors. The brightness curve per light level is hardcoded in the vanilla shader `assets/minecraft/shaders/core/lightmap.fsh`. To change it, copy that file from the game jar into your pack and edit it. For example, pitch-black caves with a harsher falloff:
 
 ```glsl
 float get_brightness(float level) {
