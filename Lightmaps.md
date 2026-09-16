@@ -164,7 +164,7 @@ To tweak the GUI lightmap simply add a texture in `assets/polytone/lightmaps/gui
 
 In newer versions lightmaps are shader driven. The vanilla shader `core/lightmap.fsh` builds the light texture, and resource packs can override it like any other vanilla shader. That shader is fed some of its colors from [Environment Attributes](Environment-Attributes).
 
-The easiest way to change the most common things (torch color, night color, how dark it gets) is through those attributes:
+The easiest way to change the most common things (torch color, night color, how dark it gets) is through those attributes directly:
 
 | You want to change | Attribute | Vanilla default |
 |---|---|---|
