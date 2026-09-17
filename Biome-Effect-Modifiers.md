@@ -84,7 +84,7 @@ Alternatively, if you want more control for things such as making fog Weather or
 
 ```json
 {
-  "fog_radius": "1 - RAIN"
+  "fog_radius": "1 - g.rain"
 }
 ```
 

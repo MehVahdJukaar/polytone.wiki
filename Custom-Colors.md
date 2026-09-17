@@ -328,14 +328,14 @@ or like so:
 
 Changes the color of xp orb entities.
 You can either define a `color` or its `red`, `green` and `blue` components.
-The content here is actually an Expression that can use the `TIME` and `POS_X`, `POS_Y`, `POS_Z` variables. Check out the [Scripting Expressions](Scripting-Expressions) section.
+The content here is actually an Expression. `object` is the xp orb entity, so you can use `o.x`, `o.y`, `o.z`, `o.age` and so on, plus the usual `global`, `player` and `camera` contexts. Check out the [Scripting Expressions](Scripting-Expressions) section.
 
 ```json
 {
   "xporb":{
     "red": "1",
     "green": "0.2",
-    "blue": "0.5*(sin(TIME)+1)"
+    "blue": "0.5*(sin(g.time)+1)"
   }
 }
 ```

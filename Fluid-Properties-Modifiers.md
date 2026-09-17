@@ -62,8 +62,8 @@ varying the y coordinate by temperature:
 ```json
 {
   "colormap": {
-    "x_axis": "noise(POS_X,POS_Z)",
-    "y_axis": "TEMPERATURE"
+    "x_axis": "r.noise(o.x,o.z)",
+    "y_axis": "o.temperature"
   }
 }
 ```

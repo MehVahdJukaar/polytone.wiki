@@ -68,7 +68,7 @@ or from a block, particle or entity emitter with the usual `x`/`y`/`z`/`dx`/`dy`
 
 ### Initializer
 
-Same idea and names as the custom particle initializer: _Block Expressions_ (MVEL scripting only, no legacy exp4j syntax) evaluated once per particle when it spawns (so `r.rand()`, position, biome, block state, time... are all fair game), then frozen into the particle's record. Constants are fine too. Units are vanilla's: ticks, blocks per tick, `size` is the quad half-width like `quadSize`.
+Same idea and names as the custom particle initializer: _Block Expressions_ (scripting only, no legacy exp4j syntax) evaluated once per particle when it spawns (so `r.rand()`, position, biome, block state, time... are all fair game), then frozen into the particle's record. Constants are fine too. Units are vanilla's: ticks, blocks per tick, `size` is the quad half-width like `quadSize`.
 
 | Parameter | Description | Default |
 |---|---|---|

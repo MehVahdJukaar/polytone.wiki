@@ -40,7 +40,7 @@ Here's another example of an **Inlined** colormap in a _Fluid Modifier_ file. A 
 ```json
 {
   "fog_colormap": {
-    "x_axis": "POS_Y/256",
+    "x_axis": "o.y/256",
     "y_axis": 0
   }
 }
@@ -50,7 +50,7 @@ Finally here is a colormap with idential logic to the above but defined as a **S
 
 ```json
 {
-  "x_axis": "POS_Y/256",
+  "x_axis": "o.y/256",
   "y_axis": 0
 }
 ```
@@ -82,7 +82,7 @@ It must be placed in the same folder as the `.png` file, so in: `assets/[your na
 
 ### How the Samplers Pick a Color
 
-A colormap does not store one color per biome. It stores them all in the `.png`, and the two **samplers** decide _which pixel_ of that texture to read. `x_axis` and `y_axis` are [Math Expressions](Math-Expressions) that each output a number from `0` to `1` (anything outside that range is clamped). Together that pair is a coordinate into the texture:
+A colormap does not store one color per biome. It stores them all in the `.png`, and the two **samplers** decide _which pixel_ of that texture to read. `x_axis` and `y_axis` are [Scripting Expressions](Scripting-Expressions) that each output a number from `0` to `1` (anything outside that range is clamped). Together that pair is a coordinate into the texture:
 
 - `x_axis` selects the **column**, `y_axis` selects the **row**.
 - A value of `1` maps to the **top-left** corner, `0` to the bottom-right. This matches vanilla `grasscolor.png`: top-left is the hottest, wettest color.
@@ -90,7 +90,7 @@ A colormap does not store one color per biome. It stores them all in the `.png`,
 
 ![Diagram of how the two samplers pick a color. Left: a colormap square with x_axis running along the top (value 1 at the left edge, 0 at the right) and y_axis running up the left side (1 at the top, 0 at the bottom); the corners are labelled x1·y1 at top-left and x0·y0 at bottom-right, and a marked point at x_axis 0.7, y_axis 0.4 resolves to one pixel's color. Right: two squares comparing triangular false (the whole square is sampled) against triangular true (only the lower-left triangle is used, the upper-right half greyed out as unused, like vanilla grass). Footnote: defaults are x_axis = TEMPERATURE and y_axis = DOWNFALL, value 1 is the top-left corner, and rounds snaps to the nearest pixel.](images/colormap-sampling.png)
 
-By default `x_axis` is `TEMPERATURE` and `y_axis` is `DOWNFALL` (humidity), which reproduces vanilla biome coloring. Swap in any other expression to sample the texture however you like: by world position, time, block state, and so on.
+By default `x_axis` is `temperature` and `y_axis` is `downfall` (humidity), which reproduces vanilla biome coloring. Swap in any other expression to sample the texture however you like: by world position, time, block state, and so on.
 
 Each JSON needs to have the following attributes:
 
@@ -100,21 +100,21 @@ Each JSON needs to have the following attributes:
 | `y_axis` | - (not optional)| Y Sampler. A math expression picking the texture **row** (see [above](#how-the-samplers-pick-a-color)). Output must be 0 to 1 (clamped if not); `1` is the top edge. |
 | `default_color`| Color at texture 0.5, 0.5| The default color that blocks will have. Mainly relevant when said blocks will have an item form. If blank it will pick the center color. |
 | `triangular` | false | Boolean. When `true`, only the lower-left triangle of the colormap is sampled (like vanilla grass color). Off by default, so the entire texture is used.
-| `biome_blend` | true* | Boolean. If colors should blend in between biomes. Active by default for all maps that use the TEMPERATURE or DOWNFALL values in their samplers |
-| `biome_id_mapper` | Hardcoded biome mapper | Assigns each biome name a unique number to be used in the `BIOME` variable or `biome_id` sampler type|
+| `biome_blend` | true* | Boolean. If colors should blend in between biomes. Active by default for all maps that use the `temperature` or `downfall` samplers |
+| `biome_id_mapper` | Hardcoded biome mapper | Assigns each biome name a unique number to be used by the `biome_id` sampler type|
 | `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
 | `use_player_position` | true | Boolean. Items only. Position or biome based colormaps sample where the player stands, so icons change as you travel. Set to `false` to use `default_color` instead, like vanilla. |
-| `color_modifier` | null | A set of 3 math expressions that will be applied to the colors components. The field is an object with a "red", "green" and "blue" expressions, these work the same as the samplers above with the addition of the parameters RED, GREEN, BLUE, which are the original colormap sampled colors. Use this to modify the output color of a colormap further. Advanced users only|
+| `color_modifier` | null | A set of 3 math expressions that will be applied to the colors components. The field is an object with a "red", "green" and "blue" expressions, these work the same as the samplers above with the addition of `o.red`, `o.green` and `o.blue`, which are the original colormap sampled colors. Use this to modify the output color of a colormap further. Advanced users only|
 
-For more info about Math Expressions, visit the [Math Expressions](Math-Expressions) page.
+For more info about expressions, visit the [Scripting Expressions](Scripting-Expressions) page.
 
 Here's an example Colormap `.json` for Tint Index 0 and 1. Note that you can use `-1` to apply the colormap to all Tint Indexes.
 
 ```json
 {
   "default_color": 23433,
-  "x_axis": "0.5+cos(POS_X*0.2)*0.5",
-  "y_axis": "0.5+sin(POS_Z*0.1)*0.5 + TEMPERATURE"
+  "x_axis": "0.5+cos(o.x*0.2)*0.5",
+  "y_axis": "0.5+sin(o.z*0.1)*0.5 + o.temperature"
 }
 ```
 
@@ -152,14 +152,14 @@ Note that when done this way the Colormap `.png` must be placed in the `./block_
 {
    "colormap": {
       "1": {
-         "x_axis": "state_prop(0)",
+         "x_axis": "o.blockStateValue('age')/7",
          "y_axis": "0",
          "default_color": 4764952
       }
    }
 }
 ```
-In this specific example we are creating a colormap for Wheat Block using a 7x1 texture. The sampler will look up the `AGE` BlockState Property (the only property that block has, hence why index 0) and sample one of the 15 columns accordingly.
+In this specific example we are creating a colormap for Wheat Block using a 8x1 texture. The sampler looks up the `age` BlockState Property and divides it by its max value to get a 0-1 range, sampling one of the 8 columns accordingly.
 
 Note that if you intend to only have a tint applied to ALL tint indexes you can omit the `"[tint index]":{}` part and straight out define a colormap like you would in Fluid Properties here below.
 
@@ -170,8 +170,8 @@ These work exactly the same as block properties except you wont have to define a
 ```json
 {
    "colormap": {
-      "x_axis": "TEMPERATURE",
-      "y_axis": "DOWNFALL",
+      "x_axis": "o.temperature",
+      "y_axis": "o.downfall",
    }
 }
 ```
@@ -186,7 +186,7 @@ Note that the first 3 types already have a texture associated as those are the 3
 | `grass_color` | false | Vanilla grass biome color resolver (grasscolor.png) |
 | `foliage_color`| false |Vanilla foliage biome color resolver (foliagecolor.png)|
 | `water_color`| false |Vanilla biome water color resolver (watercolor.png)|
-| `biome_sample`| true |Samples with similar logic as `grass_color`, having `TEMPERATURE` on one axis and `HUMIDIFY` on the other. Unlike grass color its **not** triangular|
+| `biome_sample`| true |Samples with similar logic as `grass_color`, having `temperature` on one axis and `downfall` on the other. Unlike grass color its **not** triangular|
 | `triangular_biome_sample`| true| Samples with same exact logic as `grass_color` (temperature/ humidity on each axis, with triangular shape)|
 | `fixed` | true |Just gets a single pixel at 0,0 |
 | `grid` | true | Assigns each biome its Registry numerical ID divided by 256 and uses it to sample the X axis. Y axis is sampled based on block y position. Just used for OptiFine backwards compat. Only use with `biome_id_mapper`. This interns uses `biome_id` sampler explained below. |
@@ -204,19 +204,24 @@ Example of using a pre defined (or custom) colormap by reference in _Block Prope
 
 | Default Samplers| Description             |
 |---|---|
-|`temperature`| equivalent of writing TEMPERATURE. gets the temperature of the biome at that pos|
-|`downfall`| equivalent of DOWNFALL. gets the downfall of the biome at that pos|
+|`zero`| always 0|
+|`one`| always 1|
+|`temperature`| gets the temperature of the biome at that pos. Same as `o.temperature`|
+|`downfall`| gets the downfall of the biome at that pos. Same as `o.downfall`|
 |`legacy_temperature`| returns height dependant temperature. This is how colormaps used to operate before 1.17|
 |`biome_id` | returns the current biome Registry Index divided by 255 or the value given by `biome_id_mapper`. Ideally only use when paired with `biome_id_mapper` |
+|`y_level`| block Y mapped over a 0-128 range, with a bit of random variance. This is the Y axis the `grid` type uses |
+|`day_time`| current day time, inverted. 1 at midnight, 0 at the end of the day |
+|`season`| current season number, inverted. Needs a season mod |
 |`item_damage`| returns a number from 0 to 1 depending on the itemstack damage |
 
 Example of using a pre defined sampler (on the y axis). Showing here a _Colormap_ JSON instead.
-As you can see the second one is an expression while the first one is equivalent of having written just "TEMPERATURE" and will use the pre defined temperature sampler.
+As you can see the second one is a script expression while the first one just names the pre defined temperature sampler.
 
 ```json
 {
-  "y_axis": "temperature"
-  "x_axis": "TEMPERATURE+2"
+  "y_axis": "temperature",
+  "x_axis": "o.temperature+2"
 }
 ```
 
@@ -283,7 +288,7 @@ For a quick summary you'll be able to define custom 2d perlin noise samplers fun
 
 ```json
 {
-  "x_axis": "noise(POS_X, POS_Z)"
+  "x_axis": "r.noise(o.x, o.z)",
   "y_axis": "0"
 }
 ```

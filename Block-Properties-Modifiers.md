@@ -297,11 +297,11 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
      {
        "particle": "minecraft:flame",
        "chance": "0.2",
-       "x": "cos(TIME)+0.5",
-       "z": "cos(TIME)+0.5",
+       "x": "cos(g.time)+0.5",
+       "z": "cos(g.time)+0.5",
        "y": "1",
        "dx": "0",
-       "dy": "0.001 + rand()*0.001",
+       "dy": "0.001 + r.rand()*0.001",
        "dz": "0",
        "state_predicate": {
           "predicate_type": "minecraft:always_true"
@@ -378,8 +378,8 @@ You can start by adding a `sound_emitters` field as in the following example:
   "sound_emitters": [
     {
       "sound": "my_pack:my_custom_sound",
-      "chance": "rand()*0.3",
-      "pitch": "0.2+gaussian()*0.3"
+      "chance": "r.rand()*0.3",
+      "pitch": "0.2+r.gaussian()*0.3"
     }
   ]
 }
@@ -489,8 +489,8 @@ Here's a random colormap with a random sampler. See [Colormaps](Colormaps) for m
 {
    "colormap": {
     "default_color": 1,
-    "x_axis": "0.5+cos(POS_X*0.2)",
-    "y_axis": "TEMPERATURE"
+    "x_axis": "0.5+cos(o.x*0.2)",
+    "y_axis": "o.temperature"
   }
 }
 ```

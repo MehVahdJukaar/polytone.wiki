@@ -52,15 +52,15 @@ Here is an example of what this file could look like:
     "lifetime": "10",
     "alpha": "0.5",
     "size": "0",
-    "dx": "rand()",
-    "dy": "rand()",
-    "dz": "rand()"
+    "dx": "r.rand()",
+    "dy": "r.rand()",
+    "dz": "r.rand()"
   },
   "ticker": {
     "dx": "0.05",
     "dy": "-0.5",
     "dz": "0.05",
-    "size": "0.1 * (AGE / 10)",
+    "size": "0.1 * (o.age / 10)",
   },
   "render_type": "translucent",
   "liquid_affinity": "non_liquids"
@@ -102,7 +102,7 @@ There are three kinds of custom particle, picked by the `type` field: `custom` (
 
 ### Colormap caching
 
-By default a particle re-samples its `colormap` **every tick**, so a colormap that depends on time (`DAY_TIME`, `SEASON`, ...), light, or position stays up to date as the particle lives and moves. This is the most expensive option, so for colormaps that don't need it you can opt into caching to save work.
+By default a particle re-samples its `colormap` **every tick**, so a colormap that depends on time (`day_time`, `season`, ...), light, or position stays up to date as the particle lives and moves. This is the most expensive option, so for colormaps that don't need it you can opt into caching to save work.
 
 To do so, give `colormap` an object with a `cache` field instead of a bare colormap:
 
@@ -139,7 +139,7 @@ If you want to use the 'custom' rotation mode here is its syntax. All params are
 {
   "rotation_mode": {
     "x_rot": "0.2",
-    "y_rot": "AGE *2"
+    "y_rot": "o.age *2"
   }
 }
 ```
@@ -181,8 +181,8 @@ Here is an example:
 ```json
 {
   "initializer":{
-    "lifetime": "10+rand()*10",
-    "size": "1+sin((GAMETIME%300)/300*pi)",
+    "lifetime": "10+r.rand()*10",
+    "size": "1+sin((g.time%300)/300*PI)",
     "red": "0.3",
     "has_physics": false
   }
@@ -222,12 +222,12 @@ you like under `customs`, giving each a name:
 {
   "initializer": {
     "customs": {
-      "phase": "random.rand()*2*pi",
+      "phase": "random.rand()*2*PI",
       "wobble": "0.2+random.rand()*0.3"
     }
   },
   "ticker": {
-    "dx": "math.sin(o.age()*0.1 + o.custom('phase')) * o.custom('wobble')",
+    "dx": "sin(o.age()*0.1 + o.custom('phase')) * o.custom('wobble')",
     "customs": {
       "wobble": "o.custom('wobble') * 0.99"
     }
@@ -254,9 +254,9 @@ In this example we'll make a particle that accelerates on the x axis and loses r
 ```json
 {
   "ticker":{
-    "dx": "DX*1.01",
-    "red": "max(0,RED-0.01)",
-    "roll": "(GAMETIME%50)/50*2*pi"
+    "dx": "o.xd*1.01",
+    "red": "max(0,o.red-0.01)",
+    "roll": "(g.time%50)/50*2*PI"
   }
 }
 ```
@@ -275,10 +275,10 @@ You'll be able to do so by adding the `particle_emitters` field as follows:
      {
        "particle": "minecraft:flame",
        "chance": "0.2",
-       "x": "cos(AGE)+0.5",
-       "z": "cos(AGE)+0.5",
-       "y": "1"
-       "dy": "DX"
+       "x": "cos(o.age)+0.5",
+       "z": "cos(o.age)+0.5",
+       "y": "1",
+       "dy": "o.xd"
      }
   ]
 }
@@ -347,9 +347,9 @@ You can start by adding a `sound_emitters` field as in the following example:
   "sound_emitters": [
     {
       "sound": "my_pack:my_custom_sound",
-      "chance": "rand()*0.3",
-      "pitch": "0.2+gaussian()*0.3",
-      "volume": "SPEED"
+      "chance": "r.rand()*0.3",
+      "pitch": "0.2+r.gaussian()*0.3",
+      "volume": "sqrt(square(o.xd)+square(o.yd)+square(o.zd))"
     }
   ]
 }

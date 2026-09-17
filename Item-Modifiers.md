@@ -124,8 +124,8 @@ _Item Modifier_ with the same colormap and tint indexes to fix it.
 
 ### Item tints and the player position
 
-Items have no world position, so a colormap reading position or biome (`TEMPERATURE`, `DOWNFALL`,
-`POS_X`...) samples where the player stands and the icon changes color as you travel. Two ways to
+Items have no world position, so a colormap reading position or biome (`o.temperature`, `o.downfall`,
+`o.x`...) samples where the player stands and the icon changes color as you travel. Two ways to
 get a fixed color:
 
 - Set `use_player_position` to `false` on the colormap, so it returns its `default_color`.

@@ -90,7 +90,7 @@ Let's see an example first
 ```json
 {
    "sky_getter": "smooth",
-   "torch_getter": "rand()*rand()",
+   "torch_getter": "0.5 + 0.5*sin(g.time)",
    "torch_lerp_factor": 0.001
 }
 ```
@@ -109,7 +109,7 @@ To break this up lets look at an example of how a Lightmap using the `smooth_2` 
 
 ![smooth](https://github.com/MehVahdJukaar/polytone/assets/24719182/dc9e07e1-32b2-43df-8d9d-e38fb343f9f3)
 
-Getters are essentially a simple function that takes in 3 parameters, `TIME`, `RAIN` and `THUNDER` and spits out a number, normally used as the X texture coordinate..
+Getters are essentially a simple function that takes in 3 parameters, `time`, `rain` and `thunder` and spits out a number, normally used as the X texture coordinate.. The usual `global`, `player` and `camera` contexts are there too, but there is no `random` one here.
 
 Their function is to essentially spit out a X value at which to sample the palette you provide. Their output goes from 0 to 1 but will be normalize depending on your Lightmap width. This means that if a _getter_ spits out 0.5, the game will pick the center row of your Lightmap at that instant.
 
@@ -129,11 +129,11 @@ Here is a list of the already defined ones you can use by Reference.
 
 As you can see the ones marked with `_2` have the characteristic of being a Two-Way Function meaning that they map each time of day to an unique value. This can be very useful if say you want yo give a dark red color to dawn and a brigh yellow color to sunset as by default those 2 times of days would map to the same Lightmap X values.
 
-If you still want even more control you can define your own Getter using an Expression (see the [Math Expressions](Math-Expressions) page), just as follows:
+If you still want even more control you can define your own Getter using an Expression (see the [Scripting Expressions](Scripting-Expressions) page), just as follows:
 
 ```json
 {
-   "sky_getter": "(TIME<0.5)*0.5 + RAIN*0.5"
+   "sky_getter": "(time < 0.5 ? 0.5 : 0) + rain*0.5"
 }
 ```
 This silly example will return Lightmap X position 0 when time is day (<0.5) and 0.5 when night, all offsetted by the value of rain amount.

@@ -29,11 +29,11 @@ modify. Here is an example:
 
 ```json
 {
-   "red": "(GAMETIME % 1000)/1000",
+   "red": "(g.time % 1000)/1000",
    "green": "0.2",
-   "size": "SIZE * 2",
-   "speed": "sin(rand()*2*pi)",
-   "life": "20 + rand()*20"
+   "size": "o.size * 2",
+   "speed": "sin(r.rand()*2*PI)",
+   "life": "20 + r.rand()*20"
 }
 ```
 

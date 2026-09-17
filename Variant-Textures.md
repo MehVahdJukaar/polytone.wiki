@@ -20,7 +20,7 @@ To activate it all you need to do is add the `mode` parameter to your animated t
 | `weather` | Weather. First frame for clear, middle frame for rain, last frame for thunder. Doesn't loop back |
 | `screen_time` | Time that the player has been in a particular screen in ticks. Doesn't loop back |
 | `season` | Season, if a season mod is installed (FS & SS) |
-| _Expression_ | A generic _Expression_. See the dedicated wiki page ([Scripting Expressions](Scripting-Expressions) for 1.21.11, [Math Expressions](Math-Expressions) for below) |
+| _Expression_ | A generic _Expression_. See the [Scripting Expressions](Scripting-Expressions) page |
 
 Here is an example:
 

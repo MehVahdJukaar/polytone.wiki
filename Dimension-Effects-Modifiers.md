@@ -105,7 +105,7 @@ By default it will use these samplers (you don't need to copy these, they are im
 
 ```json
 {
- "x_axis": "1 - ((DAY_TIME/24000)%1)",
+ "x_axis": "day_time",
  "y_axis": "0"
 }
 ```

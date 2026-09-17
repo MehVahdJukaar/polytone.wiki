@@ -16,7 +16,7 @@ Struggling with Expressions? Try [Nautilus Studio IDE](https://www.curseforge.co
 
 ## Introduction
 
-This system is powered by the [MVEL](https://github.com/mvel/mvel) library, a Java scripting library which allows to create expressive scripting-like curly braced styled expressions. These will have a syntax very similar to other curly brackets scripting languages such as JavaScript and allow you to have things such as dynamic method invocations, local variable declarations, if statements and multiple line statements.
+This system is powered by nexp, a small scripting language written for this mod. Syntax is very similar to other curly brackets scripting languages such as JavaScript and allows you to have things such as method invocations, local variable declarations, if statements and multiple line statements. Scripts are compiled when your pack loads, so a typo or an unknown name shows up as a pack error instead of failing silently in game.
 
 ## Example
 
@@ -407,5 +407,4 @@ For instance imagine your pack namespace is `my_pack` and the json file is calle
 ```
 
 > [!NOTE]
-> All credits to the [MVEL](https://github.com/mvel/mvel) library, which powers this system.
 > If you need more functions added to the API, contact me.

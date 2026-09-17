@@ -35,7 +35,7 @@ This page is dense, so here's a quick taste first. A Biome Modifier's `attribute
       "modifier": "multiply"
     },
     "minecraft:visual/sky_color": "my_pack:swamp_sky_color",
-    "minecraft:visual/sun_angle": "rand() + 0.1"
+    "minecraft:visual/sun_angle": "r.rand() + 0.1"
 }
 ```
 
@@ -45,7 +45,7 @@ This modifier will target a particular biome and do the following:
 - remove the `water_fog_end_distance` attribute modification that it was otherwise applying (i.e. Swamps)
 - multiply the cloud height level by 2
 - assign the value gotten from our own colormap `my_pack:swamp_sky_color` to the `sky_color` at that position (see [Colormaps](Colormaps))
-- set `sun_angle` to a random value using a [Math Expression](Math-Expressions)
+- set `sun_angle` to a random value using a [Scripting Expression](Scripting-Expressions)
 - all modifications are applied to the `base` layer, as a Layer has not been specified. More on this below
 
 ## Environment Attribute Types
@@ -334,7 +334,7 @@ The syntax is almost identical to the vanilla one above, with **3 additions**:
 | Addition | Works on | What it does |
 |---|---|---|
 | `REMOVE` as the value | any attribute | removes the layer that would otherwise be applied |
-| [Math Expression](Math-Expressions) as the value or `argument` | `float`, angles (like `sun_angle`), `rgb_color`, `argb_color` | computes the value dynamically instead of using a plain number |
+| [Scripting Expression](Scripting-Expressions) as the value or `argument` | `float`, angles (like `sun_angle`), `rgb_color`, `argb_color` | computes the value dynamically instead of using a plain number |
 | [Colormap](Colormaps) as the value or `argument` | `rgb_color`, `argb_color` | samples the value from a colormap |
 
 Example:
@@ -342,10 +342,10 @@ Example:
 ```json
 {
   "minecraft:visual/sun_angle": {
-    "argument": "0.2 * RAIN",
+    "argument": "0.2 * g.rain",
     "modifier": "override"
   },
-  "minecraft:visual/cloud_height": "0.2 * RAIN",
+  "minecraft:visual/cloud_height": "0.2 * g.rain",
   "minecraft:visual/fog_color": "my_pack:fog_colormap",
   "minecraft:visual/sky_color": {
     "argument": "my_pack:sky_colormap",
@@ -416,7 +416,7 @@ Here's an example:
     },
     "rain": {
       "minecraft:visual/sun_angle": {
-        "argument": "0.2 * TIME",
+        "argument": "0.2 * g.time",
         "modifier": "ADD"
       }
     },
