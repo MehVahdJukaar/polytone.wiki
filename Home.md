@@ -25,7 +25,7 @@ The mod not only offers backwards compatibility with old concepts originating fr
 
 ## Example Pack
 
-Having trouble following this wiki? Check out the mod's example pack [here](https://github.com/MehVahdJukaar/polytone/tree/1.21/polytone_sample_pack), or download it [directly](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
+Having trouble following this wiki? Check out the mod's example pack [here](https://github.com/MehVahdJukaar/polytone/tree/26.1/resourcepacks/polytone_sample_pack), or download it [directly](https://raw.githubusercontent.com/MehVahdJukaar/polytone/26.1/resourcepacks/builds/polytone_sample_pack-v1.1.zip).
 
 The example pack only contains examples of a few concepts; the wiki is far richer in information, but it should give you an idea of how things can be set up.
 
@@ -108,7 +108,7 @@ See the [Debugging a pack](Shared-Concepts#debugging-a-pack) checklist on the Sh
 
 ## Cheat Sheet
 
-Not familiar with resource packs? Start with the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack), then download and start editing the Polytone [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip).
+Not familiar with resource packs? Start with the [Official Minecraft Wiki](https://minecraft.wiki/w/Resource_pack), then download and start editing the Polytone [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/26.1/resourcepacks/builds/polytone_sample_pack-v1.1.zip).
 
 Use the following chart for the most common things you might want to do with Polytone.
 

@@ -168,7 +168,7 @@ else overriding it?
 - **Update every mod**, and test **without** other graphical mods, which are the usual conflict.
 - **On a beta/alpha build?** Try the latest stable; early builds can have missing or broken
   features.
-- Restart from the [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/1.21/polytone_sample_pack.zip),
+- Restart from the [Sample Pack](https://raw.githubusercontent.com/MehVahdJukaar/polytone/26.1/resourcepacks/builds/polytone_sample_pack-v1.1.zip),
   or ask in the **Resource Pack Corner** channel on [Discord](https://discord.com/invite/qdKRTDf8Cv).
 
 </details>
