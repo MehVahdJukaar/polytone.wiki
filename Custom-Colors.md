@@ -374,7 +374,11 @@ This is a misc category that contains some colors and other parameters. Here is 
      "void_darkness_offset": 40,
      "horizon_height": 70,
      "water_fog_brightening": 0,
-     "water_fog_brightening_time": 200
+     "water_fog_brightening_time": 200,
+     "powder_snow_fog": "#c0c0d0",
+     "blindness_fog_distance": 5,
+     "darkness_fog_distance": 15,
+     "boss_fog_distance": 96
   }
 }
 
@@ -389,6 +393,10 @@ it scales that color up until its brightest channel is full, so dark or murky wa
 `water_fog_brightening_time` is how many ticks it takes to get there, 600 (30 seconds) by default. Going above
 600 also means it never quite reaches full brightness, as the game stops counting there.
 Note that a fluid `fog_colormap` is applied after all of this, so it's never affected by it.
+
+`powder_snow_fog` is the fog color while the camera is inside powder snow, which vanilla hardcodes. Lava fog is a fluid, so use a [Fluid Properties Modifier](Fluid-Properties-Modifiers) for that one.
+
+The three `_fog_distance` ones are the fog end distances the game hardcodes for the Blindness effect (5), the Darkness effect (15) and for bosses that add world fog like the Wither and the Ender Dragon (96, with fog starting at 10). Values above are the vanilla ones.
 
 ## Entity Shadows
 

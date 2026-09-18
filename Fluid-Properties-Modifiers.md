@@ -28,10 +28,10 @@ All fields are optional.
 |---|---|---|
 | `colormap` | Colormap (id or inline) | Colormap for the liquid tint |
 | `fog_colormap` | Colormap (id or inline) | Colormap for the fog tint |
-| `fog_radius` | number | Liquid fog radius multiplier |
-| `fog_fade` | number | Liquid fog fade multiplier |
+| `fog_radius` | number or expression | Liquid fog radius multiplier. 1 is vanilla |
+| `fog_fade` | number or expression | Liquid fog fade multiplier. 1 is vanilla, 0 makes the fog a hard wall |
 
-For the fog parameters, see the analogous section on
+Both apply on top of whatever the game (or another mod) set for that fluid, so lava's tiny fog gets scaled too. Expressions are evaluated at the camera position, so `c.skyLight` and friends work. For the general idea see the analogous section on
 [Biome Effect Modifiers](Biome-Effect-Modifiers). Colormaps are covered in full on
 [Colormaps](Colormaps).
 

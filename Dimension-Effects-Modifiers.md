@@ -76,8 +76,42 @@ Example of a "dimension template" explicit targeting type, will target all dimen
 | `cardinal_light` | enum | How light is applied onto blocks. Can be `default` or `nether` |
 | `ambient_light` | number | Amount of ambient light in the dimension |
 | `has_skylight` | boolean | If it has skylight like the end |
+| `rain_fog_strength` | number or expression | Scales the fog distance reduction that rain applies. 1 is vanilla, 0 disables it. See below |
+| `no_weather_fog_darken` | boolean | Makes fog color not get darkened during rain and thunder |
 | `lightmap` | Lightmap | Unused (WIP) |
 | `targets` | list or object | A list of ids or tag of dimensions to target, used for explicit targeting. If empty it will go by the file name. Can also contain an entire _Dimension Type_ json instead and will match all dimensions that have those properties. Check the minecraft wiki for more info on dimension types jsons |
+
+## Rain Fog
+
+> [!NOTE]
+> 1.21.11+.
+
+When it rains the game pulls the fog closer. This is done AFTER all Environment Attributes are applied, so the `rain` attribute group can't undo it. It also depends on the sky light at the camera, which is why the fog slides back out when you walk under a roof. Thunder does not change the distances, it only darkens the color.
+
+<details>
+<summary>Vanilla formula</summary>
+
+```
+strength  = rain_level * clamp((sky_light_at_camera - 8) / 7, 0, 1) * (biome has precipitation ? 1 : 0.5)
+fog_start = fog_start_distance - 160 * strength
+fog_end   = max(min(96, fog_end_distance), fog_end_distance - 256 * strength)
+```
+
+`strength` eases toward its target over a few ticks. Sky light 8 or below means no rain fog at all, 15 means full rain fog.
+
+</details>
+
+`rain_fog_strength` multiplies that `strength`. Set it to `0` to turn rain fog off, to `0.5` to soften it, or use an expression for full control:
+
+```json
+{
+  "rain_fog_strength": "0.3 + 0.7 * g.thunder"
+}
+```
+
+`no_weather_fog_darken` is the color side of the same thing: the fog's sky component is darkened during rain and thunder outside the attribute system. Set it to `true` to skip that.
+
+Note that one could have also pre scaled fog distance with env attribute to cancel out this effect.
 
 ## Colormaps
 
