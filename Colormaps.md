@@ -297,10 +297,14 @@ For a quick summary you'll be able to define custom 2d perlin noise samplers fun
 
 These are a Colormap type that can combine 2 or more colormaps together. The final color will be decided by both, under their specific circumstances.
 
+Like any other colormap they can be inlined or placed in their own file in the `colormaps` folder and then referenced by name. A file in that folder can also be a plain color, an expression or just a reference to another colormap. Compounds in the folder can reference other colormaps from the same folder.
+
 ### Compound Colormaps by Tint Index
 
 > [!NOTE]
-> This section is only usable for INLINED (deprecated) and BY_REFERENCE colormaps in BLOCK MODIFIERS or ITEM MODIFIERS.
+> Only BLOCK MODIFIERS use the tint index. Anywhere else, only the `-1` entry is used, or the `0` entry if there's no `-1`.
+>
+> When an indexed compound lives in the `colormaps` folder, its inline colormaps take their textures from `<name>_<index>.png` next to the json, the same way block modifiers do.
 
 Tint Index Compound colormaps are used to assign a _Different Colormap_ to each `tintindex`, useful if you want to have different colormaps for each model part, for example.
 
@@ -315,7 +319,7 @@ Here's an example that assigns the first colormap to tint index 1 and the second
 ### Compound Colormaps by Biome
 
 > [!NOTE]
-> This section is only usable for BY_REFERENCE colormaps. This means you'll first need to define some colormaps in the colormap folder and then group them in a compound block in your Polytone file (like block modifiers). Unlike the indexed ones described above, which can also be inlined directly.
+> The colormaps inside a biome compound must be BY_REFERENCE, a plain color or an expression. Define them in the colormap folder first. The compound itself can be inlined or placed in the colormaps folder too.
 
 Biome Compound colormaps are used to assign a _Different Colormap_ to each `biome`, separately. This differs from using a sampler as the physical colormap image per biome will be different.
 
