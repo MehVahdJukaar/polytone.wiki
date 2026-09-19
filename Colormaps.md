@@ -302,7 +302,7 @@ Like any other colormap they can be inlined or placed in their own file in the `
 ### Compound Colormaps by Tint Index
 
 > [!NOTE]
-> Only BLOCK MODIFIERS use the tint index. Anywhere else, only the `-1` entry is used, or the `0` entry if there's no `-1`.
+> Only BLOCK MODIFIERS (and ITEM MODIFIERS on 1.21.1) use the tint index. Anywhere else, only the `-1` entry is used, or the `0` entry if there's no `-1`.
 >
 > When an indexed compound lives in the `colormaps` folder, its inline colormaps take their textures from `<name>_<index>.png` next to the json, the same way block modifiers do.
 
