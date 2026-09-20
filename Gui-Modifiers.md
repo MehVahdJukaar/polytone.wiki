@@ -132,8 +132,8 @@ Here is a list of all the parameters and their use:
 | `target_y` | integer | Screen slot coordinate in Y |
 | `x_offset` | integer | Screen X pixel offset |
 | `y_offset` | integer | Screen Y pixel offset |
-| `color` | color (hex) | Slot highlight primary color |
-| `color2` | color (hex) | Slot highlight secondary color |
+| `color` | color (hex) | Slot highlight primary color (1.21.1 and below only) |
+| `color2` | color (hex) | Slot highlight secondary color (1.21.1 and below only) |
 
 Each slot has a unique number assigned to it. For figuring out which slot has which number, you can use [this website](https://web.archive.org/web/20241129034336/https://wiki.vg/Inventory).
 
