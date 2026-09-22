@@ -364,20 +364,32 @@ Attributes set to a plain value blend across biome borders on their own: the gam
 
 Colormaps and Expressions get the same treatment. When one is used as a value, it is evaluated for each of the neighboring biomes and the results are mixed with the same weights the game uses, so a colormap driven by temperature, downfall or biome id fades exactly like a plain value would. Inside a biome there is nothing to mix and it costs nothing extra.
 
-If you want a hard edge instead, use the object form and set `blend` to `false`. The value is then computed only for the biome you are standing in, and changes the instant you cross the border:
+If you want a hard edge instead, use the object form and set `biome_blend` to `false`. The value is then computed only for the biome you are standing in, and changes the instant you cross the border:
 
 ```json
 {
   "minecraft:visual/fog_color": {
     "argument": "my_pack:fog_colormap",
     "modifier": "override",
-    "blend": false
+    "biome_blend": false
+  }
+}
+```
+
+A colormap or expression can also jump for reasons that have nothing to do with biomes: one that returns a different color for `x < 0`, or that switches on rain or on a config value, snaps the moment the condition flips. There is no neighboring biome to mix in there, so the value is instead faded over a short time. Set `time_blend` to `false` to get the instant change back:
+
+```json
+{
+  "minecraft:visual/fog_color": {
+    "argument": "my_pack:fog_colormap",
+    "modifier": "override",
+    "time_blend": false
   }
 }
 ```
 
 > [!NOTE]
-> Colormaps sampled by things that are not the biome (day time, weather, position) already change smoothly on their own, so `blend` makes no difference to them.
+> The fade length is set by the user in Polytone's own config, under `Attribute Smoothing`. Setting it to 0 turns the fade off everywhere. Attributes the game never interpolates, like booleans, are never faded.
 
 ### In Biome Modifiers
 
