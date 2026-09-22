@@ -149,7 +149,7 @@ Declare one by adding a file under `[your namespace]/polytone/post_targets/[name
 Every custom target is spliced into the target bundle of **every** Polytone post chain, so any of your passes can use its id as an `input` or `output` in the vanilla `post_effect` file, exactly like the built-in targets. Because the target keeps its contents between frames, a pass can read the previous frame's result while writing the new one.
 
 > [!NOTE]
-> Full-frame targets (no explicit `width`/`height`) track the window size and are re-created when the resolution changes, so anything they held is cleared on resize.
+> Full-frame targets (no explicit `width`/`height`) follow the window size. They are resized when the window changes size, and resizing clears their contents.
 
 ## Expression Uniforms on Any Shader
 
