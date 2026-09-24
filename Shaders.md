@@ -62,7 +62,7 @@ The available fields are:
 - `PolyProjMat` - the world projection matrix
 - `PolyModelViewMat` - the world model-view (camera) matrix
 - `PolySunAngle` - the sun angle, offset so that 0 points at the horizon
-- `PolyDayTime` - the current world day time (0-24000)
+- `PolyDayTime` - the time of day in ticks, wraps back to 0 at 24000. Use `g.dayTime` in an expression uniform if you need the day count
 - `PolyDeltaTime` - the game-time delta advanced during the current frame, in ticks (0 while the game is paused)
 - `PolyPlayerBlockPos` - the (lerped) player feet position, truncated to integer block coordinates
 - `PolyPlayerOffset` - the fractional remainder of the player position
