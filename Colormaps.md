@@ -104,7 +104,7 @@ Each JSON needs to have the following attributes:
 | `biome_id_mapper` | Hardcoded biome mapper | Assigns each biome name a unique number to be used by the `biome_id` sampler type|
 | `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
 | `use_player_position` | true | Boolean. Items only. Position or biome based colormaps sample where the player stands, so icons change as you travel. Set to `false` to use `default_color` instead, like vanilla. |
-| `color_modifier` | null | A set of 3 math expressions that will be applied to the colors components. The field is an object with a "red", "green" and "blue" expressions, these work the same as the samplers above with the addition of `o.red`, `o.green` and `o.blue`, which are the original colormap sampled colors. Use this to modify the output color of a colormap further. Advanced users only|
+| `color_modifier` | null | A set of 3 math expressions that will be applied to the colors components. The field is an object with a "red", "green" and "blue" expressions, these work the same as the samplers above with the addition of `o.red`, `o.green` and `o.blue`, which are the original colormap sampled colors. Use this to modify the output color of a colormap further. It can also have a `color` expression that returns the whole color at once, with the sampled one available as `o.color`, for example `hsb(hue(o.color), saturation(o.color) * 0.5, brightness(o.color))`. It runs before the per-channel ones, which then see its result. Advanced users only|
 
 For more info about expressions, visit the [Scripting Expressions](Scripting-Expressions) page.
 

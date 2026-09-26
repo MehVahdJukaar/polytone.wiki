@@ -362,7 +362,16 @@ These dont need a context and can be called directly. Also listed are some const
 | green(color: double)      | double     | Green component of ARGB color (0 to 1) |
 | blue(color: double)       | double     | Blue component of ARGB color (0 to 1) |
 | alpha(color: double)      | double     | Alpha component of ARGB color (0 to 1) |
-| color(r: double, g: double, b: double, a: double) | int | Packs RGBA floats into ARGB int |
+| color(r: double, g: double, b: double, ?a: double) | int | Packs RGBA floats into ARGB int. Values are clamped to 0-1, alpha defaults to 1 |
+| withAlpha(color: double, a: double) | int | Same color with a different alpha (0 to 1) |
+| lerpColor(from: double, to: double, t: double) | int | Blends two colors, t = 0 gives `from` and t = 1 gives `to` |
+| lerpHsb(from: double, to: double, t: double) | int | Like lerpColor but blends hue, saturation and brightness, going around the hue wheel the short way. Colors in between stay vivid: red to blue passes through bright magenta instead of a dark purple |
+| hsb(h: double, s: double, b: double) | int | Color from hue, saturation and brightness, all 0 to 1. Hue wraps around, so 1.2 is the same as 0.2 |
+| hue(color: double)        | double     | Hue of the color (0 to 1) |
+| saturation(color: double) | double     | Saturation of the color (0 to 1) |
+| brightness(color: double) | double     | Brightness of the color (0 to 1) |
+
+Colors are plain numbers, so hex works too: `0xFF8800` is orange with 0 alpha, `0xFFFF8800` the opaque one. For example `hsb(hue(c) + 0.1, saturation(c) * 0.5, brightness(c))` shifts the hue of `c` and halves its saturation, and `hsb(o.age / o.life, 1, 1)` cycles a particle through the rainbow over its life.
 
 ### Global Functions
 
@@ -370,7 +379,7 @@ These are accessible anywhere just like math ones
 
 | Method / Field                  | Return Type | Description / Notes |
 |---------------------------------|------------|-------------------|
-| colormap(colormapName: String, ?x: int, ?y: int, ?z: int, ?tintIndex: int) | int | Samples a custom colormap at the specific position and with the specific tint index provided. Last 4 parameters are optional |
+| colormap(colormapName: String, ?x: int, ?y: int, ?z: int, ?tintIndex: int) | int | Samples a custom colormap at the specific position. The tint index picks the entry of an indexed colormap, without it the untinted one is used. Last 4 parameters are optional |
 | config(configId : string) | string / number| Config value of the custom [Polytone Config](Polytone-Configs) |
 | modOn(modId : string, ?modVersionrange : string) | boolean | Returns if a mod is loaded. Version range is optional. Can be single version or range |
 | dateYear() | int | Current system year |
