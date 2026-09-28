@@ -226,3 +226,64 @@ The shadow map's internals are overridable per pack with a single file at `[your
 
 > [!TIP]
 > `coverage` and `resolution` together set shadow sharpness: texels-per-block = `resolution / (2 x coverage)`. Halving `coverage` doubles sharpness (but shadows fade out closer to you); doubling `resolution` doubles sharpness (but quadruples memory).
+
+## Colored Light Volume
+
+Polytone can keep a **colored block light volume** around the camera and hand it to your post chain: every block within range gets an RGB light value, spread the same way vanilla block light spreads, but in color. Use it for colored torch light, glowing fog, light shafts through stained glass and so on. It's opt-in and only computed while a post chain that asks for it is active.
+
+> [!NOTE]
+> This feature is new and might not be in version you are playing. It needs OpenGL 4.3, so it stays dark on macOS.
+
+To request it, add `"use_light_volume": true` to your Polytone post chain file. While that chain is active these extras are bound to its passes:
+
+| Binding | Type | Meaning |
+|---------|------|---------|
+| `InLightVolume` | `sampler2D` | the light values, packed as 2D tiles (see the sampling code below) |
+| `PolyLightVolumeOrigin` | `vec3` | the volume's first corner, relative to the camera |
+| `PolyLightVolumeOriginSlot` | `ivec3` (`"type": "int", "count": 3`) | where that corner sits inside the wrapped-around texture |
+| `PolyLightVolumeSize` | `int` | blocks per side. `0` while the volume isn't available |
+| `PolyLightVolumeTilesPerRow` | `int` | how the z layers are laid out in `InLightVolume` |
+
+Light is in vanilla light levels, `0` to `15` per color channel. Pair it with `"use_depth_buffer": true` to rebuild each pixel's camera-relative position from depth (same as the shadow map example), then import Polytone's sampling helpers at the top of your shader:
+
+```glsl
+#moj_import <polytone_light_volume.glsl>
+```
+
+That declares the sampler and the four uniforms for you, so don't declare them again (they still go in your program json). It gives you two functions:
+
+| Function | Returns |
+|----------|---------|
+| `polyBlockLight(vec3 pos, vec3 normal)` | smooth light at a camera-relative position. Pass the surface normal so it reads the air in front of a face instead of the inside of the block |
+| `polyLightInCell(ivec3 local)` | the raw light of one block, `local` counted from the volume's first corner. `0` outside the volume |
+
+For example: `vec3 light = polyBlockLight(worldRel, normal) / 15.0;`
+
+#### In core shaders
+
+Core shaders (`rendertype_solid`, `rendertype_entity_cutout`, etc.) can read the volume too, so a pack can light blocks and entities with it directly instead of tinting the finished frame. Declare `InLightVolume` in the shader json's `samplers` and the same four uniforms in its `uniforms`, add the same `#moj_import <polytone_light_volume.glsl>` line, and Polytone binds them whenever that shader is used. No post chain is needed for this: the volume runs as long as some shader asks for it.
+
+In terrain shaders `Position + ChunkOffset` is the camera-relative position `polyBlockLight` expects. Sampling once per vertex in the `.vsh` and passing the result to the `.fsh` is much cheaper than sampling per pixel, and it looks like vanilla smooth lighting. Sodium replaces the terrain shaders, so block overrides don't apply with it installed (entities still do).
+
+What each block does comes from vanilla, plus your [Colored Lights](Colored-Lights) block entries:
+- **emission**: the block's vanilla light level, white. A `colored_lights` block entry sets its `color`, `radius` becomes the light level (0-15) and `brightness` scales the color. Expressions are evaluated once per block state, not per position.
+- **opacity**: vanilla's light blocking. Solid blocks stop light, leaves and water dim it by one extra level.
+- **tint**: stained glass and stained glass panes tint the light that passes through them with their dye color.
+
+Light spreads a few blocks per frame, so a torch you place takes a moment to fully light up its surroundings.
+
+### Tuning the light volume (`light_volume.json`)
+
+Optional, at `[your namespace]/polytone/light_volume.json` (or `light_volume.properties`):
+
+```json
+{
+  "size": 128,
+  "spread_steps_per_frame": 3
+}
+```
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `size` | `128` | Blocks per side of the cube around the camera (32-256, rounded up to a multiple of 16). Memory grows with the cube: `128` uses about 35 MB of VRAM, `256` about 8 times that. |
+| `spread_steps_per_frame` | `3` | How many blocks light travels per frame (1-15). Higher reacts faster to placed and broken lights but costs more GPU time. |
