@@ -156,6 +156,30 @@ Using `color.properties` you can change each of these values with the syntax `dy
 |Fireworks |dye.orange.firework|
 |Text |dye.light_blue.text|
 
+## Biome Colors
+
+Minecraft has 4 global biome color functions: grass, foliage, dry foliage and water. Every block that uses them asks the same function, and so do most modded blocks. For example grass, ferns and sugar cane all use the grass one, while oak, jungle, acacia, dark oak and mangrove leaves and vines all use the foliage one.
+
+With `biome_colors` you can replace these functions with a colormap of your own, so all of those blocks follow it at once, modded ones included. The value can be a colormap id or an inline colormap.
+
+```json
+{
+  "biome_colors": {
+    "grass": "my_pack:grass",
+    "foliage": "my_pack:foliage",
+    "dry_foliage": "my_pack:leaf_litter",
+    "water": "my_pack:water"
+  }
+}
+```
+
+A flat color works too. Expression colors don't, since these functions only know the biome and position, not the block.
+
+> [!NOTE]
+> Polytone also does this on its own when a Block Modifier gives a colormap to `grass_block`, `oak_leaves` or `leaf_litter`, or a Fluid Modifier gives one to `water`. An entry here always wins over that.
+>
+> Spruce and birch leaves are not in this list as they use a fixed color, not a biome one. Change those with a Block Modifier.
+
 ## Particle Colors
 
 Particle colors let you easily change the color of ANY particle, modded or not.
