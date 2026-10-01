@@ -44,6 +44,7 @@ Here's a list of all the json file attributes and their function.
 | `constant_ambient_light` | boolean | Makes lightmap brighter. Used in The End |
 | `no_weather_fog_darken` | boolean | Makes fog color not get darkened during rain and thunder |
 | `no_weather_sky_darken` | boolean | Makes sky color not get darkened during rain and thunder |
+| `translucent_sun_and_moon` | boolean | Draws the sun and moon with normal transparency instead of adding them on top of the sky color. Use it if your sun texture looks washed out on a bright sky. Black pixels are no longer see-through, use alpha instead |
 | `targets` | list or object | A list of ids or tag of dimensions to target, used for explicit targeting. If empty it will go by the file name. Can also contain an entire _Dimension Type_ json instead and will match all dimensions that have those properties. Check the minecraft wiki for more info on dimension types jsons |
 
 Here is an example of how the `.json` could look.
