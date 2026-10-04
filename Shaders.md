@@ -238,11 +238,10 @@ To request it, declare any of the `PolySceneVolume*` uniforms below in a pass of
 
 | Binding | Type | Meaning |
 |---------|------|---------|
-| `InLightVolume` | `sampler2D` | the light values, packed as 2D tiles (see the sampling code below) |
+| `InLightVolume` | `sampler3D` | the light values, one texel per block. It wraps around, so read it through the helpers below |
 | `PolySceneVolumeOrigin` | `vec3` | the volume's first corner, relative to the camera |
 | `PolySceneVolumeOriginTexel` | `ivec3` (`"type": "int", "count": 3`) | where that corner sits inside the wrapped-around texture |
 | `PolySceneVolumeSize` | `int` | blocks per side. `0` while the volume isn't available |
-| `PolySceneVolumeTilesPerRow` | `int` | how the z layers are laid out in `InLightVolume` |
 
 Light is in vanilla light levels, `0` to `15` per color channel. Pair it with `"use_depth_buffer": true` to rebuild each pixel's camera-relative position from depth (same as the shadow map example), then import Polytone's sampling helpers at the top of your shader:
 
@@ -250,7 +249,7 @@ Light is in vanilla light levels, `0` to `15` per color channel. Pair it with `"
 #moj_import <polytone_scene_volume.glsl>
 ```
 
-That declares the samplers and the four uniforms for you, so don't declare them again (they still go in your program json). For light it gives you two functions:
+That declares the samplers and the three uniforms for you, so don't declare them again. The uniforms still go in your program json. `InLightVolume` and `InSceneCells` are 3D textures that Polytone binds itself, so they don't need to be in the json's `samplers` list. For light it gives you two functions:
 
 | Function | Returns |
 |----------|---------|
@@ -261,7 +260,9 @@ For example: `vec3 light = polyBlockLight(worldRel, normal) / 15.0;`
 
 #### In core shaders
 
-Core shaders (`rendertype_solid`, `rendertype_entity_cutout`, etc.) can read the volume too, so a pack can light blocks and entities with it directly instead of tinting the finished frame. Declare `InLightVolume` in the shader json's `samplers` (plus `InSceneCells` and `InScenePalette` if you use [scene flags](#scene-flags)) and the same four uniforms in its `uniforms`, add the same `#moj_import <polytone_scene_volume.glsl>` line, and Polytone binds them whenever that shader is used. No post chain is needed for this: the volume runs as long as some shader asks for it.
+Core shaders (`rendertype_solid`, `rendertype_entity_cutout`, etc.) can read the volume too, so a pack can light blocks and entities with it directly instead of tinting the finished frame. Declare the same three uniforms in the shader json's `uniforms` (plus `InScenePalette` in its `samplers` if you use [scene flags](#scene-flags)), add the same `#moj_import <polytone_scene_volume.glsl>` line, and Polytone binds them whenever that shader is used. No post chain is needed for this: the volume runs as long as some shader asks for it.
+
+For plain colored light you often don't need to do this yourself. See [Colored block light](#colored-block-light) below.
 
 In terrain shaders `Position + ChunkOffset` is the camera-relative position `polyBlockLight` expects. Sampling once per vertex in the `.vsh` and passing the result to the `.fsh` is much cheaper than sampling per pixel, and it looks like vanilla smooth lighting. Sodium replaces the terrain shaders, so block overrides don't apply with it installed (entities still do).
 
@@ -274,11 +275,22 @@ Mods can also change these per block entity, for example a lamp whose color is s
 
 Light spreads a few blocks per frame, so a torch you place takes a moment to fully light up its surroundings.
 
+#### Colored block light
+
+Polytone also uses the volume to color vanilla's own block light, with no shader work from your pack. Blocks, entities, block entities and particles take the color of the light around them, so a [Colored Lights](Colored-Lights) entry is all you need for a red torch to light the room red. Without any colored light entries everything stays white and looks like vanilla. This is the `Built-in` and `Hybrid` choice of the player's `Colored Lights` setting. With `Off` or `Veil`, vanilla shaders are left as they are, while your own shaders can still read the volume.
+
+It works by rewriting the lightmap lookup in every core vertex shader that reads it the way vanilla does: `minecraft_sample_lightmap(Sampler2, UV2)` or `texelFetch(Sampler2, UV2 / 16, 0)`. Overrides of vanilla shaders in your pack get it too as long as they keep that line. If your shader does its own lighting or reads the lightmap any other way, Polytone leaves it alone.
+
+- Brightness is unchanged: vanilla's light level is kept, only its color comes from the volume. Light the volume doesn't explain, like entities that glow on their own, stays white.
+- Light is sampled per vertex, like vanilla smooth lighting.
+- Items in the GUI and in your hand keep vanilla light.
+- Sodium draws terrain with its own shaders, so with Sodium installed blocks keep vanilla light. Entities and particles still get the color.
+
 #### Scene flags
 
 Block modifiers can give blocks [`scene_flags`](Block-Properties-Modifiers#scene-flags), and shaders can check them for any block in the volume. This tells a post shader what each pixel is (water, foliage...), which vanilla never does.
 
-The same `#moj_import <polytone_scene_volume.glsl>` has the flag helpers. Declare the `InSceneCells` and `InScenePalette` samplers, and one `int` uniform per flag you want named `PolySceneFlag_<name>`, with a default value of `0`:
+The same `#moj_import <polytone_scene_volume.glsl>` has the flag helpers. Declare the `InScenePalette` sampler, and one `int` uniform per flag you want named `PolySceneFlag_<name>`, with a default value of `0`:
 
 ```json
 { "name": "PolySceneFlag_foliage", "type": "int", "count": 1, "values": [ 0 ] }

@@ -3,8 +3,13 @@
 This is an experimanle feature lets you make things cast actual colored light into the world, on blocks, entities or particles.
 
 > [!IMPORTANT]
-> This feature is 1.21.1 only and needs the [Veil](https://modrinth.com/mod/veil) mod installed. Veil does the rendering, Polytone tells it what glows.
-> Without Veil these files are ignored, so your pack still works for everybody else.
+> This feature is 1.21.1 only. Players pick how the lights are drawn with the `Colored Lights` setting in Polytone's config tab:
+> - **Built-in** (default): tints vanilla's block light on blocks, entities and particles. Only `block` lights glow this way. `entity`, `item` and `particle` lights need Veil. See [Colored block light](Shaders#colored-block-light).
+> - **Hybrid**: Built-in for `block` lights, and the [Veil](https://modrinth.com/mod/veil) mod for `entity`, `item` and `particle` lights. Without Veil it behaves like Built-in.
+> - **Veil**: needs the [Veil](https://modrinth.com/mod/veil) mod. Veil does the rendering, Polytone tells it what glows. All light types work.
+> - **Off**: these files are ignored and light stays vanilla.
+>
+> Your pack works for everybody either way: players without colored lights just see vanilla light.
 
 ## Getting Started
 
