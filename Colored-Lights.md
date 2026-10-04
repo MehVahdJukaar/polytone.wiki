@@ -3,9 +3,9 @@
 This is an experimanle feature lets you make things cast actual colored light into the world, on blocks, entities or particles.
 
 > [!IMPORTANT]
-> This feature is 1.21.1 only. Players pick how the lights are drawn with the `Colored Lights` setting in Polytone's config tab:
-> - **Built-in** (default): tints vanilla's block light on blocks, entities and particles. Only `block` lights glow this way. `entity`, `item` and `particle` lights need Veil. See [Colored block light](Shaders#colored-block-light).
-> - **Hybrid**: Built-in for `block` lights, and the [Veil](https://modrinth.com/mod/veil) mod for `entity`, `item` and `particle` lights. Without Veil it behaves like Built-in.
+> This feature has the following configs:
+> - **Built-in** (default): tints vanilla's block light on blocks, entities and particles. See [Colored block light](Shaders#colored-block-light). `block` lights spread through the world and stop at walls. `entity`, `item` and `particle` lights are moving point lights: the 64 closest to the camera glow, and they shine through walls.
+> - **Hybrid**: Built-in for `block` lights, and the [Veil](https://modrinth.com/mod/veil) mod for `entity`, `item` and `particle` lights. Without Veil it is the same as Built-in.
 > - **Veil**: needs the [Veil](https://modrinth.com/mod/veil) mod. Veil does the rendering, Polytone tells it what glows. All light types work.
 > - **Off**: these files are ignored and light stays vanilla.
 >
@@ -102,4 +102,4 @@ Or make it flicker:
 Plain numbers and colors stay constant, so they cost nothing.
 
 > [!NOTE]
-> Lights only cost performance while they're on screen. Polytone caps at 512 block lights and 256 entity lights, nearest first, so don't put a light on something as common as stone.
+> Lights only cost performance while they're on screen. With Veil, Polytone caps at 512 block lights and 256 entity lights, nearest first. With Built-in, the 64 entity, item and particle lights closest to the camera glow. Don't put a light on something as common as stone.

@@ -283,6 +283,7 @@ It works by rewriting the lightmap lookup in every core vertex shader that reads
 
 - Brightness is unchanged: vanilla's light level is kept, only its color comes from the volume. Light the volume doesn't explain, like entities that glow on their own, stays white.
 - Light is sampled per vertex, like vanilla smooth lighting.
+- `entity`, `item` and `particle` colored lights are added on top as moving point lights, the 64 closest to the camera. They don't stop at walls. Your own shaders can read them with `#moj_import <polytone_point_lights.glsl>` and `polyPointLight(pos)`, where `pos` is camera relative.
 - Items in the GUI and in your hand keep vanilla light.
 - Sodium draws terrain with its own shaders, so with Sodium installed blocks keep vanilla light. Entities and particles still get the color.
 
