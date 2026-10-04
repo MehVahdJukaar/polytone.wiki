@@ -303,7 +303,7 @@ Polytone fills it in. A flag no block uses stays `0` and never matches, so your 
 |----------|---------|
 | `polyHasSceneFlag(ivec3 local, int flag)` | if the block has that flag, e.g. `polyHasSceneFlag(cell, PolySceneFlag_foliage)` |
 | `polySceneIndexInCell(ivec3 local)` | the block's palette index. `0` (air) outside the volume |
-| `polyScenePaletteEntry(uint index)` | that entry as a `uvec4`: `x` light color + emission, `y` filter color + opacity (bytes r, g, b, a with red lowest and `a = level * 17`), `z` and `w` the flag bits |
+| `polyScenePaletteEntry(uint index)` | that entry as a `uvec4`: `x` is bytes r, g, b, a with red lowest, where rgb is the emitted light color when the emission is above 0 and the filter color otherwise, and `a = emission * 17` (so `unpackUnorm4x8(x)` gives the color and `a * 15` the level). In `y`, byte 0 is the opacity and byte 1 has one bit per solid face in the order down, up, north, south, west, east. `z` and `w` are the flag bits |
 | `polySceneCellAt(vec3 pos)` | the block a camera-relative position is in, to pass to the others |
 
 Up to 64 different flag names can be used at once across all packs.
