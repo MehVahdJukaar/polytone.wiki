@@ -44,7 +44,7 @@ These are the valid top level keys you can use:
 | `spawn_particles_on_break` | Toggle break particles. See [Existing Particles](#existing-particles). |
 | `tinted_breaking_particles` | Toggle tint on break particles. See [Existing Particles](#existing-particles). |
 | `disable_particles` | Stop the target from emitting existing particles. See [Existing Particles](#existing-particles). |
-| `scene_flags` | Named flags shader packs can read per block. See [Scene Flags](#scene-flags). |
+| `voxel_flags` | Named flags shader packs can read per block. See [Voxel Flags](#voxel-flags). |
 
 Below we'll see in detail what each of them does and how to use them.
 
@@ -446,14 +446,14 @@ This is a simple `true` | `false` boolean that determines if the block can hide 
 > [!CAUTION]
 > Experimental. Might alter behavior of some blocks in single player. Use with care.
 
-## Scene Flags
+## Voxel Flags
 
-A list of names that shader packs can check for each block, through Polytone's [scene volume](Shaders#scene-flags). Use them to tell your shaders what a block is: water, foliage, something shiny.
+A list of names that shader packs can check for each block, through Polytone's [voxel volume](Shaders#voxel-flags). Use them to tell your shaders what a block is: water, foliage, something shiny.
 
 ```json
 {
    "targets": ["#minecraft:leaves"],
-   "scene_flags": ["foliage"]
+   "voxel_flags": ["foliage"]
 }
 ```
 

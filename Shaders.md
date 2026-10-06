@@ -227,29 +227,30 @@ The shadow map's internals are overridable per pack with a single file at `[your
 > [!TIP]
 > `coverage` and `resolution` together set shadow sharpness: texels-per-block = `resolution / (2 x coverage)`. Halving `coverage` doubles sharpness (but shadows fade out closer to you); doubling `resolution` doubles sharpness (but quadruples memory).
 
-## Scene Volume
+## Voxel Volume
 
-Polytone can keep a **scene volume** around the camera and hand it to your shaders: a copy of every block within range, plus an RGB light value for each one, spread the same way vanilla block light spreads but in color. Use the light for colored torch light, glowing fog, light shafts through stained glass and so on, and the blocks to know what a pixel is (see [Scene flags](#scene-flags)). It's opt-in and only computed while a shader that asks for it is in use.
+Polytone can keep a **voxel volume** around the camera and hand it to your shaders: a copy of every block within range, plus an RGB light value for each one, spread the same way vanilla block light spreads but in color. Use the light for colored torch light, glowing fog, light shafts through stained glass and so on, and the blocks to know what a pixel is (see [Voxel flags](#voxel-flags)). It's opt-in and only computed while a shader that asks for it is in use.
 
 > [!NOTE]
 > This feature is new and might not be in version you are playing. It needs OpenGL 4.3, so it stays dark on macOS.
 
-To request it, declare any of the `PolySceneVolume*` uniforms below in a pass of your post chain. While that chain is active these extras are bound to the passes that ask for them:
+To request it, declare any of the `PolyVoxelVolume*` uniforms below in a pass of your post chain. While that chain is active these extras are bound to the passes that ask for them:
 
 | Binding | Type | Meaning |
 |---------|------|---------|
-| `InLightVolume` | `sampler3D` | the light values, one texel per block. It wraps around, so read it through the helpers below |
-| `PolySceneVolumeOrigin` | `vec3` | the volume's first corner, relative to the camera |
-| `PolySceneVolumeOriginTexel` | `ivec3` (`"type": "int", "count": 3`) | where that corner sits inside the wrapped-around texture |
-| `PolySceneVolumeSize` | `int` | blocks per side. `0` while the volume isn't available |
+| `InVoxelLight` | `sampler3D` | the light values, one texel per block, stored as level / 15. It wraps around, so read it through the helpers below |
+| `PolyVoxelVolumeOrigin` | `vec3` | the volume's first corner, relative to the camera |
+| `PolyVoxelVolumeOriginTexel` | `ivec3` (`"type": "int", "count": 3`) | where that corner sits inside the wrapped-around texture |
+| `PolyVoxelVolumeSize` | `int` | width in blocks, along x and z. `0` while the volume isn't available |
+| `PolyVoxelVolumeHeight` | `int` | height in blocks, along y. Players can set width and height separately in the Polytone config |
 
 Light is in vanilla light levels, `0` to `15` per color channel. Pair it with `"use_depth_buffer": true` to rebuild each pixel's camera-relative position from depth (same as the shadow map example), then import Polytone's sampling helpers at the top of your shader:
 
 ```glsl
-#moj_import <polytone_scene_volume.glsl>
+#moj_import <polytone_voxel_volume.glsl>
 ```
 
-That declares the samplers and the three uniforms for you, so don't declare them again. The uniforms still go in your program json. `InLightVolume` and `InSceneCells` are 3D textures that Polytone binds itself, so they don't need to be in the json's `samplers` list. For light it gives you two functions:
+That declares the samplers and these uniforms for you, so don't declare them again. The uniforms still go in your program json. `InVoxelLight` and `InVoxelCells` are 3D textures that Polytone binds itself, so they don't need to be in the json's `samplers` list. For light it gives you two functions:
 
 | Function | Returns |
 |----------|---------|
@@ -260,7 +261,7 @@ For example: `vec3 light = polyBlockLight(worldRel, normal) / 15.0;`
 
 #### In core shaders
 
-Core shaders (`rendertype_solid`, `rendertype_entity_cutout`, etc.) can read the volume too, so a pack can light blocks and entities with it directly instead of tinting the finished frame. Declare the same three uniforms in the shader json's `uniforms` (plus `InScenePalette` in its `samplers` if you use [scene flags](#scene-flags)), add the same `#moj_import <polytone_scene_volume.glsl>` line, and Polytone binds them whenever that shader is used. No post chain is needed for this: the volume runs as long as some shader asks for it.
+Core shaders (`rendertype_solid`, `rendertype_entity_cutout`, etc.) can read the volume too, so a pack can light blocks and entities with it directly instead of tinting the finished frame. Declare the same three uniforms in the shader json's `uniforms` (plus `InVoxelPalette` in its `samplers` if you use [voxel flags](#voxel-flags)), add the same `#moj_import <polytone_voxel_volume.glsl>` line, and Polytone binds them whenever that shader is used. No post chain is needed for this: the volume runs as long as some shader asks for it.
 
 For plain colored light you often don't need to do this yourself. See [Colored block light](#colored-block-light) below.
 
@@ -287,27 +288,27 @@ It works by rewriting the lightmap lookup in every core vertex shader that reads
 - Items in the GUI and in your hand keep vanilla light.
 - Sodium draws terrain with its own shaders, so with Sodium installed blocks keep vanilla light. Entities and particles still get the color.
 
-#### Scene flags
+#### Voxel flags
 
-Block modifiers can give blocks [`scene_flags`](Block-Properties-Modifiers#scene-flags), and shaders can check them for any block in the volume. This tells a post shader what each pixel is (water, foliage...), which vanilla never does.
+Block modifiers can give blocks [`voxel_flags`](Block-Properties-Modifiers#voxel-flags), and shaders can check them for any block in the volume. This tells a post shader what each pixel is (water, foliage...), which vanilla never does.
 
-The same `#moj_import <polytone_scene_volume.glsl>` has the flag helpers. Declare the `InScenePalette` sampler, and one `int` uniform per flag you want named `PolySceneFlag_<name>`, with a default value of `0`:
+The same `#moj_import <polytone_voxel_volume.glsl>` has the flag helpers. Declare the `InVoxelPalette` sampler, and one `int` uniform per flag you want named `PolyVoxelFlag_<name>`, with a default value of `0`:
 
 ```json
-{ "name": "PolySceneFlag_foliage", "type": "int", "count": 1, "values": [ 0 ] }
+{ "name": "PolyVoxelFlag_foliage", "type": "int", "count": 1, "values": [ 0 ] }
 ```
 
 Polytone fills it in. A flag no block uses stays `0` and never matches, so your shader still works when the pack that sets it is missing. Then:
 
 | Function | Returns |
 |----------|---------|
-| `polyHasSceneFlag(ivec3 local, int flag)` | if the block has that flag, e.g. `polyHasSceneFlag(cell, PolySceneFlag_foliage)` |
-| `polySceneIndexInCell(ivec3 local)` | the block's palette index. `0` (air) outside the volume |
-| `polyScenePaletteEntry(uint index)` | that entry as a `uvec4`: `x` is bytes r, g, b, a with red lowest, where rgb is the emitted light color when the emission is above 0 and the filter color otherwise, and `a = emission * 17` (so `unpackUnorm4x8(x)` gives the color and `a * 15` the level). In `y`, byte 0 is the opacity and byte 1 has one bit per solid face in the order down, up, north, south, west, east. `z` and `w` are the flag bits |
-| `polySceneCellAt(vec3 pos)` | the block a camera-relative position is in, to pass to the others |
+| `polyHasVoxelFlag(ivec3 local, int flag)` | if the block has that flag, e.g. `polyHasVoxelFlag(cell, PolyVoxelFlag_foliage)` |
+| `polyVoxelIndexInCell(ivec3 local)` | the block's palette index. `0` (air) outside the volume |
+| `polyVoxelPaletteEntry(uint index)` | that entry as a `uvec4`: `x` is bytes r, g, b, a with red lowest, where rgb is the emitted light color when the emission is above 0 and the filter color otherwise, and `a = emission * 17` (so `unpackUnorm4x8(x)` gives the color and `a * 15` the level). In `y`, byte 0 is the opacity and byte 1 has one bit per solid face in the order down, up, north, south, west, east. `z` and `w` are the flag bits |
+| `polyVoxelCellAt(vec3 pos)` | the block a camera-relative position is in, to pass to the others |
 
 Up to 64 different flag names can be used at once across all packs.
 
-### Tuning the scene volume
+### Tuning the voxel volume
 
-The cube size and how fast light spreads are user settings, not pack files: they sit in Polytone's own tab of the config screen (the paintbrush button on the resource pack screen) as `Scene Volume Size` (32-256 blocks per side, default 128, about 41 MB of VRAM) and `Light Spread Speed` (1-15 blocks per frame, default 3). Changing them reloads the volume.
+The cube size and how fast light spreads are user settings, not pack files: they sit in Polytone's own tab of the config screen (the paintbrush button on the resource pack screen) as `Light Range` (32-384 blocks along x and z, default 128), `Light Range Height` (64-256 blocks, default 128) and `Light Spread` (1-15 blocks per frame, default 3). 128 by 128 takes about 13 MB of VRAM. Changing them reloads the volume.

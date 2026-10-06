@@ -333,3 +333,14 @@ Here's an example colormap snippet. Note, as mentioned above, this will go into 
   "default: "[second colormap refence]"
 }
 ```
+
+An expression entry returns the color itself, so you don't need a texture. This one gives plains grass noisy patches that blend between two greens, while every other biome keeps vanilla grass color:
+
+```json
+{
+  "biomes": {
+    "minecraft:plains": "lerpColor(0xFF5E9E3A, 0xFFB5C94A, 0.5 + 0.5 * r.noise(o.x * 0.05, o.z * 0.05))"
+  },
+  "default": "minecraft:grass_color"
+}
+```
