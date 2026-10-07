@@ -103,3 +103,17 @@ Plain numbers and colors stay constant, so they cost nothing.
 
 > [!NOTE]
 > Lights only cost performance while they're on screen. With Veil, Polytone caps at 512 block lights and 256 entity lights, nearest first. With Built-in, the 64 entity, item and particle lights closest to the camera glow. Don't put a light on something as common as stone.
+
+## For Mod Developers
+
+Mods can add the same lights from code with `VoxelVolumeApi.registerCallback` (package `net.mehvahdjukaar.polytone.api`). Call it during client setup. The callback runs on every resource reload and can add block, entity, item and particle lights, per-block voxel flags, and per-block-entity voxel data. Pick `Activation.WITH_COLORED_LIGHTS` to only run it when a loaded pack has colored lights, or `Activation.ALWAYS`.
+
+```java
+VoxelVolumeApi.registerCallback(VoxelVolumeApi.Activation.ONLY_WITH_COLORED_LIGHT_PACKS, e -> {
+    e.addBlockLight(Blocks.GLOWSTONE, new ResolvedPointLight(0x60C0FF, 12));
+    e.addBlockLight(Blocks.CAMPFIRE, state -> state.getValue(CampfireBlock.LIT)
+            ? new ResolvedPointLight(0xFF8030, 14) : null);
+});
+```
+
+Lights from code take a fixed `ResolvedPointLight(color, radius)` or a function that returns one. Block functions run once per blockstate. Entity, item and particle functions run every tick, so keep them cheap. If a block entity's light data changes without a block update, call `VoxelVolumeApi.markDirty(pos)`.
