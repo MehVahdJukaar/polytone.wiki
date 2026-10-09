@@ -316,7 +316,7 @@ Accessible in all expressions.
 | rand(origin: double, bound: double)| double   | Returns a random double between origin and bound |
 | gaussian()                        | double     | Returns a random number following standard Gaussian distribution |
 | gaussian(mean: double, deviation: double) | double | Returns a random Gaussian with given mean and standard deviation |
-| noise(name: String, x: double, y: double) | double | Returns the value of a registered noise at (x, y). See the Custom Noises section on [Math Expressions](Math-Expressions#custom-noises) |
+| noise(name: String, x: double, y: double) | double | Returns the value of a registered noise at (x, y). See [Custom Noises](#custom-noises) |
 | noise(x: double, y: double)       | double     | Returns the value of the default Perlin simplex noise at (x, y) |
 
 ### Math Functions
@@ -417,3 +417,57 @@ For instance imagine your pack namespace is `my_pack` and the json file is calle
 
 > [!NOTE]
 > If you need more functions added to the API, contact me.
+
+## Custom Noises
+
+`r.noise(x, y)` samples a built-in simplex perlin noise with one octave of 1 and seed 0.
+
+You can define your own Perlin noises in `polytone/noises`. A noise has a `seed` and a list of `octaves`:
+
+```json
+{
+  "seed": 42,
+  "octaves": [
+    -5, 1, 2
+  ]
+}
+```
+
+Reference it by its id. For a noise at `mypack:mynoise`:
+
+```json
+{
+  "some_expression": "r.noise('mypack:mynoise', g.time, 0)"
+}
+```
+
+## Legacy Math Expressions
+
+Before scripting, expressions were plain exp4j math with uppercase variables, like `"0.2 + abs(POS_X) + rand() * 0.2"`. Fields that existed back then still accept that syntax so old packs keep loading, but it is deprecated. Write new packs with scripting.
+
+Two fields are still legacy only: the `expression` field of [Custom Item Models](Custom-Item-Models-(CIM)) and particle colors in [Custom Colors](Custom-Colors#particle-colors).
+
+To update an old expression, swap the variables and functions like this:
+
+| Legacy | Scripting |
+|---|---|
+| `POS_X`, `POS_Y`, `POS_Z` | `o.x`, `o.y`, `o.z` |
+| `TEMPERATURE`, `DOWNFALL` | `o.temperature`, `o.downfall` |
+| `SKY_LIGHT`, `BLOCK_LIGHT` | `o.skyLight`, `o.blockLight` |
+| `TIME` | `g.time` |
+| `DAY_TIME` | `g.dayTime` |
+| `RAIN` | `g.rain` |
+| `SEASON` | `g.seasonNumber` |
+| `PLAYER_X`, `PLAYER_Y`, `PLAYER_Z` | `p.x`, `p.y`, `p.z` |
+| `PLAYER_SPEED_SQUARED` | `p.speedSq` |
+| `RENDER_DISTANCE` | `c.viewDistance` |
+| `state_prop(i)` | `o.blockStateValue('propName')` (takes the property name and returns the raw value, not a 0-1 one) |
+| particle `AGE`, `LIFETIME`, `SCALE`, `ROLL`, `CUSTOM` | `o.age`, `o.life`, `o.size`, `o.roll`, `o.custom` |
+| particle `X`, `Y`, `Z`, `DX`, `DY`, `DZ` | `o.x`, `o.y`, `o.z`, `o.xd`, `o.yd`, `o.zd` |
+| particle `RED`, `GREEN`, `BLUE`, `ALPHA` | `o.red`, `o.green`, `o.blue`, `o.alpha` |
+| `rand()`, `gaussian()`, `noise(a, b)` | `r.rand()`, `r.gaussian()`, `r.noise(a, b)` |
+| `noise_mypack_mynoise(a, b)` | `r.noise('mypack:mynoise', a, b)` |
+| `pi`, `e` | `PI`, `E` |
+| `a ^ b` | `pow(a, b)` |
+
+So `"4*RENDER_DISTANCE - (min(RAIN * 2, 1) * 144)"` becomes `"4 * c.viewDistance - min(g.rain * 2, 1) * 144"`.

@@ -451,7 +451,7 @@ You can also omit the inner keys and just use the `same` syntax as Biome Modifie
 
 ## Timelines Modifications
 
-The before-mentioned `Timelines` can be found and viewed in the `timeline` data folder. I won't paste one here since they can be very big and are not really relevant to what we are doing. Timeline modification has not yet been added, as one can also do this stuff through Polytone Math Expressions by adding a Layer to your desired attribute in the `post_process` group in `Dimension Modifiers`.
+The before-mentioned `Timelines` can be found and viewed in the `timeline` data folder. I won't paste one here since they can be very big and are not really relevant to what we are doing. Timeline modification has not yet been added, as one can also do this stuff through Polytone [Scripting Expressions](Scripting-Expressions) by adding a Layer to your desired attribute in the `post_process` group in `Dimension Modifiers`.
 
 Timelines define many time-varying values like `visual/sunrise_sunset_color` or `visual/star_brightness`. If you tried to change these with no avail in the biome or dimension base group, you now know why: the Timeline group is applied later on! Use one of the post process groups.
 

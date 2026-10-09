@@ -184,7 +184,7 @@ A flat color works too. Expression colors don't, since these functions only know
 
 Particle colors let you easily change the color of ANY particle, modded or not.
 
-To do so, simply add the key `particle.[full particle id]`. As the value you can assign either a color number or a Math Expression.
+To do so, simply add the key `particle.[full particle id]`. As the value you can assign either a color number or a [legacy math expression](Scripting-Expressions#legacy-math-expressions). Scripting is not supported here.
 
 This feature only changes to a static color. For more control, use the [Particle Modifiers](Particle-Modifiers) system instead.
 

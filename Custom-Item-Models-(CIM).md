@@ -57,7 +57,7 @@ Here we assign 2 models to an item: one when it is renamed to "awesome_staff" an
 | `name_pattern` | Regex string | A regex pattern that will match the item custom name. Only use this if you really need it, as it's slower. For an exact match use the component name instead |
 | `entity_nbt` | NBT | A partial entity NBT which the holding entity will need to have for this model to be applied (can contain partial matches) |
 | `item_nbt_components` | map | A map of component types to NBT. The NBT is gotten from one of the few "custom_data" component types in the game which contain NBT. Can contain partial matches |
-| `expression` | Math expression | A math expression for further filtering. Notably you can use the `DAMAGE` variable here to filter items with a range of damage values. The expression evaluates to true when its output is not zero |
+| `expression` | [Legacy math expression](Scripting-Expressions#legacy-math-expressions) | A legacy math expression for further filtering, scripting is not supported here. Notably you can use the `DAMAGE` variable here to filter items with a range of damage values. The expression evaluates to true when its output is not zero |
 
 > [!TIP]
 > Try to avoid the last 3 fields (`entity_nbt`, `item_nbt_components`, `expression`) when possible, as those must be checked every render tick for all your models for a specific item. Using just `components` is much faster, especially when one item has many models.
@@ -98,7 +98,7 @@ The JSON syntax is the same as the one seen above in item modifiers, with the ad
 | `name_pattern` | Regex string | A regex pattern that will match the item custom name. Only use this if you really need it, as it's slower. For an exact match use the component name instead |
 | `entity_nbt` | NBT | A partial entity NBT which the holding entity will need to have for this model to be applied |
 | `item_nbt_components` | map | A map of component types to NBT. The NBT is gotten from one of the few "custom_data" component types in the game which contain NBT. Can contain partial matches |
-| `expression` | Math expression | A math expression for further filtering. Notably you can use the `DAMAGE` variable here to filter items with a range of damage values. The expression evaluates to true when its output is not zero |
+| `expression` | [Legacy math expression](Scripting-Expressions#legacy-math-expressions) | A legacy math expression for further filtering, scripting is not supported here. Notably you can use the `DAMAGE` variable here to filter items with a range of damage values. The expression evaluates to true when its output is not zero |
 
 As explained above, the `generated` model can be used as a shorthand to avoid manually adding a model json. For it to be valid, simply add a `.png` file with the same name as your `.json` in the same directory.
 
