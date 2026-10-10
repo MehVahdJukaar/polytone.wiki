@@ -348,6 +348,18 @@ or like so:
 }
 ```
 
+## Black Glowing Sign Outline
+
+Glowing sign text gets its outline from the dye text color, except for black, which has a hardcoded cream outline. Use `text.black_sign_glow` to change it
+
+```json
+{
+  "text":{
+    "black_sign_glow": "0x550000"
+  }
+}
+```
+
 ## Xp Orb
 
 Changes the color of xp orb entities.

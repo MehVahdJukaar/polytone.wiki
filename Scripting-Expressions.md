@@ -137,6 +137,7 @@ Available on all expressions.
 | seaLevel() | double | Sea level (Y coordinate) of the current dimension |
 | renderDistance() | double | Render distance from game options, in chunks |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
+| difficulty() | double | World difficulty. 0 peaceful, 1 easy, 2 normal, 3 hard |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
 | lastInteractedEntity() | Entity Context / null | The last entity the player right-clicked (e.g. the villager whose trade screen is open). Null if none or it despawned, so guard with `hasInteracted()` |
 | hasInteracted()        | boolean    | True if `lastInteractedEntity()` is currently available |
@@ -234,6 +235,7 @@ It can use EVERYTHING described in Entity Context PLUS these:
 |------------------------|------------|-------------------|
 | itemUseTicks()                   | double     | Item use ticks |
 | itemUsed() | string | Item used |
+| gameMode() | string | Game mode of the player: `survival`, `creative`, `adventure` or `spectator` |
 
 ### Particle Context
 
