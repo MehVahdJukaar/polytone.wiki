@@ -153,6 +153,8 @@ The section itself contains a lot of functions that query the world for attribut
 | x()                          | double     | Object X position |
 | y()                          | double     | Object Y position |
 | z()                          | double     | Object Z position |
+| distSq(other: Object)        | double     | Squared distance to another positional object, like `o.distSq(p)`. Faster than calling dist |
+| dist(other: Object)          | double     | Distance to another positional object |
 | block()                        | String     | Registered name of the block at the current position |
 | blockState()                   | String     | Full string representation of the block state |
 | blockStateValue(input: Object) | String / number      | Value of a specific block state property |
@@ -464,7 +466,7 @@ To update an old expression, swap the variables and functions like this:
 | `PLAYER_X`, `PLAYER_Y`, `PLAYER_Z` | `p.x`, `p.y`, `p.z` |
 | `PLAYER_SPEED_SQUARED` | `p.speedSq` |
 | `RENDER_DISTANCE` | `g.renderDistance` (in chunks, `c.viewDistance` is the same in blocks) |
-| `DISTANCE_SQUARED` | `square(o.x - c.x) + square(o.y - c.y) + square(o.z - c.z)` |
+| `DISTANCE_SQUARED` | `o.distSq(p)` |
 | `state_prop(i)` | `o.blockStateValue('propName')` (takes the property name and returns the raw value, not a 0-1 one) |
 | particle `AGE`, `LIFETIME`, `SIZE`, `ROLL`, `CUSTOM`, `COLOR` | `o.age`, `o.life`, `o.size`, `o.roll`, `o.custom`, `o.color` |
 | particle `SPEED` | `sqrt(square(o.xd) + square(o.yd) + square(o.zd))` |
