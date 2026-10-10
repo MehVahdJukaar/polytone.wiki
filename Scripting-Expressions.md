@@ -135,6 +135,7 @@ Available on all expressions.
 | skyType() | int | Sky type of current dimension. 1 for overworld, 2 for end, 0 for none|
 | dimensionType() | String | Name of current dimension |
 | seaLevel() | double | Sea level (Y coordinate) of the current dimension |
+| renderDistance() | double | Render distance from game options, in chunks |
 | rain()                 | double     | Current rain + thunder value. 0-1 |
 | environmentAttribute(attributeName: String) | String - number| Value of a global named environment attribute |
 | lastInteractedEntity() | Entity Context / null | The last entity the player right-clicked (e.g. the villager whose trade screen is open). Null if none or it despawned, so guard with `hasInteracted()` |
@@ -460,9 +461,11 @@ To update an old expression, swap the variables and functions like this:
 | `SEASON` | `g.seasonNumber` |
 | `PLAYER_X`, `PLAYER_Y`, `PLAYER_Z` | `p.x`, `p.y`, `p.z` |
 | `PLAYER_SPEED_SQUARED` | `p.speedSq` |
-| `RENDER_DISTANCE` | `c.viewDistance` |
+| `RENDER_DISTANCE` | `g.renderDistance` (in chunks, `c.viewDistance` is the same in blocks) |
+| `DISTANCE_SQUARED` | `square(o.x - c.x) + square(o.y - c.y) + square(o.z - c.z)` |
 | `state_prop(i)` | `o.blockStateValue('propName')` (takes the property name and returns the raw value, not a 0-1 one) |
-| particle `AGE`, `LIFETIME`, `SCALE`, `ROLL`, `CUSTOM` | `o.age`, `o.life`, `o.size`, `o.roll`, `o.custom` |
+| particle `AGE`, `LIFETIME`, `SIZE`, `ROLL`, `CUSTOM`, `COLOR` | `o.age`, `o.life`, `o.size`, `o.roll`, `o.custom`, `o.color` |
+| particle `SPEED` | `sqrt(square(o.xd) + square(o.yd) + square(o.zd))` |
 | particle `X`, `Y`, `Z`, `DX`, `DY`, `DZ` | `o.x`, `o.y`, `o.z`, `o.xd`, `o.yd`, `o.zd` |
 | particle `RED`, `GREEN`, `BLUE`, `ALPHA` | `o.red`, `o.green`, `o.blue`, `o.alpha` |
 | `rand()`, `gaussian()`, `noise(a, b)` | `r.rand()`, `r.gaussian()`, `r.noise(a, b)` |
@@ -470,4 +473,6 @@ To update an old expression, swap the variables and functions like this:
 | `pi`, `e` | `PI`, `E` |
 | `a ^ b` | `pow(a, b)` |
 
-So `"4*RENDER_DISTANCE - (min(RAIN * 2, 1) * 144)"` becomes `"4 * c.viewDistance - min(g.rain * 2, 1) * 144"`.
+`SUN_TIME` has no scripting equivalent yet.
+
+So `"4*RENDER_DISTANCE - (min(RAIN * 2, 1) * 144)"` becomes `"4 * g.renderDistance - min(g.rain * 2, 1) * 144"`.
