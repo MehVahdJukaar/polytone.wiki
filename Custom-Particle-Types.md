@@ -79,7 +79,7 @@ There are three kinds of custom particle, picked by the `type` field: `custom` (
 |--|--|--|
 |`type`| `custom`, `semi_custom` or `gpu` | `custom`, or `semi_custom` when `copy_from` is present |
 |`render_type`| Particle render type. Can be `opaque`, `translucent`, `invisible` or `additive_translucent` | `opaque`|
-|`model`| Allows specifying a 3d model for the particle | null |
+|`model`| A 3d model drawn in place of the sprite. Either the id of a block/item model, or an entity model object. See [Particle models](#particle-models) | null |
 |`offset`| Particle render offset. Either a world offset `[x, y, z]`, or `{"world": [x, y, z], "camera": 0.4}` where `camera` pulls the particle that many blocks toward the eye, so a glow inside a torch or against a wall draws over it without moving on screen |`"offset": [0, 0, 0]`|
 |`rotation_mode`| The way this particle will rotate. Can be `look_at_xyz`, `look_at_y`, `look_at_x`, `look_at_z`, `look_at_xz`,`none`, `look_up`,`look_west`, `movement_aligned`, `look_at_player`, `look_at_player_y` or custom (explained below)|`look_at_xyz`|
 |`light_level`| Particle block light emission, when combined with "lit" rendertype can set the brightness of a particle (0-15)|0|
@@ -124,6 +124,55 @@ The `colormap` field takes anything the plain `colormap` entry accepts (a refere
 | `on_spawn` | Sample once at spawn and freeze for the particle's whole life. Cheapest; use when the color never needs to change. |
 
 Writing `"colormap": "mymod:my_colormap"` is exactly the same as `{"colormap": "mymod:my_colormap", "cache": "none"}`.
+
+### Particle models
+
+`model` swaps the falt sprite for a 3d model. The particle still needs its sprite list, and `size`, `rotation_mode`, `roll`, colors and `render_type` all keep working.
+
+A plain id is a normal block/item model json (`assets/[namespace]/models/...`):
+
+```json
+{
+  "model": "mypack:particle/leaf"
+}
+```
+
+An object is an entity model, the cube and bone kind that mobs use:
+
+```json
+{
+  "render_type": "cutout",
+  "rotation_mode": "movement_aligned",
+  "model": {
+    "geometry": "mypack:moth",
+    "texture": "mypack:textures/particle/moth.png",
+    "animation": {
+      "left_wing": { "rotation": [0, 0, "sin(o.age * 0.9) * 50"] },
+      "right_wing": { "rotation": [0, 0, "-sin(o.age * 0.9) * 50"] },
+      "body": { "offset": [0, "cos(o.age * 0.2)", 0], "scale": "1 + o.custom" }
+    }
+  }
+}
+```
+
+|Parameter | Description |
+|--|--|
+|`geometry`| The model shape. Either the id of a file in `assets/[namespace]/polytone/custom_models/`, or the same definition written inline. The format is the one described in [Worn Models](Item-Modifiers#worn-models), without the humanoid bone requirement |
+|`texture`| Full path of the texture to wrap the model with. It is a standalone texture, not part of the particle atlas |
+|`animation`| Optional. Maps a bone name to the expressions that move it |
+
+The model origin sits on the particle position with y pointing up, and 16 model pixels are `size` blocks wide.
+
+Each entry in `animation` targets one bone. A plain name finds the bone at any depth, and a dotted path (`body.left_wing`) walks down from the top. All of its fields are optional _Particle Expressions_ (or plain numbers):
+
+|Parameter | Description |
+|--|--|
+|`rotation`| `[x, y, z]` in degrees, added to the rotation the bone has in the geometry. To only move some axis write them by name, like `{"z": "sin(o.age) * 50"}` |
+|`offset`| `[x, y, z]` in model pixels, added to the bone position. Also accepts the `{"y": ...}` form |
+|`scale`| Multiplies the bone size |
+|`visible`| The bone and its children are hidden when this is 0 or less |
+
+Animations run once per tick and are smoothed in between, like the rest of the particle parameters.
 
 If you instead wish to _Copy_ an existing particle behavior (with different sprites of course), you can use this simpler syntax here, just specify a particle ID. In this example we are adding a particle that behaves like `minecraft:flame`. Please note that particles with copied behaviour cannot be modified by most other parameters.
 
