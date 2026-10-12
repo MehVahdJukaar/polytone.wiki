@@ -40,23 +40,13 @@ Refer to the MC wiki for info on how to construct the other two files.
 
 ## Extra Shader Uniforms
 
-Polytone adds new uniforms to your post shaders. These work on **any** post shader and can be added by adding the following block to your shader file.
-
-Once added you can then use those parameters. They are very useful to construct extra effects using matrices that are usually only available in core shaders. For example you can use the world projection matrix, `PolyProjMat`:
+Polytone adds new uniforms to your shaders. They work on **any** post or core shader. Import them at the top of your shader file:
 
 ```glsl
-
-layout (std140) uniform PolyGlobals {
-    mat4 PolyProjMat;
-    mat4 PolyModelViewMat;
-    float PolySunAngle;
-    float PolyDayTime;
-    float PolyDeltaTime;
-    ivec3 PolyPlayerBlockPos;
-    vec3 PolyPlayerOffset;
-};
-
+#moj_import <polytone_globals.glsl>
 ```
+
+That declares all of them, so don't declare them again. Then list the ones you use in the shader json's `uniforms`, like any other uniform. They are very useful to construct extra effects using matrices that are usually only available in core shaders.
 
 The available fields are:
 - `PolyProjMat` - the world projection matrix
@@ -67,13 +57,14 @@ The available fields are:
 - `PolyPlayerBlockPos` - the (lerped) player feet position, truncated to integer block coordinates
 - `PolyPlayerOffset` - the fractional remainder of the player position
 
-The player position is split into an integer block position and a float offset (the same trick vanilla uses for the camera) so that shaders keep full float precision at large world coordinates. Reconstruct the exact position with:
+The player position is split into an integer block position and a float offset (the same trick vanilla uses for the camera) so that shaders keep full float precision at large world coordinates.
 
-```glsl
-vec3 playerPos = vec3(PolyPlayerBlockPos) - PolyPlayerOffset;
-```
+The same import has two helpers:
 
-These are bound as a single std140 UBO, so they must be declared in this exact order. You may declare only the leading fields you actually use (e.g. just `PolyProjMat`), but never reorder or skip a field in the middle.
+| Function | Returns |
+|----------|---------|
+| `polyPositionFromDepth(vec2 uv, float depth)` | the camera-relative position of a pixel, from its screen uv and the value read from the depth buffer. Needs `PolyProjMat` and `PolyModelViewMat` |
+| `polyPlayerPos()` | the player position in world coordinates, `vec3(PolyPlayerBlockPos) - PolyPlayerOffset` |
 
 ## Expression-Driven Uniforms
 
@@ -241,23 +232,27 @@ To request it, declare any of the `PolyVoxelVolume*` uniforms below in a pass of
 | `InVoxelLight` | `sampler3D` | the light values, one texel per block, stored as level / 15. It wraps around, so read it through the helpers below |
 | `PolyVoxelVolumeOrigin` | `vec3` | the volume's first corner, relative to the camera |
 | `PolyVoxelVolumeOriginTexel` | `ivec3` (`"type": "int", "count": 3`) | where that corner sits inside the wrapped-around texture |
-| `PolyVoxelVolumeSize` | `int` | width in blocks, along x and z. `0` while the volume isn't available |
+| `PolyVoxelVolumeWidth` | `int` | width in blocks, along x and z. `0` while the volume isn't available |
 | `PolyVoxelVolumeHeight` | `int` | height in blocks, along y. Players can set width and height separately in the Polytone config |
 
-Light is in vanilla light levels, `0` to `15` per color channel. Pair it with `"use_depth_buffer": true` to rebuild each pixel's camera-relative position from depth (same as the shadow map example), then import Polytone's sampling helpers at the top of your shader:
+Light is in vanilla light levels, `0` to `15` per color channel. Pair it with `"use_depth_buffer": true` and `polyPositionFromDepth` from `polytone_globals.glsl` to get each pixel's camera-relative position, then import Polytone's sampling helpers at the top of your shader:
 
 ```glsl
 #moj_import <polytone_voxel_volume.glsl>
 ```
 
-That declares the samplers and these uniforms for you, so don't declare them again. The uniforms still go in your program json. `InVoxelLight` and `InVoxelCells` are 3D textures that Polytone binds itself, so they don't need to be in the json's `samplers` list. For light it gives you two functions:
+That declares the samplers and these uniforms for you, so don't declare them again. The uniforms still go in your program json. `InVoxelLight` and `InVoxelCells` are 3D textures that Polytone binds itself, so they don't need to be in the json's `samplers` list. For light it gives you:
 
 | Function | Returns |
 |----------|---------|
-| `polyBlockLight(vec3 pos, vec3 normal)` | smooth light at a camera-relative position. Pass the surface normal so it reads the air in front of a face instead of the inside of the block |
-| `polyLightInCell(ivec3 local)` | the raw light of one block, `local` counted from the volume's first corner. `0` outside the volume |
+| `polyBlockLight(vec3 pos, vec3 normal)` | smooth light at a camera-relative position. Pass the surface normal so it reads the air in front of a face instead of the inside of the block, or `vec3(0.0)` if there is none. `0` outside the volume |
+| `polyBlockLightInCell(ivec3 local)` | the raw light of one block, `local` counted from the volume's first corner. `0` outside the volume |
+| `polyVoxelVolumeFade(vec3 pos)` | `1` near the camera, dropping to `0` at the edge of the volume. Multiply your light by it so it doesn't pop in as you move |
+| `polyHasVoxelVolume()` | `false` while the volume isn't available |
 
-For example: `vec3 light = polyBlockLight(worldRel, normal) / 15.0;`
+For example: `vec3 light = polyBlockLight(pos, normal) * polyVoxelVolumeFade(pos) / 15.0;`
+
+If you just want all the colored light at a point, import `polytone_colored_light.glsl` instead. It pulls in the volume and the moving point lights and gives you `polyColoredLight(vec3 pos, vec3 normal)`, already faded at the volume edge. It needs the point light uniforms in the json too.
 
 #### In core shaders
 
@@ -290,6 +285,8 @@ It works by rewriting the lightmap lookup in every core vertex shader that reads
 
 #### Voxel flags
 
+Advanced
+
 Block modifiers can give blocks [`voxel_flags`](Block-Properties-Modifiers#voxel-flags), and shaders can check them for any block in the volume. This tells a post shader what each pixel is (water, foliage...), which vanilla never does.
 
 The same `#moj_import <polytone_voxel_volume.glsl>` has the flag helpers. Declare the `InVoxelPalette` sampler, and one `int` uniform per flag you want named `PolyVoxelFlag_<name>`, with a default value of `0`:
@@ -303,9 +300,20 @@ Polytone fills it in. A flag no block uses stays `0` and never matches, so your 
 | Function | Returns |
 |----------|---------|
 | `polyHasVoxelFlag(ivec3 local, int flag)` | if the block has that flag, e.g. `polyHasVoxelFlag(cell, PolyVoxelFlag_foliage)` |
-| `polyVoxelIndexInCell(ivec3 local)` | the block's palette index. `0` (air) outside the volume |
-| `polyVoxelPaletteEntry(uint index)` | that entry as a `uvec4`: `x` is bytes r, g, b, a with red lowest, where rgb is the emitted light color when the emission is above 0 and the filter color otherwise, and `a = emission * 17` (so `unpackUnorm4x8(x)` gives the color and `a * 15` the level). In `y`, byte 0 is the opacity and byte 1 has one bit per solid face in the order down, up, north, south, west, east. `z` and `w` are the flag bits |
 | `polyVoxelCellAt(vec3 pos)` | the block a camera-relative position is in, to pass to the others |
+| `polyVoxelLocalPos(vec3 pos)` | the same position before rounding, so `fract` of it is where you are inside the block |
+
+The palette also tells you what vanilla knows about each block. Get a block's entry once and ask it:
+
+| Function | Returns |
+|----------|---------|
+| `polyVoxelEntryInCell(ivec3 local)` | the block's palette entry. Air outside the volume |
+| `polyVoxelEmission(uvec4 entry)` | the light level it gives off, `0` to `15` |
+| `polyVoxelColor(uvec4 entry)` | the color of that light, or the color it tints light passing through when it emits none |
+| `polyVoxelOpacity(uvec4 entry)` | light levels lost crossing it, `15` stops light |
+| `polyVoxelHasSolidFace(uvec4 entry, int direction)` | if that face blocks light. Directions are `0` down, `1` up, `2` north, `3` south, `4` west, `5` east |
+| `polyHasVoxelFlag(uvec4 entry, int flag)` | same as above, for when you already have the entry |
+| `polyVoxelIndexInCell(ivec3 local)` | the block's palette index. `0` is air |
 
 Up to 64 different flag names can be used at once across all packs.
 
