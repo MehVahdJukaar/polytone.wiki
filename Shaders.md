@@ -46,7 +46,10 @@ Polytone adds new uniforms to your shaders. They work on **any** post or core sh
 #moj_import <polytone_globals.glsl>
 ```
 
-That declares all of them, so don't declare them again. Then list the ones you use in the shader json's `uniforms`, like any other uniform. They are very useful to construct extra effects using matrices that are usually only available in core shaders.
+That declares all of them, so don't declare them again. On 1.21.1, also list the ones you use in the shader json's `uniforms`, like any other uniform. From 26.1 there is nothing to list.
+
+> [!NOTE]
+> The import lines and every `poly...` function are the same on all versions, so one shader source works everywhere. What differs is behind the import: from 26.1 these values come as uniform blocks, there are no shader jsons to add them to, and importing a file is what asks Polytone to provide it. Declaring the uniforms by hand instead of importing only works on 1.21.1. They are very useful to construct extra effects using matrices that are usually only available in core shaders.
 
 The available fields are:
 - `PolyProjMat` - the world projection matrix
