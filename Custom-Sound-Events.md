@@ -49,3 +49,17 @@ This is a vanilla concept and as such you can reference the [Official Minecraft 
 
 Note that the content of the `"sounds"` object is a list contaning the path of the actual `.ogg` files that will be played.
 Also remember to add a translation string in your lang file.
+
+## Sounds Load Conditions
+
+Entries in any `sounds.json` accept the same `polytone_condition` field as pack overlays (see [Tweaks](Extra-Features-&-Tweaks)). If it is false the entry is ignored.
+Use this to easily add conditional sounds without cluky overlaus.
+```json
+{
+  "block.anvil.land": {
+    "replace": true,
+    "polytone_condition": { "require_config": "my_pack:quiet_anvils" },
+    "sounds": ["my_pack:anvil/soft_land"]
+  }
+}
+```
