@@ -449,6 +449,22 @@ You can also omit the inner keys and just use the `same` syntax as Biome Modifie
 }
 ```
 
+## Sky and Fog Colormaps
+
+The replacement for OptiFine's `sky0.png` / `fog0.png` and for the old `sky_colormap` / `fog_colormap` fields. Use a Biome Modifier that targets every biome in the dimension:
+
+```json
+{
+  "targets": "#minecraft:is_overworld",
+  "attributes_modifiers": {
+    "minecraft:visual/sky_color": "my_pack:sky",
+    "minecraft:visual/fog_color": "my_pack:fog"
+  }
+}
+```
+
+The biome group runs before the timeline and weather, so the sky still gets dark at night and during rain. Don't put these in a Dimension Modifier: in `base` the biomes override them, and in `post_process` the night stays as bright as the day.
+
 ## Timelines Modifications
 
 The before-mentioned `Timelines` can be found and viewed in the `timeline` data folder. I won't paste one here since they can be very big and are not really relevant to what we are doing. Timeline modification has not yet been added, as one can also do this stuff through Polytone [Scripting Expressions](Scripting-Expressions) by adding a Layer to your desired attribute in the `post_process` group in `Dimension Modifiers`.
