@@ -456,4 +456,4 @@ The before-mentioned `Timelines` can be found and viewed in the `timeline` data 
 Timelines define many time-varying values like `visual/sunrise_sunset_color` or `visual/star_brightness`. If you tried to change these with no avail in the biome or dimension base group, you now know why: the Timeline group is applied later on! Use one of the post process groups.
 
 > [!TIP]
-> Generally, if you want to just edit single values, you are better off adding stuff in the `post_process` layers. This will make sure that no other modification happens after yours, possibly overriding them.
+> `post_process` layers make sure nothing overrides your value, but they also override the timeline: a day sky or fog color set there stays bright at night.
