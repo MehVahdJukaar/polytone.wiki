@@ -73,7 +73,7 @@ Same idea and names as the custom particle initializer: _Block Expressions_ (scr
 | Parameter | Description | Default |
 |---|---|---|
 | `size` | Half-width in blocks. | `0.1` |
-| `lifetime` | Ticks. | `40` |
+| `lifetime` | Ticks. 0 or less skips the spawn entirely, so you can gate a particle on weather, biome or position here. | `40` |
 | `red` `green` `blue` `alpha` | Colour channels, 0-1. | `1` |
 | `colormap` | A [Colormap](Colormaps) sampled where the particle spawns and multiplied into `red`/`green`/`blue`. Same field as custom particles, except a GPU particle never ticks, so the colour is frozen at spawn like their `on_spawn` cache mode. | none |
 | `roll` | Starting roll in radians. | `0` |
