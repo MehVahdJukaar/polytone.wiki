@@ -130,6 +130,8 @@ Available on all expressions.
 |------------------------|------------|-------------------|
 | time()                 | double     | Current game time in ticks |
 | dayTime() | double | Current day time in ticks. Keeps counting past 24000, use `g.dayTime() % 24000` for the time of day |
+| moonPhase() | int | Moon phase, 0 to 7. 0 is full moon, 4 is new moon (1.21.1) |
+| moonBrightness() | double | How bright the current moon phase is. 1 at full moon, 0 at new moon (1.21.1) |
 | season()               | String     | Current season name, if a season mod is present |
 | seasonNumber()         | double      | Current season number. 0-1 |
 | skyType() | int | Sky type of current dimension. 1 for overworld, 2 for end, 0 for none|

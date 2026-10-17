@@ -78,6 +78,7 @@ Same idea and names as the custom particle initializer: _Block Expressions_ (scr
 | `colormap` | A [Colormap](Colormaps) sampled where the particle spawns and multiplied into `red`/`green`/`blue`. Same field as custom particles, except a GPU particle never ticks, so the colour is frozen at spawn like their `on_spawn` cache mode. | none |
 | `roll` | Starting roll in radians. | `0` |
 | `custom` | A free number stored on the particle, for custom shaders. | `0` |
+| `dx` `dy` `dz` | Extra starting velocity in blocks per tick, added to whatever the spawner passes. Ambient biome particles spawn at rest, so this is how you give them motion (wind, slanted rain). | `0` |
 
 Things a GPU particle does not do, on purpose: physics and collision (`kill_below_heightmap` is the one concession), a ticker, colormaps that follow the particle (`colormap` is sampled once at spawn), sound and particle emission, `kill_*` rules. If you need one of them, it is a Custom Particle.
 

@@ -44,6 +44,8 @@ Here's a list of all the json file attributes and their function.
 | `constant_ambient_light` | boolean | Makes lightmap brighter. Used in The End |
 | `no_weather_fog_darken` | boolean | Makes fog color not get darkened during rain and thunder |
 | `no_weather_sky_darken` | boolean | Makes sky color not get darkened during rain and thunder |
+| `no_night_fog_darken` | boolean | Makes fog color not get darkened at night. Your fog colormap then decides the night color on its own |
+| `no_night_sky_darken` | boolean | Makes sky color not get darkened at night. Your sky colormap then decides the night color on its own |
 | `translucent_sun_and_moon` | boolean | Draws the sun and moon with normal transparency instead of adding them on top of the sky color. Use it if your sun texture looks washed out on a bright sky. Black pixels are no longer see-through, use alpha instead |
 | `targets` | list or object | A list of ids or tag of dimensions to target, used for explicit targeting. If empty it will go by the file name. Can also contain an entire _Dimension Type_ json instead and will match all dimensions that have those properties. Check the minecraft wiki for more info on dimension types jsons |
 
@@ -122,6 +124,23 @@ Note that one could have also pre scaled fog distance with env attribute to canc
 When adding Sky, Fog or Sunset Colormaps you can, as usual, reference existing previously defined Colormaps like in the example above.
 
 If you want, as in other places, you can also _inline_ a colormap definition (read about them in their own page as well as the [Block Properties Modifiers](Block-Properties-Modifiers) page).
+
+Sky and Fog Colormaps can also be a plain [Scripting Expression](Scripting-Expressions). In there `v` is the color the biome would have had, so you can tweak it instead of replacing it. This makes the sky a deeper blue in every biome:
+
+```json
+{
+  "sky_colormap": "hsb(hue(v), min(1, saturation(v) * 1.35), brightness(v))"
+}
+```
+
+The game still darkens both of them at night on top of what you return. To pick the night colors yourself, set `no_night_sky_darken` / `no_night_fog_darken` and blend towards your night color with a time based expression, for example:
+
+```json
+{
+  "no_night_sky_darken": true,
+  "sky_colormap": "lerpColor(0xFF0C1838, v, clamp(2 * cos(fract(g.dayTime / 24000 - 0.25) * TAU) + 0.5, 0, 1))"
+}
+```
 
 When inlining, similarly to what was done in block modifiers, you'll have to place a texture file in the same path as the .json file.
 

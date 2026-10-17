@@ -67,6 +67,8 @@ Here's what each of them does
 By adding the string `_thunder` or `_rain` at the very end of your texture file you'll be able to define lightmaps specific for those events. Note that if you do the .json file will need its normal name. Obviously adding these extra textures is optional.
 Note that if you dont the game will follow its normal logic, sampling the lightmap using lower skylight valye when its raining and thundering (say from 0 skylight to 10 instead of 15).
 
+These textures fade in with the rain: at half rain strength you get half the rain colors and half the normal ones. Draw them for full rain and full thunder.
+
 If you do however define them know that by default their sampling behavior will span the entire lightmap meaning you are likely want to darken them manually.
 
 ## Lightmap Configuration
@@ -81,7 +83,7 @@ In addition to adding one or more texture files you can also add a `.json` file 
 |`lightning_strike_columns`| `true` | True if the last column should represent lightning strike colors. |
 |`sky_lerp_factor`| `0.5` | Affects sky color interpolation time. Set to 0 to have instant transitions. Set to a higher number to have smoother transitions between colors. |
 |`torch_lerp_factor`| `0` | Affects torch color interpolation time. Best to keep it low if you intend to use torch flicker. |
-|`base_light`| `0.04` | Increases brightness slightly. Only set to 0 if you intend on having a pitch black lightmap. |
+|`base_light`| `0.04` | Increases brightness slightly. Applied before and after the brightness setting, like vanilla, so the default keeps caves exactly as dark as vanilla. Only set to 0 if you intend on having a pitch black lightmap. |
 
 All parameters are optional.
 
