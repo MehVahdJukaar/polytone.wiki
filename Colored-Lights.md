@@ -76,7 +76,7 @@ This works on [Block](Block-Properties-Modifiers), [Item](Item-Modifiers), [Enti
 
 ## Expressions
 
-Every value takes an [expression](Scripting-Expressions), so you can pick which states glow without a `state_predicate`, and you can animate the light. A brightness of 0 means no light:
+Every value takes an [expression](Scripting-Expressions), so you can pick which states glow without a `state_predicate`. A brightness of 0 means no light:
 
 ```json
 {
@@ -88,16 +88,7 @@ Every value takes an [expression](Scripting-Expressions), so you can pick which 
 }
 ```
 
-Or make it flicker:
-
-```json
-{
-  "colored_light": {
-    "color": "#FF8A3C",
-    "brightness": "0.85 + 0.15 * sin(g.time() * 0.2)"
-  }
-}
-```
+Block lights are worked out once per block state, so use state values only. Time, weather and position are read once and never update. Entity, item and particle lights are evaluated every tick, so those can animate.
 
 Plain numbers and colors stay constant, so they cost nothing.
 
