@@ -105,6 +105,7 @@ Each JSON needs to have the following attributes:
 | `rounds` | true | if output of the samplers is rounded to nearest pixel instead of floored to the greatest whole pixel below. Generally dont add this|
 | `use_player_position` | true | Boolean. Items only. Position or biome based colormaps sample where the player stands, so icons change as you travel. Set to `false` to use `default_color` instead, like vanilla. |
 | `color_modifier` | null | A set of 3 math expressions that will be applied to the colors components. The field is an object with a "red", "green" and "blue" expressions, these work the same as the samplers above with the addition of `o.red`, `o.green` and `o.blue`, which are the original colormap sampled colors. Use this to modify the output color of a colormap further. It can also have a `color` expression that returns the whole color at once, with the sampled one available as `o.color`, for example `hsb(hue(o.color), saturation(o.color) * 0.5, brightness(o.color))`. It runs before the per-channel ones, which then see its result. Advanced users only|
+| `fallback_colormap` | `original` | Where the color comes from when the sampled pixel is fully transparent. Can be a colormap reference, a single color or an expression. See [Fallback](#fallback). |
 
 For more info about expressions, visit the [Scripting Expressions](Scripting-Expressions) page.
 
@@ -126,6 +127,11 @@ Once you have added your Colormap file the only thing you need to do is Referenc
 }
 ```
 Note that some modifiers might use multiple Colormaps and thus have different names for their fields. Item Modifiers, for example, use the `colormap` field for item tint and `bar_colormap` for durability bar colors.
+
+### Fallback
+
+Fully transparent pixels in the texture use `fallback_colormap` instead. By default that's `original`: the color the block, fog or sky had before Polytone. 
+Set it to any colormap, color or expression to change that, for example `"fallback_colormap": "grass_color"`.
 
 ## Inlining
 
@@ -186,6 +192,7 @@ Note that the first 3 types already have a texture associated as those are the 3
 | `grass_color` | false | Vanilla grass biome color resolver (grasscolor.png) |
 | `foliage_color`| false |Vanilla foliage biome color resolver (foliagecolor.png)|
 | `water_color`| false |Vanilla biome water color resolver (watercolor.png)|
+| `original`| false | Whatever color was there before Polytone. Only useful as a `fallback_colormap`, used on its own it gives white |
 | `biome_sample`| true |Samples with similar logic as `grass_color`, having `temperature` on one axis and `downfall` on the other. Unlike grass color its **not** triangular|
 | `triangular_biome_sample`| true| Samples with same exact logic as `grass_color` (temperature/ humidity on each axis, with triangular shape)|
 | `fixed` | true |Just gets a single pixel at 0,0 |
@@ -255,6 +262,8 @@ Note that we use "biome_id" as sampler as that is the only one that will use the
 ```
 
 Note that all biomes that are **not** included will map to `0`.
+
+This is also the case for modded biomes and custom biomes from servers. To leave their colors alone, start your mapper at `1` and make the pixels at `0` fully transparent: those biomes then keep their original colors (see [Fallback](#fallback)). The same goes for the `grid` colormap type.
 
 If you wish to work with pixel coordinates instead, you can add the `texture_size` string to it. This will divide all your values by that amount, essentially letting you workwith pixel coordinates instead of relative ones.
 Obviousluy texture size will have to match your colormap dimension.
