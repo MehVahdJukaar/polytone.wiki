@@ -223,6 +223,30 @@ Here you can change the color and offset of the fishing line from a fishing rod
 }
 ```
 
+## Lightning Bolt
+
+Changes the color of lightning bolts. If you leave out the alpha it keeps the vanilla transparency.
+
+```json
+{
+  "lightning_bolt": {
+    "color": "0x7373ff"
+  }
+}
+```
+
+## Block Outline
+
+Changes the color of the outline drawn around the block you are looking at. Same alpha rule as lightning: leave it out to keep the vanilla one.
+
+```json
+{
+  "block_outline": {
+    "color": "0xffffff"
+  }
+}
+```
+
 ## Spawn Egg Colors
 
 > [!NOTE]
