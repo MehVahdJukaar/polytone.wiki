@@ -205,7 +205,10 @@ The shadow map's internals are overridable per pack with a single file at `[your
   "resolution": 2048,
   "update_interval": 0.0,
   "render_entities": true,
-  "render_block_entities": true
+  "render_block_entities": true,
+  "sky_shadow_strength": 0.0,
+  "pixelation": 0.0,
+  "far_coverage": 0.0
 }
 ```
 
@@ -217,6 +220,9 @@ The shadow map's internals are overridable per pack with a single file at `[your
 | `update_interval` | `0` | Minimum ticks between shadow-map re-renders (`0` = every frame). Between renders the map is reused and just re-aligned to camera movement, so raising this saves performance at the cost of update latency (moving objects and the sun's shadow lag a little). `1` ~= 20 updates/s, `2` ~= 10/s (a tick is 50 ms). |
 | `render_entities` | `true` | Whether entities cast shadows. Their models are rebuilt on the CPU for every shadow render, so this is the biggest saving available to a pack that only wants terrain shadows. |
 | `render_block_entities` | `true` | Whether block entities (chests, banners, signs) cast shadows. Same cost as entities, usually far less noticeable. |
+| `sky_shadow_strength` | `0` | Built-in shadows, no post chain needed. Above `0`, terrain, entities and particles in the sun's shadow lose this share of their **sky** light (`0.5` = sky light 15 lights them like 7.5). Block light is left alone, so caves and torch-lit spots don't get darker. Overworld-like dimensions only, and players can turn it off with the `Pack Shadows` option. |
+| `pixelation` | `0` | `sky_shadow_strength` only. Snaps shadow edges to a world grid with this many cells per block. `16` matches block texels, `0` keeps them smooth. Cells get coarser with distance so far shadows don't shimmer. |
+| `far_coverage` | `0` | `sky_shadow_strength` only. When larger than `coverage`, renders a second, coarser map (terrain only) reaching this far, which takes over where the main one fades out. Costs a second terrain draw, staggered on a different frame when `update_interval` is above `0`. |
 
 > [!TIP]
 > `coverage` and `resolution` together set shadow sharpness: texels-per-block = `resolution / (2 x coverage)`. Halving `coverage` doubles sharpness (but shadows fade out closer to you); doubling `resolution` doubles sharpness (but quadruples memory).
