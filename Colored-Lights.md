@@ -48,6 +48,8 @@ The long form of `colored_light` looks like this:
 
 `radius` is in blocks and defaults to the block's own light level (8 for everything else). `brightness` multiplies the color and defaults to 1.
 
+Block lights only add color. How far and how bright they shine always comes from the block's own vanilla light level, so `radius` does nothing on blocks (except with Veil) and a block that doesn't give off light gets no colored light either. A `brightness` of 0 leaves the block's light white.
+
 ## Target Types
 
 `item` lights up the item, both when it's lying on the ground and when someone is holding it. A held item simply lights up whoever holds it, from the middle of their hitbox. `entity` lights up the mob itself:
@@ -68,7 +70,7 @@ If you already have a modifier for the thing you want to light up, just add `col
 // block_modifiers/sea_lantern.json
 {
   "sound_type": "glass",
-  "colored_light": { "color": "#8FE8DC", "radius": 14 }
+  "colored_light": "#8FE8DC"
 }
 ```
 
@@ -76,7 +78,7 @@ This works on [Block](Block-Properties-Modifiers), [Item](Item-Modifiers), [Enti
 
 ## Expressions
 
-Every value takes an [expression](Scripting-Expressions), so you can pick which states glow without a `state_predicate`. A brightness of 0 means no light:
+Every value takes an [expression](Scripting-Expressions), so you can pick which states glow without a `state_predicate`. A brightness of 0 means no colored light:
 
 ```json
 {
