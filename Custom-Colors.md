@@ -439,6 +439,7 @@ This is a misc category that contains some colors and other parameters. Here is 
      "blindness_fog_distance": 5,
      "darkness_fog_distance": 15,
      "boss_fog_distance": 96,
+     "sky_render_distance": 12,
      "star_size": "0.15 + r.rand() * 0.1",
      "star_count": 1500
   }
@@ -459,6 +460,8 @@ Note that a fluid `fog_colormap` is applied after all of this, so it's never aff
 `powder_snow_fog` is the fog color while the camera is inside powder snow, which vanilla hardcodes. Lava fog is a fluid, so use a [Fluid Properties Modifier](Fluid-Properties-Modifiers) for that one.
 
 The three `_fog_distance` ones are the fog end distances the game hardcodes for the Blindness effect (5), the Darkness effect (15) and for bosses that add world fog like the Wither and the Ender Dragon (96, with fog starting at 10). Values above are the vanilla ones.
+
+`sky_render_distance` locks the sky and fog color to how they look at that render distance (2 to 32).  Dont set to have vanilla behavior.
 
 `star_size` and `star_count` change the star mesh. Both take a number or a [Scripting Expression](Scripting-Expressions).
 `star_size` is the half width of each star quad and runs once per star, so use `r` to vary it: a plain number makes every star the same size.
