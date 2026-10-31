@@ -51,6 +51,9 @@ That declares all of them, so don't declare them again. On 1.21.1, also list the
 > [!NOTE]
 > The import lines and every `poly...` function are the same on all versions, so one shader source works everywhere. What differs is behind the import: from 26.1 these values come as uniform blocks, there are no shader jsons to add them to, and importing a file is what asks Polytone to provide it. Declaring the uniforms by hand instead of importing only works on 1.21.1. They are very useful to construct extra effects using matrices that are usually only available in core shaders.
 
+> [!NOTE]
+> 26.3 is the exception. It compiles shaders to SPIR-V for Vulkan, so `#moj_import` becomes `#include`, and every `in`/`out` needs a `layout(location = N)` plus `#extension GL_ARB_separate_shader_objects : require` under `#version`. Vanilla's own 26.3 shaders show the pattern. Put the 26.3 versions in a format 97 overlay so 26.2 and older keep the old files.
+
 The available fields are:
 - `PolyProjMat` - the world projection matrix
 - `PolyModelViewMat` - the world model-view (camera) matrix

@@ -104,6 +104,14 @@ There is no shader json any more: a `shader` id points at `assets/[namespace]/sh
 - Everything in `uniforms` becomes its own single-float UBO block, like post shader uniforms: `layout(std140) uniform MyName { float value; };`.
 - The usual vanilla includes work: `<minecraft:fog.glsl>`, `<minecraft:dynamictransforms.glsl>` (`ModelViewMat`, `ColorModulator`), `<minecraft:projection.glsl>` (`ProjMat`).
 
+### 26.3 and up
+
+Same record and uniforms as above, but 26.3 compiles shaders to SPIR-V for Vulkan, so the GLSL is stricter:
+
+- `#moj_import` is gone. Write `#include <polytone:gpu_particle.glsl>`, same for the vanilla includes.
+- Every `in` and `out` needs `layout(location = N)`, and `#extension GL_ARB_separate_shader_objects : require` goes under `#version`. The vertex inputs are locations 0 to 5 in the order listed above. The `.fsh` inputs must use the same locations as the `.vsh` outputs.
+- `gl_VertexID` is now `gl_VertexIndex`.
+
 ### Both
 
 - `Sampler0` is your texture, `Sampler1` the heightmap (r = low byte, g = high byte of the surface height above minY), `Sampler2` the lightmap. Fog uniforms are the standard ones, use `fog.glsl` as usual.
