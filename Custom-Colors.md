@@ -464,7 +464,7 @@ The three `_fog_distance` ones are the fog end distances the game hardcodes for 
 `sky_render_distance` locks the sky and fog color to how they look at that render distance (2 to 32).  Dont set to have vanilla behavior.
 
 `star_size` and `star_count` change the star mesh. Both take a number or a [Scripting Expression](Scripting-Expressions).
-`star_size` is the half width of each star quad and runs once per star, so use `r` to vary it: a plain number makes every star the same size.
+`star_size` is the half width of each star quad and runs once per star, so use `r` to vary it: a plain number makes every star the same size. `v` is the size vanilla rolled for that star.
 `star_count` runs once on load. Vanilla tries 1500 random points and keeps roughly half, so the visible count is about half of what you set.
 
 ## Entity Shadows
