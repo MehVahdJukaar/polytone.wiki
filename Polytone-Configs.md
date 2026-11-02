@@ -38,11 +38,11 @@ See the [Tweaks](Extra-Features-&-Tweaks) section for more info.
 
 ## JSON Format
 
-Configuration entries come in three formats: **NumberConfig**, **StringConfig** and **BooleanConfig**.
+Configuration entries come in four formats: **NumberConfig**, **StringConfig**, **BooleanConfig** and **ColorConfig**.
 
 ### Common Fields
 
-These fields are shared by all three config types:
+These fields are shared by all config types:
 
 | Field | Description |
 |----------------|-------------|
@@ -84,6 +84,16 @@ Renders as a cycle button. Adds:
 Renders as an ON/OFF toggle. No extra fields beyond the common ones.
 
 `presets`/`section_presets` values and `default_value` are booleans (`true`/`false`).
+
+### Color Config
+
+Renders as a button with a color swatch. Clicking it opens a color picker. Adds:
+
+| Field | Description |
+|----------------|-------------|
+| `alpha` | Optional, default `false`. When `true` the color keeps its alpha and the picker shows an alpha bar |
+
+`presets`/`section_presets` values and `default_value` are hex strings like `"#FF8800"` (or `"#80FF8800"` with alpha). Use strings here: a plain integer `default_value` would be read as a Number Config. In expressions `config(id)` returns the packed color int.
 
 Example:
 
