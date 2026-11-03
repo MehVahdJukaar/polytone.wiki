@@ -54,7 +54,7 @@ An optional `selector` expression is evaluated once per position and its value i
     "": {
       "type": "polytone:expression",
       "fabric:type": "polytone:expression",
-      "selector": "b.temperature()",
+      "selector": "o.temperature()",
       "cases": [
         { "when": "v > 0.8", "model": { "model": "minecraft:block/red_sand" } },
         { "when": "v > 0.3", "model": [ { "model": "minecraft:block/sand" }, { "model": "minecraft:block/suspicious_sand" } ] }
@@ -65,7 +65,7 @@ An optional `selector` expression is evaluated once per position and its value i
 }
 ```
 
-Example 2 with no selector
+Example 2 with no selector:
 
 ```json
 {
@@ -74,11 +74,34 @@ Example 2 with no selector
       "type": "polytone:expression",
       "fabric:type": "polytone:expression",
       "cases": [
-        { "when": "b.gemperature() > 0.8", "model": { "model": "minecraft:block/red_sand" } },
-        { "when": "b.biome == minecraft:forest'", "model": [ { "model": "minecraft:block/sand" }, { "model": "minecraft:block/suspicious_sand" } ] }
+        { "when": "o.temperature() > 0.8", "model": { "model": "minecraft:block/red_sand" } },
+        { "when": "o.biome == 'minecraft:forest'", "model": [ { "model": "minecraft:block/sand" }, { "model": "minecraft:block/suspicious_sand" } ] }
       ],
       "fallback": { "model": "minecraft:block/sand" }
     }
+  }
+}
+```
+
+On 1.21.1 the expression model must be the whole variant value due to limitation there.
+Example:
+```json
+{
+  "variants": {
+    "snowy=false": {
+      "type": "polytone:expression",
+      "fabric:type": "polytone:expression",
+      "cases": [
+        { "when": "o.biome == 'minecraft:cherry_grove' || o.biome == 'minecraft:meadow'", "model": { "model": "your_namespace:block/your_block_model" } }
+      ],
+      "fallback": [
+        { "model": "minecraft:block/grass_block" },
+        { "model": "minecraft:block/grass_block", "y": 90 },
+        { "model": "minecraft:block/grass_block", "y": 180 },
+        { "model": "minecraft:block/grass_block", "y": 270 }
+      ]
+    },
+    "snowy=true": { "model": "minecraft:block/grass_block_snow" }
   }
 }
 ```

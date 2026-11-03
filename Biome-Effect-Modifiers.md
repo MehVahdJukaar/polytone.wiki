@@ -57,6 +57,19 @@ For redundancy, here is an image showing the relevant section on the Misode webs
 
 ![image](https://github.com/MehVahdJukaar/polytone/assets/24719182/88ceb250-d904-4c73-83ce-9b2d0877ca90)
 
+## Colors From Configs
+
+The color fields (`fog_color`, `water_color`, `water_fog_color`, `sky_color`, `foliage_color`, `grass_color`) can also read a [color config](Polytone-Configs):
+
+```json
+{
+  "targets": "minecraft:.*",
+  "grass_color": { "config": "my_pack:grass" }
+}
+```
+
+When the config is `0` the biome keeps its own color and modification wont happen
+
 ## Fog Shape
 
 > [!NOTE]

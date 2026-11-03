@@ -170,6 +170,7 @@ The section itself contains a lot of functions that query the world for attribut
 | canSeeSky()                      | boolean    | True if the position can see the sky |
 | hasEntitiesWithin()              | boolean    | True if any entities intersect the object's bounds |
 | hasBlockTag(tag: String)         | boolean    | True if the block matches the given tag |
+| hasBiomeTag(tag: String)         | boolean    | True if the biome at this position is in the given tag, like `o.hasBiomeTag('minecraft:is_forest')` |
 | hasAirAt()                          | boolean    | True if the position is air |
 | hasFluid()                        | boolean    | True if the position contains fluid |
 | fluid()                           | String | Name of the fluid at the current position |
