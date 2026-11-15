@@ -261,7 +261,7 @@ Note that we use "biome_id" as sampler as that is the only one that will use the
 }
 ```
 
-Note that all biomes that are **not** included will map to `0`.
+Note that all biomes that are **not** included will map to `0`. To change that add a `default` entry, like `"default": 1`. It uses the same units as the other values, so it gets divided by `texture_size` too.
 
 This is also the case for modded biomes and custom biomes from servers. To leave their colors alone, start your mapper at `1` and make the pixels at `0` fully transparent: those biomes then keep their original colors (see [Fallback](#fallback)). The same goes for the `grid` colormap type.
 
