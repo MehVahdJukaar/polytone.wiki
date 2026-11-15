@@ -42,11 +42,11 @@ JSON syntax:
      "black": {
         "firework": "ff00ff",
         "text": "23532"
-     }
+     },
      "yellow": {
         "text": "8"
      }
-  }
+  },
   "map": {
      "grass": "777"
   }
@@ -155,6 +155,8 @@ Using `color.properties` you can change each of these values with the syntax `dy
 |Diffuse   | dye.red.diffuse (or just dye.red)|
 |Fireworks |dye.orange.firework|
 |Text |dye.light_blue.text|
+
+Firework colors are saved on the item when it's crafted, so Polytone leaves the stored value alone and swaps it when the star or the explosion is drawn. This means it also works on servers and on fireworks crafted before the pack was loaded.
 
 ## Biome Colors
 
