@@ -142,6 +142,24 @@ The game still darkens both of them at night on top of what you return. To pick 
 }
 ```
 
+If you set `no_night_fog_darken` you need a `fog_colormap` too, or the fog will stay as bright as the day at night.
+
+> [!WARNING]
+> These fields don't exist on 1.21.11 and above. They get ignored without any error. There the night darkening comes from the timeline, so you override it with a `post_process` layer instead:
+>
+> ```json
+> {
+>   "attributes_modifiers": {
+>     "post_process": {
+>       "minecraft:visual/sky_color": "lerpColor(0xFF0C1838, v, clamp(2 * cos(fract(g.dayTime / 24000 - 0.25) * TAU) + 0.5, 0, 1))",
+>       "minecraft:visual/fog_color": "lerpColor(0xFF0C1838, v, clamp(2 * cos(fract(g.dayTime / 24000 - 0.25) * TAU) + 0.5, 0, 1))"
+>     }
+>   }
+> }
+> ```
+>
+> See [Environment Attributes](Environment-Attributes) for how the groups work.
+
 When inlining, similarly to what was done in block modifiers, you'll have to place a texture file in the same path as the .json file.
 
 Its name will have to be `[json_name]_sky.png`, `[json_name]_fog.png`, `[json_name]_sunset.png` and/or `[json_name]_terrain_fog.png` depending on the colormaps that you added. When just adding one of them, adding a single texture called `[json_name].png` will also work.
