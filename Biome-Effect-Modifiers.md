@@ -70,6 +70,17 @@ The color fields (`fog_color`, `water_color`, `water_fog_color`, `sky_color`, `f
 
 When the config is `0` the biome keeps its own color and modification wont happen
 
+## Removing Overrides
+
+`foliage_color`, `dry_foliage_color` and `grass_color` can be set to `"none"` (or `"unset"`, `"undefined"`) to remove the biome's color override, so it falls back to the vanilla colormap (or any Polytone colormap tied to it):
+
+```json
+{
+  "targets": "minecraft:badlands",
+  "grass_color": "none"
+}
+```
+
 ## Fog Shape
 
 > [!NOTE]
