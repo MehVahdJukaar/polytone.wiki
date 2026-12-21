@@ -7,7 +7,7 @@ To access the configs simply click the _Paintbrush Button_ on the **Resource Pac
 Configs can be used in _Scripting Expressions_, _Polytone Files Conditions_ and in _Pack Overlays_.
 
 > [!NOTE]
-> This feature is 1.21.11+ for now.
+> This feature is 1.21.1+
 
 <img width="663" height="144" alt="image" src="https://github.com/user-attachments/assets/ff331b67-1c39-4922-b5d9-50ae3376428c" />
 
