@@ -112,6 +112,17 @@ Alternatively, if you want more control for things such as making fog Weather or
 }
 ```
 
+## Precipitation
+
+`has_precipitation` overrides the biome's own value.
+
+```json
+{
+  "targets": ["minecraft:jungle", "minecraft:bamboo_jungle"],
+  "has_precipitation": false
+}
+```
+
 ## Attributes Modifiers
 
 > [!NOTE]
